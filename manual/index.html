@@ -22,10 +22,13 @@ aside{display:flex;flex-direction:column;gap:20px;font-size:22px;line-height:1.3
 .need b,.cell b{font-size:28px;line-height:1.1;display:block}.need span,.cell span{color:var(--soft)}
 .warn{border-left:8px solid var(--red);padding:4px 0 4px 16px;font-weight:600}.note{color:#3c414a}
 aside p{overflow-wrap:anywhere}
-.cells{display:grid;gap:12px 24px}.cell canvas{width:100%;display:block}.k-prints .cell canvas{aspect-ratio:1.62}.cell{line-height:1.25;font-size:20px;min-width:0}.cell .f{display:block;font-size:17px;color:var(--soft)}
+.cells{display:grid;gap:12px 24px}.cell canvas{width:100%;display:block}.k-prints .row .cell{width:204px}.k-prints .row .cell canvas{height:104px}.k-grid .row{gap:8px 12px}.k-grid .row .cell{width:125px}.cell{line-height:1.25;font-size:20px;min-width:0}.cell .f{display:block;font-size:17px;color:var(--soft)}
 .body{grid-column:1/-1;display:flex;flex-direction:column;gap:22px;min-height:0}.group{border-top:2px solid var(--ink);padding-top:10px}.group h3{margin:0 0 6px;font-size:24px}
 .row{display:flex;flex-wrap:wrap;gap:8px 30px}.row .cell{width:158px}.row .cell canvas{height:74px}
 .groups{display:grid;grid-template-columns:repeat(12,1fr);gap:20px 30px}
+.tag{display:inline-block;font-size:.5em;letter-spacing:0;line-height:1;padding:.38em .7em;border-radius:99px;background:var(--new);vertical-align:.28em;margin-left:.5em;white-space:nowrap}
+.ask{display:grid;grid-template-columns:250px repeat(2,minmax(0,1fr));gap:0 24px;border-top:2px solid var(--ink);padding-top:14px}.ask h3{margin:0;font-size:28px;line-height:1.15}.ask .q p{margin-top:8px;font-size:20px;color:var(--soft)}
+.opt{display:grid;grid-template-columns:210px minmax(0,1fr);gap:18px;align-items:center;text-align:left;font:inherit;color:inherit;background:none;border:0;padding:0;font-size:20px;line-height:1.3}.opt .pic{height:204px}.opt canvas{width:100%;height:100%;display:block}.opt b{display:block;font-size:28px;line-height:1.15;margin-bottom:4px}.opt span{display:block}.opt .f{color:var(--soft);margin-top:4px}
 .list{list-style:none;padding:0;display:grid;gap:26px;counter-reset:l;max-width:1040px}.list li{border-top:2px solid var(--ink);padding-top:16px;font-size:27px}.list b{display:block;font-size:31px;margin-bottom:4px}
 .k-cover{display:block;padding:0}.k-cover .head{position:absolute;left:56px;top:48px;z-index:1;display:block;max-width:640px}.k-cover h2{font-size:112px;line-height:.95;letter-spacing:-.035em}.k-cover p{font-size:32px;max-width:15em;line-height:1.25;margin-top:18px}.k-cover .stage{position:absolute;inset:0}
 /* the printed pages and pictures: A4 landscape */
@@ -37,6 +40,7 @@ body.live main{flex:1;display:flex;min-height:0}body.live .page{flex:1;min-width
 body.live .num{font-size:72px;min-width:50px}body.live .head h2{font-size:30px}body.live .stage{min-height:300px;height:calc(100dvh - 270px)}body.live aside{font-size:18px}
 body.live .k-cover .head{left:32px;top:28px}body.live .k-cover h2{font-size:clamp(46px,8vw,96px)}body.live .k-cover p{font-size:clamp(19px,2.2vw,28px)}body.live .k-cover .stage{height:auto}body.live .k-cover{min-height:calc(100dvh - 76px)}
 body.live .view canvas{cursor:grab}body.live .view canvas:active{cursor:grabbing}
+body.live .opt{cursor:pointer;border:2px solid #c9cdd4;border-radius:14px;padding:8px 12px;font-size:17px;grid-template-columns:150px minmax(0,1fr)}body.live .opt:hover{border-color:var(--ink)}body.live .opt[aria-pressed=true]{border-color:var(--ink);background:#fff3cc}body.live .opt .pic{height:150px}body.live .ask{grid-template-columns:200px repeat(2,minmax(0,1fr))}body.live .ask h3{font-size:22px}body.live .ask .q p{font-size:16px}
 nav{position:sticky;bottom:0;background:#fff;border-top:2px solid var(--ink);display:flex;gap:14px;align-items:center;padding:12px 20px;z-index:5}
 nav button,nav select{font:600 17px/1 inherit;font-family:inherit;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:10px;min-height:46px;padding:0 16px;cursor:pointer}nav button:hover{background:var(--new)}nav button:disabled{opacity:.35;cursor:default;background:#fff}
 nav select{min-width:0;flex:0 1 330px;text-overflow:ellipsis}nav label{display:flex;align-items:center;gap:10px;flex:1;justify-content:center;white-space:nowrap;font-size:17px}nav input{flex:0 1 320px;min-width:60px;accent-color:var(--ink);height:32px}
@@ -46,14 +50,19 @@ nav select{min-width:0;flex:0 1 330px;text-overflow:ellipsis}nav label{display:f
  body.live .view.side{left:66%!important;top:62%!important;width:34%!important;height:38%!important}
  body.live .need{flex-direction:row;flex-wrap:wrap}body.live .need .r{grid-template-columns:60px auto;min-height:60px}body.live .need canvas,body.live .need svg{width:60px;height:54px}body.live .cells{grid-template-columns:repeat(2,minmax(0,1fr))!important}body.live .groups{display:flex;flex-direction:column}
  body.live .k-cover .stage{position:relative;aspect-ratio:1/1.1}body.live .k-cover .head{position:static}body.live .k-cover{display:flex;flex-direction:column;min-height:0}
- nav{flex-wrap:wrap;padding:8px 12px;gap:8px}nav label{order:3;flex-basis:100%}nav select{flex:1}nav .all{display:none}body.live .list li{font-size:18px}body.live .list b{font-size:20px}}
+ nav{flex-wrap:wrap;padding:8px 12px;gap:8px}nav label{order:3;flex-basis:100%}nav select{flex:1}body.live .ask{grid-template-columns:minmax(0,1fr);gap:10px}body.live .opt{grid-template-columns:110px minmax(0,1fr);gap:12px;font-size:16px}body.live .opt .pic{height:110px}body.live .opt b,body.live .ask h3{font-size:21px}body.live .ask .q p{font-size:16px;margin-top:2px}body.live .k-prints .row .cell{width:calc(50% - 15px)}body.live .list li{font-size:18px}body.live .list b{font-size:20px}}
 body.live .list li{font-size:21px}body.live .list b{font-size:23px}
 </style></head><body>
 <main id="m"><p style="padding:40px">Loading the 3D model…</p></main>
 <script type="module">
-import {load, View} from './draw.js'; import {PAGES, FILES, hwName} from './pages.js';
+import {load, View} from './draw.js'; import {PAGES, FILES, hwName, TAG, stepNo, ranges} from './pages.js';
 const Q = new URLSearchParams(location.search), print = Q.has('print'), M = document.getElementById('m'), $ = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; };
 const code = s => s.replace(/`([^`]+)`/g, '<code>$1</code>'); let views = [];
+// the choices: nothing picked in a row means everything in that row
+const sel = new Set(), any = (...k) => k.some(x => sel.has(x));
+const wanted = f => !f || { a5: !any('a5', 'a4') || sel.has('a5'), a4: !any('a5', 'a4') || sel.has('a4'), brush: sel.has('brush') || !any('pen', 'brush') && (!any('a5', 'a4') || sel.has('a5')),
+  hand: (!any('pen', 'brush') || sel.has('pen')) && (!any('hand', 'auto') || sel.has('hand')), auto: (!any('pen', 'brush') || sel.has('pen')) && (!any('hand', 'auto') || sel.has('auto')) }[f];
+let pick = () => {};
 const model = await load(); document.body.className = print ? 'print' : 'live';
 
 function view(box, o, small) {
@@ -73,12 +82,18 @@ const SCALE = {mag6: 13, mag12: 17, magbar: 30, pin0: 52, bearing0: 14, coil0: 2
 function hw(box, k) { const v = thumb(box, 'hw_' + k, HWV[k]); const r = SCALE[k] / 2; v.half.set(r, r, r); return v; }
 
 function build(p) {
-  const e = $('section', 'page k-' + (p.kind || 'step')); e.id = p.id; const h = $('div', 'head' + (p.n ? '' : ' plain')); if (p.n) h.append($('div', 'num', p.n)); const t = $('div'); t.append($('h2', '', p.title), $('p', '', p.text)); h.append(t); e.append(h);
+  const e = $('section', 'page k-' + (p.kind || 'step')); e.id = p.id; const h = $('div', 'head' + (p.n ? '' : ' plain')); if (p.n) h.append($('div', 'num', p.n)); const t = $('div'); t.append($('h2', '', p.title + (p.for ? ` <span class="tag">${TAG[p.for]}</span>` : '')), $('p', '', !print && p.live || p.text)); h.append(t); e.append(h);
   const todo = [];
   if (p.kind === 'grid' || p.kind === 'prints') { const b = $('div', 'body'); e.append(b); const cell = ([k, q, s], prints) => { const c = $('div', 'cell'); todo.push(() => { if (prints) { const v = thumb(c, 'print_' + k, {az: 32, el: 36, tint: {part: '#ffc933'}}); } else hw(c, k); c.append($('b', '', q + '×' + (prints ? ' &nbsp;' + k : '')), $('span', '', prints ? (s || '') : hwName(k) + (s ? '<br>' + s : ''))); if (prints) c.append($('span', 'f', FILES[k].replaceAll('_', '_<wbr>'))); }); return c; };
-    if (p.kind === 'prints') { const g = $('div', 'cells'); g.style.gridTemplateColumns = 'repeat(5,minmax(0,1fr))'; p.cells.forEach(x => g.append(cell(x, true))); b.append(g); }
-    else { const g = $('div', 'row big'); p.cells.forEach(x => g.append(cell(x))); b.append(g); const gs = $('div', 'groups'); b.append(gs); const span = [5, 7, 5, 7]; p.more.forEach((m, i) => { const q = $('div', 'group'); q.style.gridColumn = 'span ' + span[i]; q.append($('h3', '', m.head)); const r = $('div', 'row'); m.cells.forEach(x => r.append(cell(x))); q.append(r); gs.append(q); }); }
+    const gs = $('div', 'groups'); gs.style.gridTemplateColumns = `repeat(${p.cols},minmax(0,1fr))`; b.append(gs);
+    p.more.filter(m => wanted(m.for)).forEach(m => { const q = $('div', 'group'); q.style.gridColumn = 'span ' + m.span; q.append($('h3', '', m.head)); const r = $('div', 'row'); m.cells.forEach(x => r.append(cell(x, p.kind === 'prints'))); q.append(r); gs.append(q); });
     b.append($('p', '', p.foot)); }
+  else if (p.kind === 'choose') { const b = $('div', 'body'); e.append(b);
+    for (const r of p.rows) { const w = $('div', 'ask'); b.append(w); w.append($('div', 'q', `<h3>${r.q}</h3><p>${r.note}</p>`));
+      for (const o of r.opts) { const c = $(print ? 'div' : 'button', 'opt'); if (!print) { c.setAttribute('aria-pressed', sel.has(o.k)); c.onclick = () => pick(o.k); } const pic = $('div', 'pic');
+        c.append(pic, $('div', '', `<b>${o.name}</b><span>${o.text}</span><span class="f">Print: ${o.print}</span><span class="f">${o.steps ? (o.steps.length > 1 ? 'Steps ' : 'Step ') + ranges(o.steps) : 'Steps: see the next row'}</span>`)); w.append(c);
+        todo.push(() => view(pic, {plain: true, noguides: 1, line: .9, ...o.view}, true)); } }
+    b.append($('p', 'foot', `<b>Everyone</b> also does steps ${ranges(PAGES.filter(x => x.n && !x.for).map(x => x.id))}.`)); }
   else if (p.kind === 'list') { const b = $('div', 'body'); const l = $('ol', 'list'); p.list.forEach(([a, c]) => l.append($('li', '', `<b>${a}</b>${code(c)}`))); b.append(l); if (p.warn) b.append($('p', 'warn', p.warn)); e.append(b); }
   else { const s = $('div', 'stage'); e.append(s); const wide = p.kind !== 'cover' && !(p.need?.length || p.warn || p.note); if (wide) s.style.gridColumn = '1/-1';
     todo.push(() => { const vs = p.views.map(o => { const b = $('div', 'view' + (o.inset ? ' inset' : '') + (o.box[0] + o.box[2] > 101 ? ' side' : '')); const [x, y, w, h] = o.box; Object.assign(b.style, {left: x + '%', top: y + '%', width: w + '%', height: h + '%'}); s.append(b); const v = view(b, o); v.big = !o.inset; return v; });
@@ -93,14 +108,18 @@ if (print) {
 } else {
   const nav = $('nav'); nav.innerHTML = '<button id="b">Back</button><select id="s" aria-label="Go to a step"></select><label><span>Apart</span><input id="x" type="range" min="0" max="100" value="0" aria-label="Move the parts together"><span>Together</span></label><button id="n">Next</button>'; document.body.append(nav);
   const S = nav.querySelector('#s'), X = nav.querySelector('#x'), B = nav.querySelector('#b'), N = nav.querySelector('#n'); let i = 0;
-  PAGES.forEach((p, k) => S.append(new Option((p.n ? p.n + '. ' : '') + p.title, k)));
+  const list = () => S.replaceChildren(...PAGES.flatMap((p, k) => wanted(p.for) ? [new Option((p.n ? p.n + '. ' : '') + p.title, k)] : [])); list();
+  const next = d => { let k = i + d; while (PAGES[k] && !wanted(PAGES[k].for)) k += d; return PAGES[k] ? k : i; };
+  pick = k => { sel.has(k) ? sel.delete(k) : sel.add(k); if (k === 'brush' && sel.has(k) && sel.has('a4')) sel.add('a5'); // a brush needs the A5 bed
+    if ((k === 'hand' || k === 'auto') && sel.has(k) && sel.has('brush')) sel.add('pen'); if (k === 'a5' && !sel.has(k) && sel.has('a4')) sel.delete('brush'); if (k === 'a4' && sel.has('brush')) sel.add('a5');
+    list(); const y = scrollY; show(i); scrollTo(0, y); [...M.querySelectorAll('.opt')][['a5', 'a4', 'pen', 'brush', 'hand', 'auto'].indexOf(k)].focus({preventScroll: true}); };
   let raf; const draw = (fast) => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { views.forEach(v => v.render(fast ? 1 : 2)); }); };
-  const show = k => { i = Math.max(0, Math.min(PAGES.length - 1, k)); views = []; const p = PAGES[i], [e, go] = build(p); M.replaceChildren(e); go(); draw(); S.value = i; B.disabled = !i; N.disabled = i === PAGES.length - 1; X.value = 0;
+  const show = k => { i = Math.max(0, Math.min(PAGES.length - 1, k)); views = []; const p = PAGES[i], [e, go] = build(p); M.replaceChildren(e); go(); draw(); S.value = i; B.disabled = !i; N.disabled = next(1) === i; X.value = 0;
     X.parentElement.style.visibility = views.some(v => v.big && v.items.some(m => m.add_)) ? '' : 'hidden'; history.replaceState(null, '', '#' + p.id); scrollTo(0, 0); document.title = (p.n ? p.n + '. ' : '') + p.title + ' | PlotterTwist';
     views.filter(v => v.big !== undefined).forEach(v => { let d; const c = v.canvas; c.addEventListener('pointerdown', q => { d = [q.clientX, q.clientY, v.az, v.el]; c.setPointerCapture(q.pointerId); }); c.addEventListener('pointermove', q => { if (!d) return; v.az = d[2] - (q.clientX - d[0]) * .4; v.el = Math.max(-89, Math.min(89, d[3] + (q.clientY - d[1]) * .3)); v.moved = true; draw(true); }); c.addEventListener('pointerup', () => { d = null; draw(); }); c.addEventListener('pointercancel', () => { d = null; }); }); };
-  B.onclick = () => show(i - 1); N.onclick = () => show(i + 1); S.onchange = () => show(+S.value);
+  B.onclick = () => show(next(-1)); N.onclick = () => show(next(1)); S.onchange = () => show(+S.value);
   X.oninput = () => { views.forEach(v => { if (v.big && v.items.some(m => m.add_)) { v.sequence = true; v.pose(1 - X.value / 100); } }); draw(true); }; X.onchange = () => draw();
-  addEventListener('keydown', q => { if (q.target.matches('input,select')) return; if (q.key === 'ArrowRight') show(i + 1); if (q.key === 'ArrowLeft') show(i - 1); }); addEventListener('resize', () => draw());
+  addEventListener('keydown', q => { if (q.target.matches('input,select')) return; if (q.key === 'ArrowRight') show(next(1)); if (q.key === 'ArrowLeft') show(next(-1)); }); addEventListener('resize', () => draw());
   show(Math.max(0, PAGES.findIndex(p => '#' + p.id === location.hash))); window.done = true; window.app = {show, views: () => views};
 }
 </script></body></html>

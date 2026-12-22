@@ -1507,6 +1507,46 @@
   },
   {
    "ok": true,
+   "step": "a4",
+   "check": "pen at all four corners of the A4 drawing area: head clear of the plate, clips and magnets",
+   "overlap_mm3": 0.0,
+   "part": "tr6"
+  },
+  {
+   "ok": true,
+   "step": "a4",
+   "check": "spring pen at all four corners of the A4 drawing area: head clear of the plate, clips and magnets",
+   "overlap_mm3": 0.0,
+   "part": "tr6"
+  },
+  {
+   "ok": true,
+   "step": "station",
+   "check": "A5 bed at drawing height: clear of the station and the four parked pens",
+   "overlap_mm3": 0.0,
+   "part": "t3_spring1/pt3"
+  },
+  {
+   "ok": true,
+   "step": "station",
+   "check": "A4 bed at drawing height: clear of the station and the four parked pens",
+   "overlap_mm3": 0.0,
+   "part": "t3_spring1/tr6"
+  },
+  {
+   "ok": true,
+   "step": "station",
+   "check": "brush in the palette: clear of the station when no pens are parked",
+   "overlap_mm3": 0.0
+  },
+  {
+   "ok": true,
+   "step": "station",
+   "check": "automatic pen drawing at Y 40 or further back: clear of the parked pens",
+   "overlap_mm3": 0.0
+  },
+  {
+   "ok": true,
    "step": "self-test",
    "check": "wrong on purpose, must collide: dock 2 mm to the left",
    "overlap_mm3": 106.2
@@ -1534,6 +1574,18 @@
    "step": "self-test",
    "check": "wrong on purpose, must collide: tool in port 1 without the slide",
    "overlap_mm3": 1723.6
+  },
+  {
+   "ok": true,
+   "step": "self-test",
+   "check": "wrong on purpose, must collide: automatic pen drawing at Y 25 with the pens parked",
+   "overlap_mm3": 1547.6
+  },
+  {
+   "ok": true,
+   "step": "self-test",
+   "check": "wrong on purpose, must collide: brush in the palette with the pens parked",
+   "overlap_mm3": 2491.5
   }
  ],
  "failed": 0

@@ -27,7 +27,7 @@ with sync_playwright() as p:
     pg.on("pageerror", lambda e: print("ERROR", e)); pg.on("console", lambda m: m.type == "error" and print("console:", m.text))
     pg.goto(f"http://127.0.0.1:{srv.server_port}/index.html?print={only}"); pg.wait_for_function("window.done", timeout=90000)
     for i, e in enumerate(pg.query_selector_all(".page")):
-        n = e.query_selector(".num"); name = (f"{int(n.inner_text()):02d}_" if n else f"00{'abc'[i]}_") + e.get_attribute("id")
+        n = e.query_selector(".num"); name = (f"{int(n.inner_text()):02d}_" if n else f"00{dict(cover='a', choose='b', hardware='c', print='d')[e.get_attribute('id')]}_") + e.get_attribute("id")
         im = Image.open(io.BytesIO(e.screenshot())).convert("RGB").quantize(200, dither=Image.Dither.NONE); im.save(f"{out}/{name}.png", optimize=True)
     for w in pg.evaluate("""() => [...document.querySelectorAll('.page')].flatMap(p => { const r = p.getBoundingClientRect(), o = [];
         if (p.scrollHeight > p.clientHeight + 1 || p.scrollWidth > p.clientWidth + 1) o.push(p.id + ': content is cut off');

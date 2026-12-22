@@ -118,6 +118,27 @@ for n, tool, ty in (("pen", S.PEN16 + S.PC_SCR + S.PEN, g.AY), ("brush", S.CART 
             v = max([v] + [hit(solid(k, M @ T), m) for _, k, T in tool + S.CARR + S.DOCK for _, m in bedset])
     report(v <= TOL, "draw", f"{n} at all four corners of the A5 drawing area: head clear of the frames and clips", overlap_mm3=round(v, 2))
 
+# the choices of the "Choose your setup" page: A4 with every holder, and the pen station with both beds
+area4 = dict(x0=15, y0=14.5, x1=234, y1=200.5)      # A4_AREA in gcode/pen_settings.py
+a4 = next(s for s in S.STEPS if s.id == "a4"); a4set = [(i, solid(k, T)) for i, k, T in a4.have + [x for a in a4.adds for x in a["items"]]]
+for n, tool, ty in (("pen", S.PEN16 + S.PC_SCR + S.PEN, g.AY), ("spring pen", S.SW_ALL, -26.5)):
+    v = (0, "")
+    for x in (area4["x0"], area4["x1"]):
+        for y in (area4["y0"], area4["y1"]):
+            M = g.tr(x, y - ty, 17.1 + .4 + 41)
+            v = max([v] + [(hit(solid(k, M @ T), m), i) for _, k, T in tool + S.CARR + S.DOCK for i, m in a4set])
+    report(v[0] <= TOL, "a4", f"{n} at all four corners of the A4 drawing area: head clear of the plate, clips and magnets", overlap_mm3=round(v[0], 2), part=v[1])
+for n, bed, top in (("A5", [(i, solid(k, T)) for i, k, T in S.BED] + bedset, 5.0), ("A4", a4set, 17.1)):
+    F = g.tr(S.FX, S.FY, top + .36 + 41); v = (0, "")
+    for i, k, T in S.ST + S.STB + [x for q in range(4) for x in S.tool_at(q, -1.0)]: v = max([v] + [(hit(solid(k, F @ T), m), i + "/" + j) for j, m in bed])
+    report(v[0] <= TOL, "station", f"{n} bed at drawing height: clear of the station and the four parked pens", overlap_mm3=round(v[0], 2), part=v[1])
+stn = [(i, solid(k, T)) for i, k, T in S.ST + S.STB]; pens4 = [(i, solid(k, T)) for q in range(4) for i, k, T in S.tool_at(q, -1.0)]
+def head_at(tool, ty, x, y, obst): M = g.tr(x - S.FX, y - ty - S.FY, 0); return max(hit(solid(k, M @ T), m) for _, k, T in tool + S.CARR + S.DOCK for _, m in obst)
+v = max(head_at(S.CART + S.PLUNGER + S.BRUSH, g.AY, x, 19.5, stn) for x in (32.5, 202.5))
+report(v <= TOL, "station", "brush in the palette: clear of the station when no pens are parked", overlap_mm3=round(v, 2))
+v = max(head_at(S.SW_ALL, -26.5, x, 40, stn + pens4) for x in range(15, 235, 20))
+report(v <= TOL, "station", "automatic pen drawing at Y 40 or further back: clear of the parked pens", overlap_mm3=round(v, 2))
+
 # does the checker see a mistake? each of these is wrong on purpose and has to be caught
 mist = {"dock 2 mm to the left": (S.DOCK[:1], (-2, 0, 0), S.CARR), "card module turned round": ([("x", "02", g.rot([0, 0, 1], 180, (117.5, 110, 0)))], (0, 0, 0), S.BASE),
         "clip 10 mm further back": (S.CLIPSET[1:2], (0, 12, 0), S.CARDM), "screw with a head in the plunger, plunger up": ([("x", "m3x10", S.PL_SCR[1][2])], (0, 0, 10), S.CART[:1]),
@@ -125,6 +146,9 @@ mist = {"dock 2 mm to the left": (S.DOCK[:1], (-2, 0, 0), S.CARR), "card module 
 for n, (items, d, against) in mist.items():
     v = sum(hit(solid(k, g.tr(*d) @ T), solid(k2, T2)) for _, k, T in items for _, k2, T2 in against)
     report(v > 1, "self-test", f"wrong on purpose, must collide: {n}", overlap_mm3=round(v, 1))
+
+v = head_at(S.SW_ALL, -26.5, 95, 25, pens4); report(v > 1, "self-test", "wrong on purpose, must collide: automatic pen drawing at Y 25 with the pens parked", overlap_mm3=round(v, 1))
+v = head_at(S.CART + S.PLUNGER + S.BRUSH, g.AY, 95, 15, pens4); report(v > 1, "self-test", "wrong on purpose, must collide: brush in the palette with the pens parked", overlap_mm3=round(v, 1))
 
 json.dump(dict(checks=rows, failed=len(fails)), open(HERE + "/checks.json", "w"), indent=1)
 print(f"{len(rows)} checks, {len(fails)} failed, {time.time() - t0:.0f}s")
