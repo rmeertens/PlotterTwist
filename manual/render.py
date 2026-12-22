@@ -27,10 +27,11 @@ with sync_playwright() as p:
     pg.on("pageerror", lambda e: print("ERROR", e)); pg.on("console", lambda m: m.type == "error" and print("console:", m.text))
     pg.goto(f"http://127.0.0.1:{srv.server_port}/index.html?print={only}"); pg.wait_for_function("window.done", timeout=90000)
     for i, e in enumerate(pg.query_selector_all(".page")):
-        n = e.query_selector(".num"); name = (f"{int(n.inner_text()):02d}_" if n else f"00{dict(cover='a', choose='b', hardware='c', print='d')[e.get_attribute('id')]}_") + e.get_attribute("id")
+        n = e.query_selector(".num"); name = (f"{int(n.inner_text()):02d}_" if n else f"00{dict(cover='a', choose='b', hardware='c', shop='c', print='d')[e.get_attribute('id')]}_") + e.get_attribute("id")
         im = Image.open(io.BytesIO(e.screenshot())).convert("RGB").quantize(200, dither=Image.Dither.NONE); im.save(f"{out}/{name}.png", optimize=True)
     for w in pg.evaluate("""() => [...document.querySelectorAll('.page')].flatMap(p => { const r = p.getBoundingClientRect(), o = [];
         if (p.scrollHeight > p.clientHeight + 1 || p.scrollWidth > p.clientWidth + 1) o.push(p.id + ': content is cut off');
         p.querySelectorAll('.chip,aside>*,.body>*').forEach(c => { const q = c.getBoundingClientRect(); if (q.left < r.left + 4 || q.right > r.right - 4 || q.top < r.top || q.bottom > r.bottom - 4) o.push(p.id + ': outside the page: ' + c.textContent.slice(0, 40)); }); return o; })"""): print("LAYOUT", w)
+    if not only: open(os.path.join(HERE, "shopping.json"), "w").write(pg.evaluate("async () => JSON.stringify((await import('./pages.js')).SHOP, null, 1)") + "\n")
     if not only: one_file(); pg.pdf(path=os.path.join(out, "PlotterTwist_build_manual.pdf"), width="1480px", height="1046px", print_background=True, prefer_css_page_size=True)
     b.close()

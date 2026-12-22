@@ -1,0 +1,196 @@
+[
+ {
+  "what": "Magnet 12 × 3 mm",
+  "icon": "mag12",
+  "for": [],
+  "need": "4, and 2 or 4 for each holder",
+  "uk": {
+   "name": "25 magnets, 12 × 3 mm",
+   "url": "https://www.amazon.co.uk/dp/B0F89LXP53",
+   "note": ""
+  },
+  "us": {
+   "name": "Boom, 50 magnets, N42",
+   "url": "https://www.amazon.com/dp/B075RCNTV6",
+   "note": ""
+  }
+ },
+ {
+  "what": "M3 × 8, M3 × 10 and M3 nuts",
+  "icon": "m3x10",
+  "for": [],
+  "need": "3, and 3 or 8 for each pen",
+  "uk": {
+   "name": "M3 set, 520 pieces",
+   "url": "https://www.amazon.co.uk/dp/B0DHCR94ZG",
+   "note": ""
+  },
+  "us": {
+   "name": "DOOARC M3/M4/M5 set, 1777 pieces",
+   "url": "https://www.amazon.com/dp/B0HCLB898L",
+   "note": ""
+  }
+ },
+ {
+  "what": "Magnet 6 × 2 mm",
+  "icon": "mag6",
+  "for": [
+   "a5"
+  ],
+  "need": "33, or 44 with a brush",
+  "uk": {
+   "name": "100 magnets, 6 × 2 mm",
+   "url": "https://www.amazon.co.uk/dp/B0F4BZ447N",
+   "note": ""
+  },
+  "us": {
+   "name": "kkhouse, 100 magnets, N35",
+   "url": "https://www.amazon.com/dp/B096RFNYD9",
+   "note": ""
+  }
+ },
+ {
+  "what": "Magnet 25 × 8 × 2 mm",
+  "icon": "magbar",
+  "for": [
+   "a4"
+  ],
+  "need": "28",
+  "uk": {
+   "name": "Spider Magnetics, 5 magnets, N52",
+   "url": "https://www.amazon.co.uk/dp/B00WGA4U08",
+   "note": "buy 6 packs"
+  },
+  "us": {
+   "name": "A-Rating, 10 magnets, N52",
+   "url": "https://a-rating.com/product/neodymium-block-magnets-25-mm-long-8-mm-wide/",
+   "note": "not on Amazon; buy 3 packs"
+  }
+ },
+ {
+  "what": "Acrylic A4, 6 mm thick",
+  "icon": null,
+  "for": [
+   "a4"
+  ],
+  "need": "1",
+  "uk": {
+   "name": "CrestGlass, 297 × 210 × 6 mm",
+   "url": "https://www.amazon.co.uk/dp/B00LHV83QE",
+   "note": ""
+  },
+  "us": {
+   "name": "Yana, 6 mm, cut to size",
+   "url": "https://www.amazon.com/dp/B0F1DWRZCR",
+   "note": "order 297 × 210 mm"
+  }
+ },
+ {
+  "what": "M3 set screws, 5 and 8 mm",
+  "icon": "g3x8",
+  "for": [
+   "brush"
+  ],
+  "need": "1 of each",
+  "uk": {
+   "name": "M3 set screws, 20 per size",
+   "url": "https://www.amazon.co.uk/dp/B08G8KX5WT",
+   "note": "choose M3x5 and M3x8, CupPoint"
+  },
+  "us": {
+   "name": "M3 set screw set, 200 pieces",
+   "url": "https://www.amazon.com/dp/B07STW1PND",
+   "note": ""
+  }
+ },
+ {
+  "what": "Steel pin 3 × 50 mm",
+  "icon": "pin0",
+  "for": [
+   "spring"
+  ],
+  "need": "2 for each pen",
+  "uk": {
+   "name": "TA-VIGOR, 10 pins",
+   "url": "https://www.amazon.co.uk/dp/B0DLFZSZFJ",
+   "note": "used in the original"
+  },
+  "us": {
+   "name": "uxcell, 10 pins",
+   "url": "https://www.amazon.com/dp/B07MDFSJJ1",
+   "note": ""
+  }
+ },
+ {
+  "what": "LM3UU bearing",
+  "icon": "bearing0",
+  "for": [
+   "spring"
+  ],
+  "need": "2 for each pen",
+  "uk": {
+   "name": "sourcing map, 6 bearings",
+   "url": "https://www.amazon.co.uk/dp/B0DNSRWY3F",
+   "note": "used in the original"
+  },
+  "us": {
+   "name": "uxcell, 6 bearings",
+   "url": "https://www.amazon.com/dp/B0D9N8XCP8",
+   "note": ""
+  }
+ },
+ {
+  "what": "Spring 5.5 × 17.5 mm",
+  "icon": "coil0",
+  "for": [
+   "spring"
+  ],
+  "need": "2 for each pen",
+  "uk": {
+   "name": "Hilka spring set, 200 pieces",
+   "url": "https://www.amazon.co.uk/dp/B00IJYC1DI",
+   "note": "use the 5.6 × 17.5 size"
+  },
+  "us": {
+   "name": "WMYCONGCONG spring set, 200 pieces",
+   "url": "https://www.amazon.com/dp/B0B9B925KD",
+   "note": "use the 7/32″ × 11/16″ size"
+  }
+ },
+ {
+  "what": "M5 × 20 screw",
+  "icon": "m5x20",
+  "for": [
+   "auto"
+  ],
+  "need": "4",
+  "uk": {
+   "name": "A2 steel, 5 screws",
+   "url": "https://www.amazon.co.uk/dp/B08KHMN2GL",
+   "note": ""
+  },
+  "us": {
+   "name": "Glarks M3/M4/M5 set, 510 pieces",
+   "url": "https://www.amazon.com/dp/B08HHZHXTP",
+   "note": "has the nuts too"
+  }
+ },
+ {
+  "what": "M5 nut",
+  "icon": "nut5",
+  "for": [
+   "auto"
+  ],
+  "need": "4",
+  "uk": {
+   "name": "A2 steel, 20 nuts",
+   "url": "https://www.amazon.co.uk/dp/B0080VPFGA",
+   "note": ""
+  },
+  "us": {
+   "name": "In the Glarks set",
+   "url": "https://www.amazon.com/dp/B08HHZHXTP",
+   "note": ""
+  }
+ }
+]

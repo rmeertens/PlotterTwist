@@ -58,6 +58,23 @@ choices, and it shows only the steps you need.
 
 <p align="center"><img src="images/manual/00c_hardware.png" width="820" alt="What to buy, for each choice"></p>
 
+**Where to buy.** Any product of the same size works. Found on 22 December 2026; only the size and the pack were compared, from the search results,
+so check both, and the price, before you order. The list is also in `manual/shopping.json`.
+
+| Part | For | You need | Amazon UK | Amazon US |
+|---|---|---|---|---|
+| Magnet 12 × 3 mm | Everyone | 4, and 2 or 4 for each holder | [25 magnets, 12 × 3 mm](https://www.amazon.co.uk/dp/B0F89LXP53) | [Boom, 50 magnets, N42](https://www.amazon.com/dp/B075RCNTV6) |
+| M3 × 8, M3 × 10 and M3 nuts | Everyone | 3, and 3 or 8 for each pen | [M3 set, 520 pieces](https://www.amazon.co.uk/dp/B0DHCR94ZG) | [DOOARC M3/M4/M5 set, 1777 pieces](https://www.amazon.com/dp/B0HCLB898L) |
+| Magnet 6 × 2 mm | A5 | 33, or 44 with a brush | [100 magnets, 6 × 2 mm](https://www.amazon.co.uk/dp/B0F4BZ447N) | [kkhouse, 100 magnets, N35](https://www.amazon.com/dp/B096RFNYD9) |
+| Magnet 25 × 8 × 2 mm | A4 | 28 | [Spider Magnetics, 5 magnets, N52](https://www.amazon.co.uk/dp/B00WGA4U08) (buy 6 packs) | [A-Rating, 10 magnets, N52](https://a-rating.com/product/neodymium-block-magnets-25-mm-long-8-mm-wide/) (not on Amazon; buy 3 packs) |
+| Acrylic A4, 6 mm thick | A4 | 1 | [CrestGlass, 297 × 210 × 6 mm](https://www.amazon.co.uk/dp/B00LHV83QE) | [Yana, 6 mm, cut to size](https://www.amazon.com/dp/B0F1DWRZCR) (order 297 × 210 mm) |
+| M3 set screws, 5 and 8 mm | Brush | 1 of each | [M3 set screws, 20 per size](https://www.amazon.co.uk/dp/B08G8KX5WT) (choose M3x5 and M3x8, CupPoint) | [M3 set screw set, 200 pieces](https://www.amazon.com/dp/B07STW1PND) |
+| Steel pin 3 × 50 mm | Spring pen | 2 for each pen | [TA-VIGOR, 10 pins](https://www.amazon.co.uk/dp/B0DLFZSZFJ) (used in the original) | [uxcell, 10 pins](https://www.amazon.com/dp/B07MDFSJJ1) |
+| LM3UU bearing | Spring pen | 2 for each pen | [sourcing map, 6 bearings](https://www.amazon.co.uk/dp/B0DNSRWY3F) (used in the original) | [uxcell, 6 bearings](https://www.amazon.com/dp/B0D9N8XCP8) |
+| Spring 5.5 × 17.5 mm | Spring pen | 2 for each pen | [Hilka spring set, 200 pieces](https://www.amazon.co.uk/dp/B00IJYC1DI) (use the 5.6 × 17.5 size) | [WMYCONGCONG spring set, 200 pieces](https://www.amazon.com/dp/B0B9B925KD) (use the 7/32″ × 11/16″ size) |
+| M5 × 20 screw | Pen station | 4 | [A2 steel, 5 screws](https://www.amazon.co.uk/dp/B08KHMN2GL) | [Glarks M3/M4/M5 set, 510 pieces](https://www.amazon.com/dp/B08HHZHXTP) (has the nuts too) |
+| M5 nut | Pen station | 4 | [A2 steel, 20 nuts](https://www.amazon.co.uk/dp/B0080VPFGA) | [In the Glarks set](https://www.amazon.com/dp/B08HHZHXTP) |
+
 Every screw and nut per part: [section 3](#3-parts-to-print-and-hardware-to-buy).
 
 <p align="center"><img src="images/manual/00d_print.png" width="820" alt="What to print, for each choice"></p>

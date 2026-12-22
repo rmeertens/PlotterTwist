@@ -9,6 +9,21 @@ const HW = {mag6: 'magnet 6 × 2', mag12: 'magnet 12 × 3', magbar: 'magnet 25 �
   nut5: 'M5 nut', m5x20: 'M5 × 20', pin0: 'steel pin 3 × 50', bearing0: 'LM3UU bearing', coil0: 'spring 5.5 × 17.5'};
 export const hwName = k => HW[k].replaceAll(' × ', '\u00a0×\u00a0'); // sizes stay on one line
 
+// Where to buy: [name, link id or address, note]. An id is an Amazon product; render.py also writes this list to shopping.json.
+const uk = (name, id, note = '') => ({name, url: id.startsWith('http') ? id : 'https://www.amazon.co.uk/dp/' + id, note}), us = (name, id, note = '') => ({name, url: id.startsWith('http') ? id : 'https://www.amazon.com/dp/' + id, note});
+export const SHOP = [
+  {what: 'Magnet 12 × 3 mm', icon: 'mag12', for: [], need: '4, and 2 or 4 for each holder', uk: uk('25 magnets, 12 × 3 mm', 'B0F89LXP53'), us: us('Boom, 50 magnets, N42', 'B075RCNTV6')},
+  {what: 'M3 × 8, M3 × 10 and M3 nuts', icon: 'm3x10', for: [], need: '3, and 3 or 8 for each pen', uk: uk('M3 set, 520 pieces', 'B0DHCR94ZG'), us: us('DOOARC M3/M4/M5 set, 1777 pieces', 'B0HCLB898L')},
+  {what: 'Magnet 6 × 2 mm', icon: 'mag6', for: ['a5'], need: '33, or 44 with a brush', uk: uk('100 magnets, 6 × 2 mm', 'B0F4BZ447N'), us: us('kkhouse, 100 magnets, N35', 'B096RFNYD9')},
+  {what: 'Magnet 25 × 8 × 2 mm', icon: 'magbar', for: ['a4'], need: '28', uk: uk('Spider Magnetics, 5 magnets, N52', 'B00WGA4U08', 'buy 6 packs'), us: us('A-Rating, 10 magnets, N52', 'https://a-rating.com/product/neodymium-block-magnets-25-mm-long-8-mm-wide/', 'not on Amazon; buy 3 packs')},
+  {what: 'Acrylic A4, 6 mm thick', icon: null, for: ['a4'], need: '1', uk: uk('CrestGlass, 297 × 210 × 6 mm', 'B00LHV83QE'), us: us('Yana, 6 mm, cut to size', 'B0F1DWRZCR', 'order 297 × 210 mm')},
+  {what: 'M3 set screws, 5 and 8 mm', icon: 'g3x8', for: ['brush'], need: '1 of each', uk: uk('M3 set screws, 20 per size', 'B08G8KX5WT', 'choose M3x5 and M3x8, CupPoint'), us: us('M3 set screw set, 200 pieces', 'B07STW1PND')},
+  {what: 'Steel pin 3 × 50 mm', icon: 'pin0', for: ['spring'], need: '2 for each pen', uk: uk('TA-VIGOR, 10 pins', 'B0DLFZSZFJ', 'used in the original'), us: us('uxcell, 10 pins', 'B07MDFSJJ1')},
+  {what: 'LM3UU bearing', icon: 'bearing0', for: ['spring'], need: '2 for each pen', uk: uk('sourcing map, 6 bearings', 'B0DNSRWY3F', 'used in the original'), us: us('uxcell, 6 bearings', 'B0D9N8XCP8')},
+  {what: 'Spring 5.5 × 17.5 mm', icon: 'coil0', for: ['spring'], need: '2 for each pen', uk: uk('Hilka spring set, 200 pieces', 'B00IJYC1DI', 'use the 5.6 × 17.5 size'), us: us('WMYCONGCONG spring set, 200 pieces', 'B0B9B925KD', 'use the 7/32″ × 11/16″ size')},
+  {what: 'M5 × 20 screw', icon: 'm5x20', for: ['auto'], need: '4', uk: uk('A2 steel, 5 screws', 'B08KHMN2GL'), us: us('Glarks M3/M4/M5 set, 510 pieces', 'B08HHZHXTP', 'has the nuts too')},
+  {what: 'M5 nut', icon: 'nut5', for: ['auto'], need: '4', uk: uk('A2 steel, 20 nuts', 'B0080VPFGA'), us: us('In the Glarks set', 'B08HHZHXTP')}];
+
 export const PAGES = [
 {id: 'cover', kind: 'cover', title: 'PlotterTwist', text: 'Turn an old Ender 5 into a machine that draws and paints',
   views: [{src: 'cover', box: [0, 0, 100, 100], az: 28, el: 27, zoom: 1.42, shift: [330, 215], tint: {...PENS, ...RIG, tool_pen: '#3aa655', dock: NEWC(), station: NEWC(), t0_fr: NEWC(), t2_fr: NEWC(), t3_fr: NEWC(), tool_fr: NEWC(), t0_carr: NEWC(), t2_carr: NEWC(), t3_carr: NEWC(), tool_carr: NEWC(), base: NEWC(), cardmod: NEWC(), frame: NEWC(), palette: NEWC(), palframe: NEWC(), clip: NEWC()}}]},
@@ -32,6 +47,9 @@ export const PAGES = [
     {head: 'Brush', for: 'brush', span: 7, cells: [['mag6', 11], ['mag12', 4], ['g3x8', 1], ['g3x5', 1], ['nut3', 2]]}, {head: 'Pen station', for: 'auto', span: 7, cells: [['m5x20', 4], ['nut5', 4]]},
     {head: 'Spring pen, for each pen', for: 'spring', span: 14, cells: [['pin0', 2], ['bearing0', 2], ['coil0', 2], ['m3x10', 4], ['m3x8', 4], ['nut3', 8], ['mag12', 2]]}],
   foot: 'Everyone needs a 2.5 mm hex key and superglue. A brush also needs a 1.5 mm key, and the station a 4 mm key. For A4 you need a 6 mm acrylic plate of 297 × 210 mm.'},
+
+{id: 'shop', kind: 'shop', title: 'Where to buy', text: 'Suggestions on Amazon in the UK and the US. Any product of the same size works.',
+  foot: 'Found on 22 December 2026. Only the size and the pack were compared, from the search results. Check both, and the price, before you order.'},
 
 {id: 'print', kind: 'prints', title: 'What to print', text: 'Every part is shown the way it lies on the print bed. None of them needs supports.', cols: 12,
   more: [{head: 'Everyone', span: 4, cells: [['05', 4, 'on its side, PETG'], ['06b', 1, 'on its back']]}, {head: 'A5', for: 'a5', span: 6, cells: [['01', 1, 'skirt off'], ['02', 1], ['03', 1, 'turn it over']]}, {head: 'A4', for: 'a4', span: 2, cells: [['25d', 2]]},
