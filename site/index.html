@@ -99,6 +99,7 @@ td small{display:block;color:var(--soft);font-size:15px}
 
 .warn{background:var(--red);color:#fff;border-radius:8px;padding:20px 22px;margin-top:32px;max-width:none}
 .warn b{font-size:20px;display:block;margin-bottom:4px}
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 56px;margin-top:26px}.cmp ul{list-style:none;margin:8px 0 0;padding:0}.cmp li{position:relative;padding:12px 0 12px 34px;border-top:1px solid var(--line)}.cmp li b{display:block}.cmp li::before{position:absolute;left:0;top:4px;font-weight:800;font-size:28px;line-height:1.4}.cmp .plus li::before{content:'+';color:var(--link)}.cmp .minus li::before{content:'−';color:var(--red)}@media(max-width:760px){.cmp{grid-template-columns:minmax(0,1fr)}}
 .chk{columns:2;column-gap:56px;padding:0;margin-top:22px;list-style:none}
 .chk li{break-inside:avoid;padding:10px 0 10px 34px;position:relative}
 .chk li::before{content:"";position:absolute;left:0;top:13px;width:18px;height:18px;border:2.5px solid var(--red);border-radius:3px}
@@ -174,7 +175,7 @@ nav .scroll a{padding:12px 8px}}
 <div class="two">
 <div><h3>Also handy</h3><ul>
 <li>Write letters in 19 single-line fonts, with a wobble setting so no two are quite alike. Kanji, kana and emoji work too.</li>
-<li>Queue several cards and click the printer's knob when the next one is in place.</li>
+<li>Queue several cards and press Resume when the next one is in place. With the plotter firmware you can click the printer's knob instead.</li>
 <li>Preview a drawing line by line before the pen touches paper.</li>
 <li>Draw on A5 cards or A4 sheets, each with its own saved settings.</li>
 <li>Control it from your own scripts, or let Claude do it through the built-in <a href="https://github.com/rmeertens/PlotterTwist/blob/main/docs/API.md">API and MCP server</a>.</li>
@@ -183,7 +184,7 @@ nav .scroll a{padding:12px 8px}}
 <li>It can't reach a whole A4 sheet. The head covers about 239 mm of the 297 mm width.</li>
 <li>You load the brush by hand. Dipping it in paint automatically is designed but hasn't been tried on the machine.</li>
 <li>A fixed pen needs a precise height, and changing pens automatically needs precise positions. Start with one pen.</li>
-<li>With the plotter firmware installed, the printer can't heat, so it no longer 3D prints.</li>
+<li>The hotend comes off, so the Ender 5 no longer 3D prints until you put it back. The <a href="#firmware">plotter firmware</a> is optional.</li>
 </ul></div>
 </div>
 </div></section>
@@ -193,7 +194,7 @@ nav .scroll a{padding:12px 8px}}
 <div class="how">
 <div><img src="parts/06b.png" alt="The dock, a flat plate with two cones and four round magnet pockets" width="480" height="360"><h3>A dock replaces the hotend</h3><p>Three screws hold it on the carriage. It uses the printer's own threaded holes.</p></div>
 <div><img src="parts/07.png" alt="The holder, a back plate with a hexagonal sleeve" width="480" height="360"><h3>Holders click on</h3><p>Four magnets pull a holder to the dock, and two cones put it in the same place every time.</p></div>
-<div><img src="parts/22d.png" alt="The tool station, a long bar with four numbered ports" width="480" height="360"><h3>A station parks spare pens</h3><p>It sits on the front beam. The head slides a pen into a port, backs away and picks up the next. It works with spring pens only.</p></div>
+<div><img src="parts/22d.png" alt="The tool station, a long bar with four numbered ports" width="480" height="360"><h3>A station parks spare pens</h3><p>It sits on the front beam. The head slides a pen into a port, backs away and picks up the next. It holds four spring pens, and you can print it in one or two pieces.</p></div>
 <div><img src="parts/holder_spring.png" alt="The assembled spring pen holder: a pen clamped in a carriage that slides on two pins, with a spring on each pin" width="480" height="360"><h3>Spring pen</h3><p>Two springs press the pen down. The deeper the head goes after the pen touches the paper, the harder they press, so you can tune the pressure.</p></div>
 <div><img src="parts/holder_fixed.png" alt="The assembled fixed pen holder: a back plate with a round tube, and a pen held by three screws" width="480" height="360"><h3>Fixed pen</h3><p>Three screws hold the pen at one height. It is the least to build. Nothing gives way, so you must calibrate the height precisely, and again each time you change the pen.</p></div>
 <div><img src="parts/holder_brush.png" alt="The assembled brush holder: a brush in a plunger that slides in a sleeve" width="480" height="360"><h3>Brush</h3><p>The brush sits in a plunger that slides freely, so gravity presses it on the card. It lifts if it hits something.</p></div>
@@ -209,7 +210,12 @@ nav .scroll a{padding:12px 8px}}
 <label><input type="radio" name="size" id="s5" value="a5" checked>A5 cards</label>
 <label><input type="radio" name="size" id="s4" value="a4">A4 sheets, pens only</label>
 <label><input type="radio" name="size" id="sb" value="both">Both</label></fieldset>
-<fieldset><legend>Spring pens</legend><div id="sp"></div><label><input type="checkbox" id="stn">Station, so the printer changes them itself</label><small>For pens of 9, 9.5 or 10 mm. Springs press it down, and you tune the pressure. More to build. Get one pen drawing well before you add the station. While pens are parked in it, A4 loses a strip at the front, and you can't use a brush.</small></fieldset>
+<fieldset><legend>Spring pens</legend><div id="sp"></div><small>For pens of 9, 9.5 or 10 mm. Springs press it down, and you tune the pressure. More to build.</small></fieldset>
+<fieldset><legend>Who changes the pens</legend>
+<label><input type="radio" name="st" id="hn" checked>You, by hand</label>
+<label><input type="radio" name="st" id="stn">Station in one piece</label><small>Works with any firmware, but performs less well.</small>
+<label><input type="radio" name="st" id="st2p">Station in two pieces</label><small>Performs better. It needs the plotter firmware, so that gets selected too.</small>
+<small>Both hold four spring pens. Get one pen drawing well before you add a station. While pens are parked in it, A4 loses a strip at the front, and you can't use a brush.</small></fieldset>
 <fieldset><legend>Fixed pens</legend><div id="fx"></div><small>The least to build. Nothing gives way, so you must calibrate the height precisely.</small></fieldset>
 <fieldset><legend>Brushes</legend><div id="bs"></div><small>Gravity presses it down. For A5 only. You load the brush with paint by hand, because the printer can't dip it by itself yet.</small>
 <label><input type="checkbox" id="pal" checked>Flat palette with a sticker you throw away</label>
@@ -217,6 +223,9 @@ nav .scroll a{padding:12px 8px}}
 <fieldset><legend>Where you print the parts</legend>
 <label><input type="radio" name="on" id="o2" checked>A second printer</label>
 <label><input type="radio" name="on" id="o1">The Ender 5 itself</label><small>We recommend a second printer, such as the Prusa CORE One+. Every part fits on its 250 × 220 mm bed. On the Ender 5, print everything before you convert it.</small></fieldset>
+<fieldset><legend>Firmware of the Ender 5</legend>
+<label><input type="radio" name="fw" id="fk" checked>Keep what it has</label>
+<label><input type="radio" name="fw" id="fp">Plotter firmware</label><small>Start with what it has. You can install the other one later. <a href="#firmware">Compare them</a></small></fieldset>
 <fieldset style="margin:0"><legend>The three wide A5 parts</legend>
 <label><input type="radio" name="sp" id="wh" checked>In one piece</label>
 <label><input type="radio" name="sp" id="sl">Split, then glued together</label><small>In one piece they need a bed of 235 × 220 mm. The split parts fit the Ender 5. They were checked in 3D, but nobody has printed them yet.</small></fieldset>
@@ -233,6 +242,27 @@ nav .scroll a{padding:12px 8px}}
 <p class="note">The links go to Amazon UK and US unless noted. They are suggestions, and any product of the same size works. They were found on 22 December 2026 from search results, so check the size, pack and price before you order. The spring sets are the least certain match.</p>
 </div>
 </div>
+</div></section>
+
+<section class="band" id="firmware"><div class="in">
+<h2>Do you want the plotter firmware?</h2>
+<p class="lead">It is optional. Homing, A5 cards, the queue, the control panel and the one-piece pen station work without it, and you can install it later.</p>
+<div class="cmp">
+<div class="plus"><h3>What you gain</h3><ul>
+<li><b>Cancel stops at once</b>Without it, the printer first finishes the moves it already has. That takes a few seconds.</li>
+<li><b>The knob resumes a pause</b>Click it after a pen change or when the next card is in. Without it, you press Resume in the control panel.</li>
+<li><b>25 mm more reach to the left</b>On A4 the pen covers about 239 mm of the width. Without it, about 220 mm. A5 does not need it.</li>
+<li><b>You can use the two-piece pen station</b>It performs better, but the head has to reach X −11. The one-piece station stays between X 0 and 220.</li>
+<li><b>The heaters can never switch on</b>You can also unplug the temperature sensor with the hotend. Without it, the sensor must stay plugged in.</li>
+</ul></div>
+<div class="minus"><h3>What it costs</h3><ul>
+<li><b>No more 3D printing</b>To print again you have to put a normal firmware and the hotend back. Get a copy of that firmware first.</li>
+<li><b>You have to flash the board</b>Some boards have no bootloader and need an extra programmer.</li>
+<li><b>Not for every Ender 5</b>The file is for the original one with the 8-bit board (1284p). If <code>M503</code> says <code>Z800</code>, you have to build it yourself.</li>
+<li><b>It resets the saved settings</b>Send <code>M503</code> first and keep the reply.</li>
+</ul></div>
+</div>
+<p class="note">PlotterTwist first drew on TH3D firmware without these changes. It has not been tried on the firmware that Creality puts on the printer, so start with one simple drawing.</p>
 </div></section>
 
 <section class="band tint"><div class="in">
@@ -268,8 +298,8 @@ nav .scroll a{padding:12px 8px}}
 <h2>Questions</h2>
 <div style="margin-top:24px">
 <details open><summary>Does it work with another printer?</summary><p>Not without changes. The dock fits the Ender 5's carriage, and the clips and base plate fit its bed. The full design is in the <code>fusion</code> folder as a Fusion file and as STEP, so you can adapt it.</p></details>
-<details><summary>Can I go back to 3D printing?</summary><p>The dock comes off with three screws, so the hotend can go back on. You also need to put heating-capable firmware back, because the plotter firmware never switches a heater on.</p></details>
-<details><summary>Do I have to change the firmware?</summary><p>No, but it helps. It stops the drawing quickly when you cancel, lets you continue a pause with the printer's knob, and doesn't mind that the temperature sensor is gone. If you keep your own firmware, leave the sensor plugged in and never heat the hotend.</p></details>
+<details><summary>Can I go back to 3D printing?</summary><p>The dock comes off with three screws, so the hotend can go back on. If you installed the plotter firmware, also put a normal firmware back, because the plotter firmware never switches a heater on.</p></details>
+<details><summary>Do I have to change the firmware?</summary><p>No, the <a href="#firmware">plotter firmware</a> is optional. Only the pen station in two pieces needs it. If you keep your own firmware, leave the temperature sensor plugged in and never heat the loose hotend.</p></details>
 <details><summary>Which pens fit?</summary><p>Fixed holders take pens of 5 and 9.5 mm. The spring pen holder takes pens of 9, 9.5 or 10 mm, and the printer can change those itself. Brush handles can be 6, 7, 7.25 or 10.5 mm. You can change the size in the Fusion file and export your own.</p></details>
 <details><summary>What about jars of paint?</summary><p>There is an optional tray for five Bonne Maman mini jam jars, next to the flat palette. The jars are 46 mm high, so take them out before you draw with a spring pen, and never leave them on the bed while pens are parked in the station.</p></details>
 </div>
@@ -377,10 +407,11 @@ const PART={
 '16':['Fixed pen holder, 9.5 mm','16_pen_cartridge_9.5mm_direct','Print upright.'],
 '16b':['Fixed pen holder, 5 mm','16b_pen_cartridge_5mm_direct','Print upright with a brim.'],
 '19f':['Spring pen frame','19f_spring_pen_swap_frame_long_pins_one_piece','Print on its back, as exported.'],
-'20d':['Station, one pen','20d_tool_station_1_port','Print on its back, as exported.'],
-'22d':['Station, four pens','22d_tool_station_4_ports_v6_whole','238.5 mm long. Print on its back, as exported.'],
-'22l':['Station, left half','22d_tool_station_4_ports_v6_left_ports_1_2','Ports 1 and 2. Print on its back, as exported.'],
-'22r':['Station, right half','22d_tool_station_4_ports_v6_right_ports_3_4','Ports 3 and 4. Print on its back, as exported.'],
+'22cl':['Two-piece station, left','22c_tool_station_4_ports_left_ports_1_2','Ports 1 and 2. Print on its back, as exported.'],
+'22cr':['Two-piece station, right','22c_tool_station_4_ports_right_ports_3_4','Ports 3 and 4. Print on its back, as exported.'],
+'22d':['One-piece station','22d_tool_station_4_ports_v6_whole','238.5 mm long. Print on its back, as exported.'],
+'22l':['One-piece station, left half','22d_tool_station_4_ports_v6_left_ports_1_2','Ports 1 and 2. The whole one is too long for the Ender 5. Print on its back.'],
+'22r':['One-piece station, right half','22d_tool_station_4_ports_v6_right_ports_3_4','Ports 3 and 4. The whole one is too long for the Ender 5. Print on its back.'],
 '04b':['Palette base','04b_palette_module','Print flat. PETG or PLA.'],
 '04c':['Palette frame','04c_palette_frame','Print flat, round bar up. PETG.'],
 '04':['Jam jar tray','04_paint_module_5_jars','Print flat. PETG only.'],
@@ -438,14 +469,14 @@ const show=(p,li)=>{
 };
 const list=()=>{
   const z=document.querySelector('[name=size]:checked').value,a5=z!=='a4',a4=z!=='a5',br=a5?n.br:0,w=$('bw').value,aw=$('aw').value,pl=br,own=$('o1').checked;
-  $('stn').disabled=!n.au;const st=n.au&&$('stn').checked;
+  for(const i of ['hn','stn','st2p'])$(i).disabled=!n.au;const st=n.au&&!$('hn').checked;
   $('bw').disabled=!a5;document.querySelectorAll('[data-n=br]').forEach(x=>x.disabled=!a5);const pal=br>0&&$('pal').checked,jars=br>0&&$('jars').checked,split=$('sl').checked;
   $('pal').disabled=$('jars').disabled=!br;$('wh').disabled=$('sl').disabled=!a5;
   const p=[];const add=(k,q)=>q&&p.push([k,q,...PART[k]]);
   if(a5)for(const k of split?['01sa','01sb','01sc','01sd','02sa','02sb','03sa','03sb']:['01','02','03'])add(k,1);if(a4)add('25d',2);
   add('05',4);add('06b',1);add('07',pl);
   if(br)p.push(['08',br,`Plunger, ${w} mm brush`,BR[w][0],'Flip it in the slicer, collar down.']);
-  add('16',n.p95);add('16b',n.p5);add('19f',n.au);if(n.au)p.push(['18g',n.au,`Spring pen carriage, ${aw} mm`,'18g_spring_pen_carriage_long_side_screws'+AU[aw],'Print standing, as exported.']);if(st){if(n.au===1)add('20d',1);else if(own){add('22l',1);add('22r',1)}else add('22d',1)}
+  add('16',n.p95);add('16b',n.p5);add('19f',n.au);if(n.au)p.push(['18g',n.au,`Spring pen carriage, ${aw} mm`,'18g_spring_pen_carriage_long_side_screws'+AU[aw],'Print standing, as exported.']);if(st){if($('st2p').checked){add('22cl',1);add('22cr',1)}else if(own){add('22l',1);add('22r',1)}else add('22d',1)}
   if(pal){add('04b',1);add('04c',1)}add('04',jars?1:0);
   const thin=w==='10.5',g5=BR[w][1]==='M3 × 5';
   const h=[
@@ -464,8 +495,8 @@ const list=()=>{
   [2*n.au,'Steel pins, 3 × 70 mm','Guides for the spring pens','pin'],
   [4*n.au,'LM3UU linear bearings','3 mm bore, 7 mm outside, 10 mm long','lm'],
   [2*n.au,'Compression springs, 5.5 × 17.5 mm','They must slide over a 3 mm pin','spr'],
-  [st?(n.au===1?2:4):0,'M5 × 20 socket head screws','Bolt the station to the front beam','m5'],
-  [st?(n.au===1?2:4):0,'M5 hex nuts','Slide into the front beam','n5'],
+  [st?4:0,'M5 × 20 socket head screws','Bolt the station to the front beam','m5'],
+  [st?4:0,'M5 hex nuts','Slide into the front beam','n5'],
   [pal?1:0,'Sheet of full-page A4 label paper','For the throw-away palette stickers'],
   [jars?5:0,'Mini jam jars, 34 mm wide at the bottom','For the paint. One can hold water','jar'],
   [1,'Tube of superglue','For the magnets'+(a5&&split?' and the split parts':'')]].filter(r=>r[0]);
@@ -473,7 +504,7 @@ const list=()=>{
   cur={p,h,tot};
   const big=own?p.filter(x=>BIG[x[0]]):[];
   $('big').hidden=!big.length;$('big').innerHTML=big.length?`<b>The Ender 5 can't print three of these parts:</b> ${big.map(x=>x[2].toLowerCase()).join(', ')}. They are 227 to 235 mm wide, and it prints 220 mm. Choose the split versions, print those three on a bigger printer, or choose A4.`:'';
-  show(p,([k,q,t,f,d])=>{const id='p:'+f,x=has(id,q);return `<li data-f="${f}" class="${x?'done':''}"><div class="im"><img src="parts/${/^22[lr]/.test(k)?'22d':k}.png" alt="" width="480" height="360"><div class="q">${q}×</div></div><label class="tick"><input type="checkbox" data-t="${id}" data-q="${q}"${x?' checked':''}>Printed<span hidden> ${t}</span></label><b>${t}</b><span>${d}${own&&DIAG[k]?' Turn it diagonally on the Ender 5.':''}</span><a href="${RAW+encodeURIComponent(f)}.stl" download>Download STL<span hidden> ${t}</span></a></li>`});
+  show(p,([k,q,t,f,d])=>{const id='p:'+f,x=has(id,q);return `<li data-f="${f}" class="${x?'done':''}"><div class="im"><img src="parts/${/^22[lr]/.test(k)?'22c'+k[2]:k}.png" alt="" width="480" height="360"><div class="q">${q}×</div></div><label class="tick"><input type="checkbox" data-t="${id}" data-q="${q}"${x?' checked':''}>Printed<span hidden> ${t}</span></label><b>${t}</b><span>${d}${own&&DIAG[k]?' Turn it diagonally on the Ender 5.':''}</span><a href="${RAW+encodeURIComponent(f)}.stl" download>Download STL<span hidden> ${t}</span></a></li>`});
   $('hw').innerHTML=h.map(r=>{const id='b:'+r[1],x=has(id,r[0]);return `<tr class="${x?'done':''}"><td class="ck"><label><input type="checkbox" data-t="${id}" data-q="${r[0]}" aria-label="Got it: ${r[0]} ${r[1]}"${x?' checked':''}></label></td><td class="qn">${r[0]}</td><td><span class="nm">${r[1]}</span>${r[2]?`<small>${r[2]}</small>`:''}${buy(r[3])}</td></tr>`}).join('');
   heads();
   for(const k in n)$('o_'+k).textContent=k==='br'?br:n[k];
@@ -481,10 +512,12 @@ const list=()=>{
 };
 $('f').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;const k=b.dataset.n;n[k]=Math.max(0,Math.min(k==='au'?4:6,n[k]+ +b.dataset.d));list()});
 $('f').addEventListener('change',list);
-const IDS=['s5','s4','sb','stn','o1','o2','pal','jars','wh','sl'];
-if(mem.s){for(const k in n)if(mem.s.n&&Number.isInteger(mem.s.n[k]))n[k]=mem.s.n[k];for(const i of IDS)if(i in mem.s)$(i).checked=mem.s[i];if(BR[mem.s.bw])$('bw').value=mem.s.bw;if(mem.s.aw in AU)$('aw').value=mem.s.aw;if(!document.querySelector('[name=size]:checked'))$('s5').checked=true;if(!$('o1').checked)$('o2').checked=true;if(!('sl'in mem.s)&&$('o1').checked)$('sl').checked=true}
+const IDS=['s5','s4','sb','hn','stn','st2p','fk','fp','o1','o2','pal','jars','wh','sl'];
+if(mem.s){for(const k in n)if(mem.s.n&&Number.isInteger(mem.s.n[k]))n[k]=mem.s.n[k];for(const i of IDS)if(i in mem.s)$(i).checked=mem.s[i];if(BR[mem.s.bw])$('bw').value=mem.s.bw;if(mem.s.aw in AU)$('aw').value=mem.s.aw;if(!document.querySelector('[name=size]:checked'))$('s5').checked=true;if(!$('o1').checked)$('o2').checked=true;if(!('sl'in mem.s)&&$('o1').checked)$('sl').checked=true;if(!$('stn').checked&&!$('st2p').checked)$('hn').checked=true}
 // the Ender 5 itself needs the split parts, a second printer doesn't. You can still change it.
 $('o1').addEventListener('change',()=>$('sl').checked=true);$('o2').addEventListener('change',()=>$('wh').checked=true);
+// the station in two pieces needs the plotter firmware
+$('st2p').addEventListener('change',()=>$('fp').checked=true);$('fk').addEventListener('change',()=>{if($('st2p').checked)$('stn').checked=true});
 const keep=()=>{mem.s={n:{...n},bw:$('bw').value,aw:$('aw').value};for(const i of IDS)mem.s[i]=$(i).checked;save()};
 $('f').addEventListener('click',keep);$('f').addEventListener('change',keep);list();
 $('print').addEventListener('change',e=>{const c=e.target;if(!c.dataset.t)return;if(c.checked)mem.t[c.dataset.t]=+c.dataset.q;else delete mem.t[c.dataset.t];c.closest('li,tr').classList.toggle('done',c.checked);save();heads()});
@@ -522,31 +555,31 @@ const GH='https://github.com/rmeertens/PlotterTwist/blob/main/';
 const pre=(id,t)=>`<pre id="${id}">${t}</pre><button class="copy" type="button" data-c="${id}">Copy</button>`;
 // [title, text, what you need, note after the setup label, text-only]. FOR says which setup a step is for; data-for does the same for a part of a step.
 const JOIN=['Glue the split parts together','Lay baking paper on a flat surface. Put the pieces down the way they were printed and press them into each other from above. If they fit, take them apart, put superglue on the seams and press them together again. Keep them flat until the glue is dry, then sand the seam of the card module smooth, because a step there shows in the drawing. The other pictures show the one-piece parts.',['Superglue','Baking paper','Sandpaper']];
-const NAME={split:'A5, split parts',a5:'A5',a4:'A4',fixed:'Fixed pen',brush:'Brush',spring:'Spring pen',station:'Pen station'};
-const FOR={join:'split',1:'a5',6:'a5',7:'a5',8:'a5',9:'a4',10:'fixed',11:'brush',12:'spring',13:'spring',14:'spring',15:'station',21:'station'};
+const NAME={split:'A5, split parts',a5:'A5',a4:'A4',fixed:'Fixed pen',brush:'Brush',spring:'Spring pen',station:'Pen station',fw:'Plotter firmware'};
+const FOR={join:'split',1:'a5',3:'fw',6:'a5',7:'a5',8:'a5',9:'a4',10:'fixed',11:'brush',12:'spring',13:'spring',14:'spring',15:'station',21:'station'};
 const STEPS=[
 ['Glue the magnets in the bed parts','Glue one magnet of each pair. Let the second one snap onto it, then glue that one into the other part. This way every pair attracts. A magnet that is the wrong way round pushes the parts apart, so check each one before the glue sets.',['30 magnets, 6 × 2 mm',['3 more to hold the palette or jar tray','pal jars']]],
 ['Do the same for the dock and the other parts','The dock has four large pockets.<span data-for="fixed brush"> So has the holder of a fixed pen or a brush.</span><span data-for="pal jars"> The small magnets are for the palette or the jar tray.</span><span data-for="spring"> Spring pens get their magnets in step 13.</span>',['4 magnets, 12 × 3 mm, for the dock',['4 more for each fixed pen or brush holder','fixed brush'],['11 magnets, 6 × 2 mm, for the palette','pal'],['3 magnets, 6 × 2 mm, for the jar tray','jars']]],
-['Install the plotter firmware',`<span data-for="own"><b>Print all your parts first.</b> After this step the Ender 5 can't print until you convert it back.</span> Send <code>M503</code> to the printer and save the reply. If it says <code>Z800</code>, don't use the ready-made file. Otherwise flash <code>TH3DUF_R2_ender5_knobresume.hex</code>, then send <code>M502</code> and <code>M500</code>. Send <code>M105</code> to check it: the answer should be <code>T:20.00 /0.00</code>. The file is only for the original Ender 5 with its 8-bit board. The <a href="${GH}firmware/README.md">firmware notes</a> explain how to flash it, and which three OctoPrint scripts make the knob work.`,0,'Optional, but recommended',1],
-['Take the hotend off','<span data-for="own"><b>Print all your parts first.</b> After this step the Ender 5 can\'t print until you convert it back.</span> Switch the printer off and let it cool. Undo the two screws of the fan shroud and the two of the hotend. The two hex standoffs stay on. Tie the hotend out of the way. Without the plotter firmware, leave its temperature sensor plugged in, or the printer stops with an error.',['2.5 mm hex key']],
+['Install the plotter firmware',`<span data-for="own"><b>Print all your parts first.</b> After this step the Ender 5 can't print until you convert it back.</span> Send <code>M503</code> to the printer and save the reply. If it says <code>Z800</code>, don't use the ready-made file. Otherwise flash <code>TH3DUF_R2_ender5_knobresume.hex</code>, then send <code>M502</code> and <code>M500</code>. Send <code>M105</code> to check it: the answer should be <code>T:20.00 /0.00</code>. The file is only for the original Ender 5 with its 8-bit board. The <a href="${GH}firmware/README.md">firmware notes</a> explain how to flash it, and which three OctoPrint scripts make the knob work.`,0,'Optional',1],
+['Take the hotend off','<span data-for="own"><b>Print all your parts first.</b> After this step the Ender 5 can\'t print until you convert it back.</span> Switch the printer off and let it cool. Undo the two screws of the fan shroud and the two of the hotend. The two hex standoffs stay on. Tie the hotend out of the way. <span data-for="stock"> <b>Leave its temperature sensor plugged in,</b> or the printer stops with an error, and never heat it while it hangs loose. With the plotter firmware you can unplug it.</span>',['2.5 mm hex key']],
 ['Bolt the dock on','The dock fits the original Ender 5, where the two hex standoffs are 14 mm apart. The side marked BACK goes against the carriage. Its two sockets slip over the hex standoffs, and the open corner goes around the wheel nut.',['3 M3 × 10 screws','2.5 mm hex key']],
 ['Clip the base plate on','Lay it on the glass with its left and right edges level with the bed. Push on two clips per side, 75 and 145 mm from the front. Always push the plate against the same stop at the back, so your calibration stays right. The clips fit a bed that is 7.5 mm thick with the glass on, and need about 10 mm of free space under its edges.'],
 ['Drop the card holder in','It goes at the back, and the magnets pull it into place.<span data-for="pal jars"> The narrow palette or jar tray goes at the front.</span>'],
 ['Lay the card in and close the frame',`The card lies landscape in its pocket. The frame goes on top with its tab at the back.<span data-for="pal"> For the palette, print the <a href="${GH}templates/palette_stickers_A4.pdf">palette sticker</a> at 100%, stick it in and put the small frame over it.</span><span data-for="jars"> The jars drop into their tray. Take them out before you draw with a spring pen, because its frame would hit them.</span>`],
-['Put the A4 plate on','The two holders take the place of the A5 base plate, and your four clips hold them. Glue 14 magnets into the slots, all the same way up, and lay the acrylic plate in between. Test the other 14, mark the side that attracts and use them on top of the paper. Then choose the A4 setup in the Settings tab.',['28 magnets, 25 × 8 × 2 mm','6 mm acrylic plate, 297 × 210 mm']],
+['Put the A4 plate on','The two holders take the place of the A5 base plate, and your four clips hold them. Glue 14 magnets into the slots, all the same way up, and lay the acrylic plate in between. Test the other 14, mark the side that attracts and use them on top of the paper. Then choose the A4 setup in the Settings tab.<span data-for="stock"> Without the plotter firmware the head can\'t go left of X 0, so also set the left edge of the printable area to 15 or more.</span>',['28 magnets, 25 × 8 × 2 mm','6 mm acrylic plate, 297 × 210 mm']],
 ['Put a pen in the holder','Push the three nuts into the slots on the side. Slide the pen in from the top and tighten the three screws.',['3 M3 × 10 screws, or M3 × 12 for a 5 mm pen','3 M3 nuts','2.5 mm hex key']],
 ['Put a brush in its holder','Put in the nuts, one from the top and one from below. Slide the brush in and tighten both set screws. Then drop the plunger into the holder. It moves up and down freely, so only its own weight presses on the card.',['2 nuts and 2 set screws, sizes as in your list']],
 ['Spring pen: the carriage','Push four nuts in from the front, one in from below and one in from the top. Slide two bearings up into each hole and turn their set screws in from the sides until they just touch. A squeezed bearing jams.',['4 LM3UU bearings','4 M3 × 5 set screws','6 M3 nuts','1.5 mm hex key']],
 ['Spring pen: the frame','Push the four nuts in from the sides and start the four screws, but leave the holes for the pins open. Glue magnets into only two of the four pockets, diagonally. With all four, the pen holds on too tightly for the station to pull it off.',['4 M3 × 8 screws','4 M3 nuts','2 magnets, 12 × 3 mm','2.5 mm hex key']],
 ['Spring pen: put it together','Stand the springs in the carriage, press them down a little and slide it in from the side. Drop the pins through and tighten their four screws. Then slide the pen in and tighten its two screws. The pen should spring back when you push the tip up.',['2 steel pins, 3 × 70 mm','2 springs, 5.5 × 17.5 mm','2 M3 × 10 screws','2.5 mm hex key']],
-['Bolt the pen station on','It sits on the front top beam with its ridge in the slot. The corner post closes the slot, so loosen the beam at one end to slide the nuts in, or use M5 drop-in T-nuts. Put the station on and start the bolts.',['4 M5 × 20 screws','4 M5 nuts','4 mm hex key']],
+['Bolt the pen station on','It sits on the front top beam with its ridge in the slot. The corner post closes the slot, so loosen the beam at one end to slide the nuts in, or use M5 drop-in T-nuts. Put the station on and start the bolts.<span data-for="st2"> Push the two halves against each other. Each has two bolts.</span>',['4 M5 × 20 screws','4 M5 nuts','4 mm hex key']],
 ['Click the holder onto the dock','The two cones line it up and the magnets hold it. Take it off again before you home the printer.'],
 ['Connect the software','Connect the printer to the computer that runs OctoPrint. On your own computer you need Python 3 and the PlotterTwist files:'+pre('c1','git clone https://github.com/rmeertens/PlotterTwist.git\ncd PlotterTwist')+'<p>Make a file called <code>.secrets.env</code> in that folder with the address and API key of your OctoPrint. Keep it to yourself.</p>'+pre('c2','OCTOPRINT_URL=http://octopi.local\nOCTOPRINT_KEY=your-key-here')+'<p>Start the control panel and open <code>http://localhost:8765</code>.</p>'+pre('c3','python3 server.py'),0,0,1],
 ['Home the printer without a holder','To find its zero, the Ender 5 lifts the bed up towards the head. Press Home all, wait until the bed has dropped again, and only then click the holder on.'],
 ['Tell it where the pen is','Choose your paper size in the Settings tab. Then move the pen until it just touches the paper at the point below. Send <code>M114</code> to read the printer\'s position. The offset is that position minus the numbers of the point. Fill it in on the Settings tab, draw the outline from the same tab and check that it stays on the paper.</p><ul class="dep"><li data-for="a5"><b>A5:</b> 3 mm inside the back left corner of the frame, X 19.5, Y 199.9, Z 5.</li><li data-for="a4"><b>A4:</b> the middle of the sheet, X 117.5, Y 107.5, Z 17.1.</li><li data-for="fixed"><b>Fixed pen:</b> get Z right to 0.1 mm, because this holder doesn\'t give way.</li></ul><p>'],
 ['Set the pressure','The pen-down depth in the Settings tab is how far the head goes on after the tip touches the paper.</p><ul class="dep"><li data-for="fixed"><b>Fixed pen, 0.2 to 0.5 mm.</b> Every tenth of a millimetre counts. The standard depth of 1 mm is too much.</li><li data-for="brush"><b>Brush, 1 mm.</b> Gravity sets the pressure, not the depth. For more pressure, put M8 nuts on the collar.</li><li data-for="spring"><b>Spring pen, 1 to 3 mm.</b> Start at 1 mm and go deeper until the line is even.</li></ul><p>'],
-['Line the station up and load it',`Put a pen on the head and move it to X 81.25, Y 0. Slide the station until the pen drops into port 2, then tighten the bolts and load the other ports by hand. Set every port in the Tools tab. It must be right to a quarter of a millimetre, and the <a href="${GH}TOOL_POSITIONS.md">port calibration</a> shows how. Start every job with all pens parked and the head empty.</p><p><b>The parked pens hang over the front of the bed.</b><span data-for="a4"> On A4, set the printable area to start at Y 40 or further back.</span><span data-for="brush"> Take the pens out before you paint with a brush.</span>`],
-['Draw your first card','Open the Christmas card tab or the Letter tab, make something and press Save &amp; generate. Check the preview, take the pen off and press Draw. The printer homes and pauses. Click the pen on, take its cap off and press Resume. Keep the Cancel button in reach the first time.<span data-for="brush"> For a brush, use the Brush tree tab. The printer waits while you load the brush with paint, then press Resume.</span><span data-for="hand"> With several colours, the printer waits at each change: click the next pen on, then click the knob.</span><span data-for="station"> With the pen station, the printer takes each colour from its own port.</span>']];
+['Line the station up and load it',`<span data-for="st1">Put a pen on the head and move it to X 81.25, Y 0. Slide the station until the pen drops into port 2, then tighten the bolts. In the Tools tab, choose “4 ports v6, entrances inside”. </span><span data-for="st2">Put a pen on the head and move it to X 68.5, Y 0. Slide the left half of the two-piece station until the pen drops into port 2. Then do the right half with port 3 at X 140.5, and tighten the bolts. In the Tools tab, choose “4 ports v5 bolted 5.5 mm left”, and let the head reach X from −11 to 220. </span>Load the other ports by hand. Then set every port in the Tools tab. It must be right to a quarter of a millimetre, and the <a href="${GH}TOOL_POSITIONS.md">port calibration</a> shows how. Start every job with all pens parked and the head empty.</p><p><b>The parked pens hang over the front of the bed.</b><span data-for="a4"> On A4, set the printable area to start at Y 40 or further back.</span><span data-for="brush"> Take the pens out before you paint with a brush.</span>`],
+['Draw your first card','Open the Christmas card tab or the Letter tab, make something and press Save &amp; generate. Check the preview, take the pen off and press Draw. The printer homes and pauses. Click the pen on, take its cap off and press Resume. Keep the Cancel button in reach the first time.<span data-for="brush"> For a brush, use the Brush tree tab. The printer waits while you load the brush with paint, then press Resume.</span><span data-for="hand"> With several colours, the printer waits at each change: click the next pen on, then press Resume<span data-for="fw"> or click the knob</span>.</span><span data-for="station"> With the pen station, the printer takes each colour from its own port.</span>']];
 const step=(k)=>{const j=k==='join',[h,b,need,o,plain]=j?JOIN:STEPS[k-1],f=j?k:String(k).padStart(2,'0');return `<li${j?'':` value="${k}"`}${FOR[k]?` data-for="${FOR[k]}"`:''}><div class="n" aria-hidden="true">${j?'':k}</div><div><em>${NAME[FOR[k]]||'Everyone'}${o?`. ${o}`:''}</em><h3>${h}</h3>${b.includes('<pre')?`<div>${b.replace(/^[^<]+/,'<p>$&</p>')}</div>`:`<p>${b}</p>`}${need?`<ul>${need.map(x=>Array.isArray(x)?`<li data-for="${x[1]}">${x[0]}</li>`:`<li>${x}</li>`).join('')}</ul>`:''}</div>${plain?'':`<a class="pic" href="steps/${f}.png"><img src="steps/${f}.png" alt="${j?'':`Step ${k}: `}${h}" loading="lazy"></a>`}</li>`};
 const stage=(t,a,z,x)=>{let o=x?step(x):'';for(let k=a;k<=z;k++)o+=step(k);return `<div class="stage">${t?`<h3>${t}</h3>`:''}<ol class="steps" start="${a}">${o}</ol></div>`};
 $('st1').innerHTML=stage('Prepare the parts',1,2,'join')+stage('Convert the printer',3,5)+stage('Set up the bed',6,9)+stage('Mount a pen or brush',10,14)+stage('Let the printer change pens',15,15)+stage('Click it on',16,16);
@@ -554,15 +587,16 @@ $('st2').innerHTML=stage('',17,22);
 // show only what belongs to the setup chosen in the picker
 const all=document.querySelector('.all');
 const filter=()=>{
-  const a5=!$('s4').checked,a4=!$('s5').checked,on={a5,a4,both:a5&&a4,fixed:n.p95+n.p5>0,brush:a5&&n.br>0,spring:n.au>0,station:n.au>0&&$('stn').checked,own:$('o1').checked};
+  const a5=!$('s4').checked,a4=!$('s5').checked,on={a5,a4,both:a5&&a4,fixed:n.p95+n.p5>0,brush:a5&&n.br>0,spring:n.au>0,station:n.au>0&&!$('hn').checked,own:$('o1').checked,fw:$('fp').checked,stock:$('fk').checked};
+  on.st2=on.station&&$('st2p').checked;on.st1=on.station&&!on.st2;
   on.pal=on.brush&&$('pal').checked;on.jars=on.brush&&$('jars').checked;on.split=a5&&$('sl').checked;
   on.hand=!on.station||on.fixed;
   for(const e of document.querySelectorAll('[data-for]'))e.classList.toggle('off',!all.checked&&!e.dataset.for.split(' ').some(k=>on[k]));
   for(const e of document.querySelectorAll('.stage'))e.classList.toggle('off',!e.querySelector('.steps>li:not(.off)'));
-  const t=[['fixed','fixed pen'],['brush','brush'],['spring','spring pen'],['station','pen station'],['pal','palette'],['jars','jam jars']].filter(x=>on[x[0]]).map(x=>x[1]);
-  document.querySelector('.su').textContent=[a5&&(on.split?'A5 in split parts':'A5'),a4&&'A4',...(t.length?t:['no pen or brush chosen yet'])].filter(Boolean).join(', ');
+  const t=[['fixed','fixed pen'],['brush','brush'],['spring','spring pen'],['st1','one-piece pen station'],['st2','two-piece pen station'],['pal','palette'],['jars','jam jars']].filter(x=>on[x[0]]).map(x=>x[1]);
+  document.querySelector('.su').textContent=[a5&&(on.split?'A5 in split parts':'A5'),a4&&'A4',...(t.length?t:['no pen or brush chosen yet']),on.fw&&'plotter firmware'].filter(Boolean).join(', ');
   // the 3D manual opens with the same setup
-  const w=['a5','a4','fixed','brush','spring','pal','jars','hand'].filter(k=>on[k]);if(on.brush&&!on.pal&&!on.jars)w.push('none');if(on.station)w.push('auto');w.push(on.own?'one':'two');if(a5)w.push(on.split?'split':'whole');
+  const w=['a5','a4','fixed','brush','spring','pal','jars','hand'].filter(k=>on[k]);if(on.brush&&!on.pal&&!on.jars)w.push('none');if(on.station)w.push(on.st2?'st2':'st1');w.push(on.fw?'fw':'stock');w.push(on.own?'one':'two');if(a5)w.push(on.split?'split':'whole');
   $('m3').href='manual/PlotterTwist_build_manual_3D.html'+(all.checked||!t.length?'':'#setup='+w.join());
 };
 all.onchange=filter;$('f').addEventListener('click',filter);$('f').addEventListener('change',()=>{list();filter()});filter();
