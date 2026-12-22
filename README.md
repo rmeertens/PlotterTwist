@@ -40,20 +40,21 @@ New parts are yellow, parts that are already there are grey, and magnets are red
 
 <p align="center"><img src="images/manual/00a_cover.png" width="820" alt="PlotterTwist: an old Ender 5 that draws and paints"></p>
 
-<p align="center"><img src="images/manual/00b_choose.png" width="820" alt="Choose your setup: A5 or A4, pen or brush, pens changed by hand or by the printer"></p>
+<p align="center"><img src="images/manual/00b_choose.png" width="820" alt="Choose your setup: A5 or A4, fixed pen, brush or spring pen, swapped by hand or by the printer"></p>
 
 | Choice | | Print | Steps |
 |---|---|---|---|
-| **Everyone** | | `05` ×4, `06b` | 2 to 5, 16 to 19, 21 |
+| **Everyone** | | `05` ×4, `06b` | 2 to 5, 16 to 20, 22 |
 | **Size** | **A5 card**, for pens and brushes | `01`, `02`, `03` | 1, 6 to 8 |
 | | **A4 sheet**, pens only | `25d` ×2 | 9 |
-| **Pen or brush** | **Pen** | see the next choice | |
-| | **Brush**, A5 only, put on by hand | `07`, `08`, `04b`, `04c` | 11 |
-| **Who changes the pens** | **You, by hand**, with a simple holder | `16` for each pen | 10 |
-| | **The printer**, with spring pens in a station | `18d` and `19e` for each pen, `22d` | 12 to 15, 20 |
+| **Tool** | **Fixed pen**: the least to build, but the height needs **precise calibration** | `16` for each pen | 10 |
+| | **Brush**: gravity presses it down. A5 only | `07`, `08`, `04b`, `04c` | 11 |
+| | **Spring pen**: springs press it down, and you tune the pressure | `18d` and `19e` for each pen | 12 to 14 |
+| **Who swaps the pens** | **You, by hand**: works with every holder | | |
+| | **The printer**, from a station: spring pens only | `22d` | 15, 21 |
 
-You can combine them, and add the A4 plate, the brush or the station later. The dock stays the same. In the 3D version you tap your choices, and it
-shows only the steps you need.
+You can make more than one, and add the A4 plate, another holder or the station later. The dock stays the same. In the 3D version you tap your
+choices, and it shows only the steps you need.
 
 <p align="center"><img src="images/manual/00c_hardware.png" width="820" alt="What to buy, for each choice"></p>
 
@@ -100,21 +101,21 @@ The jar module `04_paint_module_5_jars` fits in the place of the palette.
 
 ### The pens and the brush
 
-<p align="center"><img src="images/manual/10_pen.png" width="820" alt="Step 10 (pens by hand): put a pen in the holder"></p>
+<p align="center"><img src="images/manual/10_pen.png" width="820" alt="Step 10 (fixed pen): put a pen in the fixed holder"></p>
 
 <p align="center"><img src="images/manual/11_brush.png" width="820" alt="Step 11 (brush): put a brush in the floating holder"></p>
 
 Use exactly these set screw lengths: longer ones catch the sleeve. For more pressure, add M8 nuts on the collar.
 
-<p align="center"><img src="images/manual/12_spring-carriage.png" width="820" alt="Step 12 (automatic pens): automatic pen, the carriage"></p>
+<p align="center"><img src="images/manual/12_spring-carriage.png" width="820" alt="Step 12 (spring pen): the carriage"></p>
 
-<p align="center"><img src="images/manual/13_spring-frame.png" width="820" alt="Step 13 (automatic pens): automatic pen, the frame"></p>
+<p align="center"><img src="images/manual/13_spring-frame.png" width="820" alt="Step 13 (spring pen): the frame"></p>
 
-<p align="center"><img src="images/manual/14_spring-join.png" width="820" alt="Step 14 (automatic pens): automatic pen, put it together"></p>
+<p align="center"><img src="images/manual/14_spring-join.png" width="820" alt="Step 14 (spring pen): put it together"></p>
 
 The pen sits 2 mm behind the brush axis. → [spring pen](#the-spring-pen-cartridge-straight-prototype-v15-everything-clamped-by-m3-screws--captive-nuts-prints-without-supports)
 
-<p align="center"><img src="images/manual/15_station.png" width="820" alt="Step 15 (automatic pens): bolt the pen station on"></p>
+<p align="center"><img src="images/manual/15_station.png" width="820" alt="Step 15 (pen station): bolt the pen station on"></p>
 
 <p align="center"><img src="images/manual/16_click.png" width="820" alt="Step 16: click the holder onto the dock"></p>
 
@@ -149,7 +150,11 @@ settings; *… without homing* if the printer is homed with the pen on): `gcode/
 
 </details>
 
-<p align="center"><img src="images/manual/20_load.png" width="820" alt="Step 20 (automatic pens): line the station up and load it"></p>
+<p align="center"><img src="images/manual/20_pressure.png" width="820" alt="Step 20: set the pressure"></p>
+
+The A5 and the A4 setup each have their own pen-down depth.
+
+<p align="center"><img src="images/manual/21_load.png" width="820" alt="Step 21 (pen station): line the station up and load it"></p>
 
 ⚠️ The parked pens hang over the front of the bed. On **A4**, set the printable area to **Y 40 or more**, and take the pens out before you paint
 with a **brush**.
@@ -157,7 +162,7 @@ with a **brush**.
 In the 🔧 Tools tab pick *4 ports v6, entrances inside (#22d)*.
 → [calibrating a port](TOOL_POSITIONS.md#calibrating-a-port-do-this-once-per-port-after-bolting-the-station)
 
-<p align="center"><img src="images/manual/21_draw.png" width="820" alt="Step 21: draw your first card"></p>
+<p align="center"><img src="images/manual/22_draw.png" width="820" alt="Step 22: draw your first card"></p>
 
 → [Christmas cards](#christmas-cards--christmas-card-tab), [job queue](#job-queue--queue-tab). For a painted fir tree, use the 🖌 **Brush tree** tab.
 
@@ -1250,4 +1255,4 @@ In order, so you can see why things are the way they are:
 104. **Head reach X −25 for the pen (21 Dec 2026):** Roland: "red dashed: what the head can reach is not accurate. Left x can even go negative 10". The firmware (`xmin-25`, firmware/README.md) allows printer X −25 … 220, so with the −14.5 offset the head reaches paper X −10.5. Now used by the A4 setup's reach on the Settings map (X −10.5 … 234.5), the Settings save check (area corners may be at printer X ≥ −25; area values −40 … 270) and the reach checks in `svg_pen.py`, `outline_calibrate.py` and `pen_height_calibrate.py` (X −25 … 220; Y still 0 … 220). The limits are the firmware's exact soft limits, defined once in `gcode/pen_settings.py` (`X_MIN, X_MAX, Y_MIN, Y_MAX = -25, 220, 0, 220`, from `X_HOME_ADJUST_LOCATION -25` / `Y_HOME_ADJUST_LOCATION 0` and `X/Y_BED_SIZE 220` in the flashed knobresume build) and used by all of these. Backups: `gcode/svg_pen.py.before_xmin`, `gcode/pen_height_calibrate.py.before_xmin`.
 105. **Design folders, API and MCP server (22 Dec 2026):** Roland: "make sure we can support folders for designs. Git push the latest version but without designs except for default designs. Make sure we support an API and MCP". Folders are real ones below `art/`; `.gitignore` now lists the designs that ARE published. Also fixed: `svg_pen.py` fitted drawings to the A5 area when the A4 setup was active.
 106. **Renamed to PlotterTwist (22 Dec 2026):** Roland: "rename the project as PlotterTwist and update names everywhere". The control panel (was *Paint rig*), the MCP server (`paint-rig` → `plottertwist`), the manual's cover (was *PENSELDRAG*) and the docs. `PAINTRIG_URL` still works next to the new `PLOTTERTWIST_URL`. The folder on Roland's Mac is still `automatic-painting-printer`, because the CAD scripts have that path in them. Old logs, backups and quotes keep the old names.
-107. **New build manual, made from a 3D model (22 Dec 2026):** Roland: "The current build manual looks really bad - redesign it, make sure it works in 3D, and then use that to create the images". `manual/` loads the print files, puts the machine together in the order of the manual and checks that the parts fit, that each one can get to its place and that the hex key reaches every screw. The pictures, PDF and turnable version are drawn from that model. It replaces the hand-drawn SVGs and `draw_manual.py`. It starts with the choices: Roland: "Make clear in the manual which choices people have - e.g. using A4 or A5 only, with or without brushes, simple holders or actuated holder" (page *Choose your setup*; steps, parts and screws are marked per choice). The 3D checks also cover the combinations: with pens parked, the head only clears them from Y 40, so A4 with the station needs a smaller printable area, and a brush needs an empty station. Fixed on the way: the manual named the older firmware `xmin-25` (now `knobresume`), and the M5 nuts of the station only go into the slot from the end of the beam.
+107. **New build manual, made from a 3D model (22 Dec 2026):** Roland: "The current build manual looks really bad - redesign it, make sure it works in 3D, and then use that to create the images". `manual/` loads the print files, puts the machine together in the order of the manual and checks that the parts fit, that each one can get to its place and that the hex key reaches every screw. The pictures, PDF and turnable version are drawn from that model. It replaces the hand-drawn SVGs and `draw_manual.py`. It starts with the choices: Roland: "Make clear in the manual which choices people have - e.g. using A4 or A5 only, with or without brushes, simple holders or actuated holder" and "choices are: fixed pen (requires precision calibration!), brush (actuated by gravity) or pen (using springs to tune pressure)" (page *Choose your setup*; steps, parts and screws are marked per choice). The 3D checks also cover the combinations: with pens parked, the head only clears them from Y 40, so A4 with the station needs a smaller printable area, and a brush needs an empty station. Fixed on the way: the manual named the older firmware `xmin-25` (now `knobresume`), and the M5 nuts of the station only go into the slot from the end of the beam.

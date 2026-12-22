@@ -13,29 +13,30 @@ export const PAGES = [
 {id: 'cover', kind: 'cover', title: 'PlotterTwist', text: 'Turn an old Ender 5 into a machine that draws and paints',
   views: [{src: 'cover', box: [0, 0, 100, 100], az: 28, el: 27, zoom: 1.42, shift: [330, 215], tint: {...PENS, ...RIG, tool_pen: '#3aa655', dock: NEWC(), station: NEWC(), t0_fr: NEWC(), t2_fr: NEWC(), t3_fr: NEWC(), tool_fr: NEWC(), t0_carr: NEWC(), t2_carr: NEWC(), t3_carr: NEWC(), tool_carr: NEWC(), base: NEWC(), cardmod: NEWC(), frame: NEWC(), palette: NEWC(), palframe: NEWC(), clip: NEWC()}}]},
 
-{id: 'choose', kind: 'choose', title: 'Choose your setup', text: 'Pick one from each row, or both. You then know what to buy, what to print and which steps to follow.',
-  live: 'Tap what you want to build. The manual then shows only the steps you need. You can tap both.',
+{id: 'choose', kind: 'choose', title: 'Choose your setup', text: 'Pick what you want from each row. You then know what to buy, what to print and which steps to follow.',
+  live: 'Tap what you want to build. The manual then shows only the steps you need. You can tap more than one.',
   rows: [{q: 'How big do you want to draw?', note: 'You can make both and swap them on the bed.', opts: [
       {k: 'a5', name: 'A5 card', text: 'A frame holds the card down. For pens and brushes.', print: '01, 02, 03, 05', steps: ['magnets-bed', 'base', 'modules', 'card'], view: {src: 'card', az: 30, el: 34, explode: 0, tint: {base: NEWC(), cardmod: NEWC(), frame: NEWC(), palette: NEWC(), palframe: NEWC(), clip: NEWC()}}},
       {k: 'a4', name: 'A4 sheet', text: 'Magnets hold the paper on an acrylic plate. For pens only.', print: '25d, 05', steps: ['a4'], view: {src: 'a4', az: 30, el: 34, explode: 0, tint: {hl: NEWC(), hr: NEWC(), clip: NEWC()}}}]},
-    {q: 'Pen or brush?', note: 'Both fit on the same dock.', opts: [
-      {k: 'pen', name: 'Pen', text: 'Draws on A5 and A4.', print: 'see the next row', view: {src: 'pen_cart', az: 38, el: 14, explode: 0, tint: {pen95: '#3b6fd6', pencart: NEWC()}}},
-      {k: 'brush', name: 'Brush', text: 'Paints with acrylics from a palette. On A5 only, and you put the brush on by hand.', print: '07, 08, 04b, 04c', steps: ['brush'], view: {src: 'click_brush', az: 38, el: 14, explode: 0, only: ['cart', 'plunger', 'brush'], tint: {cart: NEWC(), plunger: NEWC()}}}]},
-    {q: 'Who changes the pens?', note: 'Only for pens. Start by hand if you are not sure. You can add the station later.', opts: [
-      {k: 'hand', name: 'You, by hand', text: 'A simple holder for each pen. The printer waits while you click the next one on.', print: '16 for each pen', steps: ['pen'], view: {src: 'click', az: 42, el: 18, explode: .7, hide: ['cm'], noguides: 1, tint: {pen95: '#3b6fd6', pencart: NEWC(), dock: NEWC()}}},
-      {k: 'auto', name: 'The printer', text: 'A station parks up to four spring pens, and the printer swaps them itself. More to print and to build.', print: '18d and 19e for each pen, 22d', steps: ['spring-carriage', 'spring-frame', 'spring-join', 'station', 'load'], view: {src: 'parked', az: 150, el: 26, tint: {...PENS, ext: '#a4abb6', station: NEWC(), t0_fr: NEWC(), t1_fr: NEWC(), t2_fr: NEWC(), t3_fr: NEWC()}, fit: ['station', 't']}}]}]},
+    {q: 'What do you draw with?', note: 'All three click onto the same dock. You can make more than one.', opts: [
+      {k: 'fixed', name: 'Fixed pen', text: 'The least to build. Nothing gives way, so you must calibrate the height precisely.', print: '16 for each pen', steps: ['pen'], view: {src: 'pen_cart', az: 38, el: 14, explode: 0, tint: {pen95: '#3b6fd6', pencart: NEWC()}}},
+      {k: 'brush', name: 'Brush', text: 'Gravity presses it down. Paints from a palette, on A5 only.', print: '07, 08, 04b, 04c', steps: ['brush'], view: {src: 'click_brush', az: 38, el: 14, explode: 0, only: ['cart', 'plunger', 'brush'], tint: {cart: NEWC(), plunger: NEWC()}}},
+      {k: 'spring', name: 'Spring pen', text: 'Springs press it down, and you tune the pressure. More to build.', print: '18d and 19e for each pen', steps: ['spring-carriage', 'spring-frame', 'spring-join'], view: {src: 'swap_join', az: 34, el: 16, explode: 0, tint: {penswap: '#3b6fd6', fr19: NEWC(), carr18: '#ffe08a'}}}]},
+    {q: 'Who swaps the pens?', note: 'You can add the station later.', opts: [
+      {k: 'hand', name: 'You, by hand', text: 'The printer waits while you click the next holder on. Works with every holder.', print: 'nothing extra', view: {src: 'click', az: 42, el: 18, explode: .7, hide: ['cm'], noguides: 1, tint: {pen95: '#3b6fd6', pencart: NEWC(), dock: NEWC()}}},
+      {k: 'auto', name: 'The printer', text: 'A station parks up to four pens, and the printer swaps them itself. For spring pens only.', print: '22d', steps: ['station', 'load'], view: {src: 'parked', az: 150, el: 26, tint: {...PENS, ext: '#a4abb6', station: NEWC(), t0_fr: NEWC(), t1_fr: NEWC(), t2_fr: NEWC(), t3_fr: NEWC()}, fit: ['station', 't']}}]}]},
 
 {id: 'hardware', kind: 'grid', title: 'What to buy', text: 'Everyone needs the first box. Add the boxes for the choices you made.', cols: 14,
   more: [{head: 'Everyone', span: 3, cells: [['mag12', 4], ['m3x10', 3]]}, {head: 'A5', for: 'a5', span: 3, cells: [['mag6', 33]]}, {head: 'A4', for: 'a4', span: 3, cells: [['magbar', 28]]},
-    {head: 'Pens by hand, for each pen', for: 'hand', span: 5, cells: [['mag12', 4], ['m3x10', 3], ['nut3', 3]]},
-    {head: 'Brush', for: 'brush', span: 7, cells: [['mag6', 11], ['mag12', 4], ['g3x8', 1], ['g3x5', 1], ['nut3', 2]]}, {head: 'Automatic pens, once', for: 'auto', span: 7, cells: [['m5x20', 4], ['nut5', 4]]},
-    {head: 'Automatic pens, for each pen', for: 'auto', span: 14, cells: [['pin0', 2], ['bearing0', 2], ['coil0', 2], ['m3x10', 4], ['m3x8', 4], ['nut3', 8], ['mag12', 2]]}],
+    {head: 'Fixed pen, for each pen', for: 'fixed', span: 5, cells: [['mag12', 4], ['m3x10', 3], ['nut3', 3]]},
+    {head: 'Brush', for: 'brush', span: 7, cells: [['mag6', 11], ['mag12', 4], ['g3x8', 1], ['g3x5', 1], ['nut3', 2]]}, {head: 'Pen station', for: 'auto', span: 7, cells: [['m5x20', 4], ['nut5', 4]]},
+    {head: 'Spring pen, for each pen', for: 'spring', span: 14, cells: [['pin0', 2], ['bearing0', 2], ['coil0', 2], ['m3x10', 4], ['m3x8', 4], ['nut3', 8], ['mag12', 2]]}],
   foot: 'Everyone needs a 2.5 mm hex key and superglue. A brush also needs a 1.5 mm key, and the station a 4 mm key. For A4 you need a 6 mm acrylic plate of 297 × 210 mm.'},
 
 {id: 'print', kind: 'prints', title: 'What to print', text: 'Every part is shown the way it lies on the print bed. None of them needs supports.', cols: 12,
   more: [{head: 'Everyone', span: 4, cells: [['05', 4, 'on its side, PETG'], ['06b', 1, 'on its back']]}, {head: 'A5', for: 'a5', span: 6, cells: [['01', 1, 'skirt off'], ['02', 1], ['03', 1, 'turn it over']]}, {head: 'A4', for: 'a4', span: 2, cells: [['25d', 2]]},
-    {head: 'Pens by hand', for: 'hand', span: 2, cells: [['16', 1, 'for each pen']]}, {head: 'Brush', for: 'brush', span: 8, cells: [['07', 1], ['08', 1, 'collar down'], ['04b', 1], ['04c', 1]]},
-    {head: 'Automatic pens', for: 'auto', span: 6, cells: [['18d', 1, 'for each pen'], ['19e', 1, 'for each pen'], ['22d', 1]]}],
+    {head: 'Fixed pen', for: 'fixed', span: 2, cells: [['16', 1, 'for each pen']]}, {head: 'Brush', for: 'brush', span: 8, cells: [['07', 1], ['08', 1, 'collar down'], ['04b', 1], ['04c', 1]]},
+    {head: 'Spring pen', for: 'spring', span: 4, cells: [['18d', 1, 'for each pen'], ['19e', 1, 'for each pen']]}, {head: 'Pen station', for: 'auto', span: 3, cells: [['22d', 1]]}],
   foot: '0.2 mm layers, at least 4 walls, 15 to 20 % infill. Start with one clip and the dock, and check that they fit your printer.'},
 
 {id: 'magnets-bed', for: 'a5', part: 'Magnets', title: 'Glue the magnets in the bed parts', text: 'Glue one magnet of each pair. Let the second one snap onto it, then glue that one into the other part. This way every pair attracts.',
@@ -46,7 +47,7 @@ export const PAGES = [
 {id: 'magnets-tools', part: 'Magnets', title: 'Glue the magnets in the dock, holder and palette',  text: 'Glue them in pairs again. The brush holder (07) and the pen holder (16) have the same four pockets.',
   views: [{src: 'magnets_palette', box: [0, 0, 56, 100], az: 34, el: 30, plain: true, arrows: false, corner: {palframe: []}, tint: {palette: NEWC(), palframe: NEWC()}, labels: [{at: 'palframe', t: '04c', d: [60, -130]}, {at: 'palette', t: '04b', d: [40, 130]}, {at: 'pf0', t: '4×', d: [-10, -100], q: 1}, {at: 'pt0', t: '4×', d: [-20, 90], q: 1}, {at: 'pb1', t: '3×', d: [-40, 80], q: 1}]},
     {src: 'magnets_head', box: [56, 0, 44, 100], az: 48, el: 22, plain: true, arrows: false, corner: {cart: []}, far_: {cart: 1.25}, tint: {dock: NEWC(), cart: NEWC()}, labels: [{at: [10, -5, 62], t: '06b', d: [-20, -90]}, {at: [-14, -92, 56], t: '07', d: [-40, -70]}, {at: 'dm0', t: '4×', d: [50, 130], q: 1}, {at: 'cm1', t: '4×', d: [20, 100], q: 1}]}],
-  need: [['mag12', 8], ['mag6', 11]], note: 'The palette (04b, 04c) and its small magnets are only for a brush. Automatic pens get their magnets in step {spring-frame}.'},
+  need: [['mag12', 8], ['mag6', 11]], note: 'The palette (04b, 04c) and its small magnets are only for a brush. Spring pens get their magnets in step {spring-frame}.'},
 
 {id: 'firmware', part: 'Printer', kind: 'list', title: 'Install the plotter firmware', text: 'It cannot heat, reaches 25 mm further to the left, and lets you resume with the knob.',
   list: [['Save the old settings', 'Send `M503` to the printer and keep the reply. If it says `Z800`, do not use the ready-made file. Build it from the zip next to it.'],
@@ -79,7 +80,7 @@ export const PAGES = [
   views: [{src: 'a4', box: [0, 0, 100, 100], az: 28, el: 32, pad: 1.16, arrowAt: .5, labels: [{at: [-34, 3, 45], t: '25d', d: [-30, 70]}, {at: [268, 3, 45], t: '25d', d: [60, 60]}, {at: [266, 60, 60], t: '6 mm acrylic, A4', d: [120, -20], q: 1}, {at: [266, 180, 87], t: 'paper', d: [90, 0], q: 1}]}],
   need: [['magbar', 28]], note: 'Glue 14 magnets into the slots, all the same way up. Test the other 14 and mark the side that attracts. Then choose the A4 setup in the Settings tab.'},
 
-{id: 'pen', for: 'hand', part: 'Pen or brush', title: 'Put a pen in the holder', text: 'Push the three nuts into the slots on the side. Slide the pen in from the top and tighten the three screws.',
+{id: 'pen', for: 'fixed', part: 'Pen or brush', title: 'Put a pen in the fixed holder', text: 'Push the three nuts into the slots on the side. Slide the pen in from the top and tighten the three screws.',
   views: [{src: 'pen_cart', box: [0, 0, 100, 100], az: 38, el: 20, hide: ['cm'], far_: {pen95: .62}, guideFor: ['xn', 'xs'], lines: [[[16, -28, 142], [16, -28, 96]]], tint: {pen95: '#3b6fd6', pencart: NEWC()}, labels: [{at: [-20, -15, 56], t: '16', d: [-80, -40]}]},
     {src: 'pen_cart', box: [103.4, 56, 28.4, 44], az: 90, el: 0, explode: 0, hide: ['cm'], clip: [1, 0, 0, 0], noclip: ['pen95', 'x'], tint: {pen95: '#3b6fd6', pencart: NEWC()}, box3: [[0, -28, 38], 24], inset: 1}],
   need: [['m3x10', 3], ['nut3', 3], ['key', '2.5']], note: 'Pick the holder that matches your pen: 16 for 9.5 mm. For a 5 mm pen use 16b with M3 × 12 screws.'},
@@ -89,16 +90,16 @@ export const PAGES = [
     {src: 'brush_cart', box: [58, 0, 42, 100], az: 35, el: 16, hide: ['cm'], far_: {plunger: .8}, guideFor: ['zz'], lines: [[[18, -28, 195], [18, -28, 150]]], labels: [{at: [20, -14, 54], t: '07', d: [50, -60]}]}],
   need: [['nut3', 2], ['g3x8', 1], ['g3x5', 1], ['key', '1.5']], note: 'The brush must stick out at least 45 mm below the holder. The plunger moves up and down freely, so only its own weight presses on the card. Its width is on the collar.'},
 
-{id: 'spring-carriage', for: 'auto', part: 'Upgrades', title: 'Automatic pen: the carriage', text: 'Push the nuts into the side slots. Slide a bearing up into each hole from below and turn its screw until it just touches.',
+{id: 'spring-carriage', for: 'spring', part: 'Upgrades', title: 'Spring pen: the carriage', text: 'Push the nuts into the side slots. Slide a bearing up into each hole from below and turn its screw until it just touches.',
   views: [{src: 'swap_carriage', box: [0, 0, 100, 100], az: 32, el: 18, pad: 1.16, tint: {carr18: NEWC()}, labels: [{at: [18, -24, 41], t: '18d', d: [90, -70]}]}],
   need: [['bearing0', 2], ['m3x10', 2], ['nut3', 4], ['key', '2.5']], warn: 'Do not tighten the bearing screws hard. A squeezed bearing jams.'},
 
-{id: 'spring-frame', for: 'auto', part: 'Upgrades', title: 'Automatic pen: the frame', text: 'Push the four nuts in from the sides and start the four screws, but leave the holes for the pins open. Glue magnets into two of the four pockets, diagonally.',
+{id: 'spring-frame', for: 'spring', part: 'Upgrades', title: 'Spring pen: the frame', text: 'Push the four nuts in from the sides and start the four screws, but leave the holes for the pins open. Glue magnets into two of the four pockets, diagonally.',
   views: [{src: 'swap_frame', box: [0, 0, 62, 100], az: 34, el: 22, tint: {fr19: NEWC()}, hide: ['cm'], labels: [{at: [20, -16, 60], t: '19e', d: [60, -90]}]},
     {src: 'swap_frame', box: [62, 12, 38, 76], az: 205, el: 14, only: ['fr19', 'cm'], tint: {fr19: NEWC()}, inset: 1, arrows: false}],
   need: [['m3x8', 4], ['nut3', 4], ['mag12', 2], ['key', '2.5']], note: 'With all four magnets the pen would hold on too tightly, and the station could not pull it off.'},
 
-{id: 'spring-join', for: 'auto', part: 'Upgrades', title: 'Automatic pen: put it together', text: 'Stand the springs in the carriage and slide it in from the front. Drop the pins through and tighten their four screws. Then slide the pen in and tighten its two screws.',
+{id: 'spring-join', for: 'spring', part: 'Upgrades', title: 'Spring pen: put it together', text: 'Stand the springs in the carriage and slide it in from the front. Drop the pins through and tighten their four screws. Then slide the pen in and tighten its two screws.',
   views: [{src: 'swap_join', box: [0, 0, 100, 100], az: 34, el: 20, far_: {penswap: .72, pin: .8, carr18: 1.2}, tint: {penswap: '#3b6fd6'}, hide: ['cm', 's_pen'], guideFor: ['carr18', 'pin'], lines: [[[22, -28, 175], [22, -28, 130]]], labels: [{at: [18, -100, 24], t: '18d', d: [60, 20]}, {at: [22, -16, 60], t: '19e', d: [70, 0]}, {at: 'spring0', t: 'springs', d: [-90, -60], q: 1}, {at: 'pin0', t: 'pins', d: [-90, -30], q: 1}]},
     {src: 'swap_join', box: [103.4, 66, 28.4, 34], az: 34, el: 16, explode: 0, plain: true, tint: {penswap: '#3b6fd6', fr19: NEWC(), carr18: '#ffe08a'}, inset: 1}],
   need: [['pin0', 2], ['coil0', 2], ['m3x10', 2], ['key', '2.5']], note: 'The pen should spring back when you push the tip up.'},
@@ -126,6 +127,11 @@ export const PAGES = [
     {src: 'calibrate', box: [64, 47, 67.8, 53], az: 24, el: 38, inset: 1, tint: {tool_pen95: '#3b6fd6'}, box3: [[24, 194, 9], 16], labels: [{at: [19.5, 199.9, 5.4], t: 'X 19.5  Y 199.9', d: [10, 105], q: 1}]}],
   need: [], warn: 'On A4, use the middle of the sheet instead: X 117.5, Y 107.5, Z 17.1.', note: 'Offset = printer position (send M114) minus the position of that point: X 19.5, Y 199.9, Z 5. Afterwards, draw the outline from the Settings tab and check that it stays inside the frame.'},
 
+{id: 'pressure', part: 'First drawing', kind: 'cols', title: 'Set the pressure', text: 'The pen-down depth in the Settings tab is how far the head goes on after the tip touches the paper. The right depth depends on your holder.',
+  cols: [{for: 'fixed', name: 'Fixed pen', big: '0.2 to 0.5 mm', text: 'Nothing gives way, so every tenth of a millimetre counts. Calibrate the height precisely, and again each time you change the pen. The standard depth of 1 mm is too much.', view: {src: 'press_fixed', tint: {pen95: '#3b6fd6', pencart: NEWC()}}},
+    {for: 'brush', name: 'Brush', big: '1 mm', text: 'The plunger floats, so gravity sets the pressure and not the depth. For more pressure, put M8 nuts on the collar.', view: {src: 'press_brush', tint: {cart: NEWC(), plunger: '#ffe08a'}, lines: [[[22, -28, 118], [22, -28, 78]]]}},
+    {for: 'spring', name: 'Spring pen', big: '1 to 3 mm', text: 'The deeper it goes, the harder the springs press. Start at 1 mm and go deeper until the line is even.', view: {src: 'press_spring', tint: {penswap: '#3b6fd6', fr19: NEWC(), carr18: '#ffe08a'}, lines: [[[24, -28, 106], [24, -28, 68]]]}}]},
+
 {id: 'load', for: 'auto', part: 'Upgrades', title: 'Line the station up and load it', text: 'Put a pen on the head and move it to X 81.25, Y 0. Slide the station until the pen drops into port 2, then tighten the bolts. Load the other ports by hand.',
   views: [{src: 'align', hide: ['head_carriage'], box: [0, 0, 100, 50], az: 150, el: 28, tint: {head_pen: '#3aa655', ext: '#a4abb6'}, fit: ['station', 'head'], labels: [{at: [81.25, 0, 63], t: 'X 81.25', d: [-130, -20], q: 1}]},
     {src: 'parked', box: [0, 50, 100, 50], az: 150, el: 28, tint: {...PENS, ext: '#a4abb6'}, fit: ['station', 't']}],
@@ -135,7 +141,7 @@ export const PAGES = [
   views: [{src: 'draw', box: [0, 0, 100, 100], az: 24, el: 33, tint: {tool_pen95: '#1d4ed8', tool_pencart: NEWC(), dock: NEWC()}, fit: ['base', 'clip', 'tool', 'carr']}], need: [], note: 'For several cards, add each design to the queue. Lay in a new card and click the knob on the printer to go on.'},
 ];
 function NEWC() { return '#ffc933'; }
-export const TAG = {a5: 'A5', a4: 'A4', hand: 'Pens by hand', brush: 'Brush', auto: 'Automatic pens'};
+export const TAG = {a5: 'A5', a4: 'A4', fixed: 'Fixed pen', brush: 'Brush', spring: 'Spring pen', auto: 'Pen station'};
 let n = 0; for (const p of PAGES) if (p.part) p.n = ++n;
 export const stepNo = id => PAGES.find(p => p.id === id).n;
 for (const p of PAGES) for (const k of ['text', 'note', 'warn']) if (p[k]) p[k] = p[k].replace(/\{([\w-]+)\}/g, (_, id) => stepNo(id));

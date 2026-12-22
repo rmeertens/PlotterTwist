@@ -215,6 +215,7 @@ def library():
     P("m3x10", shcs(3, 10)); P("m3x8", shcs(3, 8)); P("g3x5", grub(3, 5)); P("g3x8", grub(3, 8)); P("nut3", nut(3)); P("nut5", nut(5)); P("m5x20", shcs(5, 20))
     # props
     P("card", box(12.5, 58.9, 5.0, 222.5, 206.9, 5.35), "paper")
+    P("pad", box(-34, -52, -43, 34, -5, -41), "paper")                      # a piece of the card, for the pressure page
     P("sticker", box(15, 4.5, 5.7, 220, 48, 5.8), "paper")
     P("a4", box(-31, 3, 17, 266, 213, 17.1), "paper"); P("acrylic", box(-31, 3, 11, 266, 213, 17), "glass")
     for i, x in enumerate((32.5, 66.5, 100.5, 134.5, 168.5, 202.5)):

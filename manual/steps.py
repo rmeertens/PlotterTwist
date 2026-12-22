@@ -240,3 +240,7 @@ SCENES["calibrate"] = printer(19.5, 199.9, tool=PENTOOL, station=False, rig=Fals
 SCENES["draw"] = printer(*twist_at(.8), tool=PENTOOL, station=False, rig=False, card=("card", "ink_part"))
 SCENES["align"] = moved(CARR + DOCK + DOCK_SCREWS + SW_ALL, tr(PORTS[1], 0, 0), "head_") + EXT + ST + STB
 SCENES["parked"] = EXT + ST + STB + tool_at(0) + tool_at(1) + tool_at(2) + tool_at(3)
+PAD = [("pad", "pad", I)]
+SCENES["press_fixed"] = PAD + PENTOOL
+SCENES["press_brush"] = PAD + CART + PLUNGER + BRUSH
+SCENES["press_spring"] = PAD + SW_ALL
