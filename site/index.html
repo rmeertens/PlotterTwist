@@ -409,7 +409,7 @@ const list=()=>{
   if(pal){add('04b',1);add('04c',1)}
   const thin=w==='10.5';
   const h=[
-  [(a5?33:0)+(pal?11:0),'Magnets, 6 × 2 mm disc','Hold the card, frame and palette in place','mag6'],
+  [(a5?30:0)+(pal?14:0),'Magnets, 6 × 2 mm disc','Hold the card, frame and palette in place','mag6'],
   [4+4*(pl+n.p95+n.p5)+2*n.au,'Magnets, 12 × 3 mm disc','Dock and holders. Spring pens use only two each','mag12'],
   [a4?28:0,'Magnets, 25 × 8 × 2 mm bar','14 in the holders and 14 on top of the paper','bar'],
   [a4?1:0,'Acrylic plate, 297 × 210 × 6 mm','The surface you draw on. Exactly A4','acr'],
@@ -443,10 +443,10 @@ $('cp').onclick=e=>copy(e.target,text);
 const GH='https://github.com/rmeertens/PlotterTwist/blob/main/';
 const pre=(id,t)=>`<pre id="${id}">${t}</pre><button class="copy" type="button" data-c="${id}">Copy</button>`;
 // [title, text, what you need, note after the setup label, text-only]. FOR says which setup a step is for; data-for does the same for a part of a step.
-const NAME={a5:'A5',a4:'A4',fixed:'a fixed pen',brush:'a brush',spring:'a spring pen',station:'the pen station'};
+const NAME={a5:'A5',a4:'A4',fixed:'Fixed pen',brush:'Brush',spring:'Spring pen',station:'Pen station'};
 const FOR={1:'a5',6:'a5',7:'a5',8:'a5',9:'a4',10:'fixed',11:'brush',12:'spring',13:'spring',14:'spring',15:'station',21:'station'};
 const STEPS=[
-['Glue the magnets in the bed parts','Glue one magnet of each pair. Let the second one snap onto it, then glue that one into the other part. This way every pair attracts. A magnet that is the wrong way round pushes the parts apart, so check each one before the glue sets.',['33 magnets, 6 × 2 mm']],
+['Glue the magnets in the bed parts','Glue one magnet of each pair. Let the second one snap onto it, then glue that one into the other part. This way every pair attracts. A magnet that is the wrong way round pushes the parts apart, so check each one before the glue sets.',['30 magnets, 6 × 2 mm',['3 more to hold the palette','brush']]],
 ['Do the same for the dock and the other parts','The dock has four large pockets.<span data-for="fixed brush"> So has the holder of a fixed pen or a brush.</span><span data-for="brush"> The small magnets are for the palette, which you only need for a brush.</span><span data-for="spring"> Spring pens get their magnets in step 13.</span>',['4 magnets, 12 × 3 mm, for the dock',['4 more for each fixed pen or brush holder','fixed brush'],['11 magnets, 6 × 2 mm, for the palette','brush']]],
 ['Install the plotter firmware',`Send <code>M503</code> to the printer and save the reply. If it says <code>Z800</code>, don't use the ready-made file. Otherwise flash <code>TH3DUF_R2_ender5_knobresume.hex</code>, then send <code>M502</code> and <code>M500</code>. Send <code>M105</code> to check it: the answer should be <code>T:20.00 /0.00</code>. The file is only for the original Ender 5 with its 8-bit board. The <a href="${GH}firmware/README.md">firmware notes</a> explain how to flash it, and which three OctoPrint scripts make the knob work.`,0,'Optional, but recommended',1],
 ['Take the hotend off','Switch the printer off and let it cool. Undo the two screws of the fan shroud and the two of the hotend. The two hex standoffs stay on. Tie the hotend out of the way. Without the plotter firmware, leave its temperature sensor plugged in, or the printer stops with an error.',['2.5 mm hex key']],
@@ -464,11 +464,11 @@ const STEPS=[
 ['Click the holder onto the dock','The two cones line it up and the magnets hold it. Take it off again before you home the printer.'],
 ['Connect the software','Connect the printer to the computer that runs OctoPrint. On your own computer you need Python 3 and the PlotterTwist files:'+pre('c1','git clone https://github.com/rmeertens/PlotterTwist.git\ncd PlotterTwist')+'<p>Make a file called <code>.secrets.env</code> in that folder with the address and API key of your OctoPrint. Keep it to yourself.</p>'+pre('c2','OCTOPRINT_URL=http://octopi.local\nOCTOPRINT_KEY=your-key-here')+'<p>Start the control panel and open <code>http://localhost:8765</code>.</p>'+pre('c3','python3 server.py'),0,0,1],
 ['Home the printer without a holder','To find its zero, the Ender 5 lifts the bed up towards the head. Press Home all, wait until the bed has dropped again, and only then click the holder on.'],
-['Tell it where the pen is','Choose your paper size in the Settings tab. Then move the pen until it just touches the paper at the point below. Send <code>M114</code> to read the printer\'s position. The offset is that position minus the numbers of the point. Fill it in on the Settings tab, draw the outline from the same tab and check that it stays on the paper.</p><ul class="dep"><li data-for="a5"><b>A5:</b> 3 mm inside the back left corner of the frame, X 19.5, Y 199.9, Z 5.</li><li data-for="a4"><b>A4:</b> the middle of the sheet, X 117.5, Y 107.5, Z 17.1.</li></ul><p>'],
+['Tell it where the pen is','Choose your paper size in the Settings tab. Then move the pen until it just touches the paper at the point below. Send <code>M114</code> to read the printer\'s position. The offset is that position minus the numbers of the point. Fill it in on the Settings tab, draw the outline from the same tab and check that it stays on the paper.</p><ul class="dep"><li data-for="a5"><b>A5:</b> 3 mm inside the back left corner of the frame, X 19.5, Y 199.9, Z 5.</li><li data-for="a4"><b>A4:</b> the middle of the sheet, X 117.5, Y 107.5, Z 17.1.</li><li data-for="fixed"><b>Fixed pen:</b> get Z right to 0.1 mm, because this holder doesn\'t give way.</li></ul><p>'],
 ['Set the pressure','The pen-down depth in the Settings tab is how far the head goes on after the tip touches the paper.</p><ul class="dep"><li data-for="fixed"><b>Fixed pen, 0.2 to 0.5 mm.</b> Every tenth of a millimetre counts. The standard depth of 1 mm is too much.</li><li data-for="brush"><b>Brush, 1 mm.</b> Gravity sets the pressure, not the depth. For more pressure, put M8 nuts on the collar.</li><li data-for="spring"><b>Spring pen, 1 to 3 mm.</b> Start at 1 mm and go deeper until the line is even.</li></ul><p>'],
 ['Line the station up and load it',`Put a pen on the head and move it to X 81.25, Y 0. Slide the station until the pen drops into port 2, then tighten the bolts and load the other ports by hand. Set every port in the Tools tab. It must be right to a quarter of a millimetre, and the <a href="${GH}TOOL_POSITIONS.md">port calibration</a> shows how. Start every job with all pens parked and the head empty.</p><p><b>The parked pens hang over the front of the bed.</b><span data-for="a4"> On A4, set the printable area to start at Y 40 or further back.</span><span data-for="brush"> Take the pens out before you paint with a brush.</span>`],
-['Draw your first card','Open the Christmas card tab or the Letter tab, make something and press Save &amp; generate. Check the preview, take the pen off and press Draw. The printer homes and pauses. Click the pen on, take its cap off and press Resume. Keep the Cancel button in reach the first time.']];
-const step=(k)=>{const [h,b,need,o,plain]=STEPS[k-1],f=String(k).padStart(2,'0');return `<li value="${k}"${FOR[k]?` data-for="${FOR[k]}"`:''}><div class="n" aria-hidden="true">${k}</div><div><em>${FOR[k]?'For '+NAME[FOR[k]]:'For every setup'}${o?`. ${o}`:''}</em><h3>${h}</h3>${b.includes('<pre')?`<div>${b.replace(/^[^<]+/,'<p>$&</p>')}</div>`:`<p>${b}</p>`}${need?`<ul>${need.map(x=>Array.isArray(x)?`<li data-for="${x[1]}">${x[0]}</li>`:`<li>${x}</li>`).join('')}</ul>`:''}</div>${plain?'':`<a class="pic" href="steps/${f}.png"><img src="steps/${f}.png" alt="Step ${k}: ${h}" loading="lazy"></a>`}</li>`};
+['Draw your first card','Open the Christmas card tab or the Letter tab, make something and press Save &amp; generate. Check the preview, take the pen off and press Draw. The printer homes and pauses. Click the pen on, take its cap off and press Resume. Keep the Cancel button in reach the first time.<span data-for="brush"> For a brush, fill the palette and use the Brush tree tab.</span><span data-for="hand"> With several colours, the printer waits at each change: click the next pen on, then click the knob.</span><span data-for="station"> With the pen station, the printer takes each colour from its own port.</span>']];
+const step=(k)=>{const [h,b,need,o,plain]=STEPS[k-1],f=String(k).padStart(2,'0');return `<li value="${k}"${FOR[k]?` data-for="${FOR[k]}"`:''}><div class="n" aria-hidden="true">${k}</div><div><em>${NAME[FOR[k]]||'Everyone'}${o?`. ${o}`:''}</em><h3>${h}</h3>${b.includes('<pre')?`<div>${b.replace(/^[^<]+/,'<p>$&</p>')}</div>`:`<p>${b}</p>`}${need?`<ul>${need.map(x=>Array.isArray(x)?`<li data-for="${x[1]}">${x[0]}</li>`:`<li>${x}</li>`).join('')}</ul>`:''}</div>${plain?'':`<a class="pic" href="steps/${f}.png"><img src="steps/${f}.png" alt="Step ${k}: ${h}" loading="lazy"></a>`}</li>`};
 const stage=(t,a,z)=>{let o='';for(let k=a;k<=z;k++)o+=step(k);return `<div class="stage">${t?`<h3>${t}</h3>`:''}<ol class="steps" start="${a}">${o}</ol></div>`};
 $('st1').innerHTML=stage('Prepare the parts',1,2)+stage('Convert the printer',3,5)+stage('Set up the bed',6,9)+stage('Mount a pen or brush',10,14)+stage('Let the printer change pens',15,15)+stage('Click it on',16,16);
 $('st2').innerHTML=stage('',17,22);
@@ -476,14 +476,18 @@ $('st2').innerHTML=stage('',17,22);
 const all=document.querySelector('.all');
 const filter=()=>{
   const a5=!$('s4').checked,a4=!$('s5').checked,on={a5,a4,both:a5&&a4,fixed:n.p95+n.p5>0,brush:a5&&n.br>0,spring:n.au>0,station:n.au>0&&$('stn').checked};
+  on.hand=!on.station||on.fixed;
   for(const e of document.querySelectorAll('[data-for]'))e.classList.toggle('off',!all.checked&&!e.dataset.for.split(' ').some(k=>on[k]));
   for(const e of document.querySelectorAll('.stage'))e.classList.toggle('off',!e.querySelector('.steps>li:not(.off)'));
   const t=[['fixed','fixed pen'],['brush','brush'],['spring','spring pen'],['station','pen station']].filter(x=>on[x[0]]).map(x=>x[1]);
   document.querySelector('.su').textContent=[a5&&'A5',a4&&'A4',...(t.length?t:['no pen or brush chosen yet'])].filter(Boolean).join(', ');
+  // the 3D manual opens with the same setup
+  const w=['a5','a4','fixed','brush','spring','hand'].filter(k=>on[k]);if(on.station)w.push('auto');
+  $('m3').href='manual/PlotterTwist_build_manual_3D.html'+(all.checked||!t.length?'':'#setup='+w.join());
 };
 all.onchange=filter;$('f').addEventListener('click',filter);$('f').addEventListener('change',()=>{list();filter()});filter();
 for(const b of document.querySelectorAll('[data-c]'))b.onclick=()=>copy(b,$(b.dataset.c).textContent);
-$('m3').onclick=e=>{if(e.metaKey||e.ctrlKey)return;e.preventDefault();const f=$('dlg').querySelector('iframe');if(!f.src)f.src=$('m3').getAttribute('href');$('dlg').showModal()};
+$('m3').onclick=e=>{if(e.metaKey||e.ctrlKey)return;e.preventDefault();const f=$('dlg').querySelector('iframe'),u=$('m3').getAttribute('href');if(f.getAttribute('src')!==u){const g=f.cloneNode();g.src=u;f.replaceWith(g)}$('dlg').showModal()};
 $('dx').onclick=()=>$('dlg').close();
 }
 </script>
