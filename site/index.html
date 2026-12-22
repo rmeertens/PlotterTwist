@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PlotterTwist</title>
+<meta name="claude:search" content="Website for PlotterTwist, a pen plotter made from an old Creality Ender 5 3D printer. Shows what it can draw, lists the parts to 3D print and the hardware to buy for the setup you choose, and shows 21 illustrated assembly steps, with a 3D manual to turn around. Blue with yellow parts and an animated drawing machine at the top.">
+<meta name="description" content="Turn an old Creality Ender 5 into a pen plotter that writes letters, draws cards and changes its own pens. Parts to print, hardware to buy and how to build it.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://plottertwist.meertens.dev/">
+<meta property="og:title" content="PlotterTwist">
+<meta property="og:description" content="Turn an old Creality Ender 5 into a pen plotter that writes letters, draws cards and changes its own pens.">
+<meta property="og:url" content="https://plottertwist.meertens.dev/">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#0d1526);--ink:light-dark(#14203a,#e9eefb);--soft:light-dark(#4b587a,#a9b6d6);
+--tint:light-dark(#e3ebf9,#17233d);--line:light-dark(#c3cfe8,#31415f);
+--blue:light-dark(#1e5aa8,#163f78);--link:light-dark(#1a4f97,#9cc0f5);--red:#c62828;--draw:light-dark(#fff,#f4f6fb)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,"Avenir Next",Verdana,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+h1,h2{font-weight:800;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(34px,4.6vw,52px)}h2{font-size:clamp(30px,3.6vw,44px)}
+h3{font-size:20px;line-height:1.25;font-weight:800}
+a{color:var(--link)}img{max-width:100%;height:auto}
+:focus-visible{outline:3px solid #ffb400;outline-offset:2px}
+.band{padding:clamp(48px,6vw,88px) max(5vw,16px)}
+.in{max-width:1240px;margin:auto}
+.lead{max-width:62ch;margin-top:14px;color:var(--soft);font-size:18px}
+.tint{background:var(--tint)}
+.blue{background:var(--blue);color:#fff}.blue a{color:#fff}
+
+nav{position:sticky;top:0;z-index:5;background:var(--blue);color:#fff;padding:0 max(5vw,16px)}
+nav .in{display:flex;align-items:center;gap:24px}
+nav .logo{flex:none;display:block;padding:8px 0}nav .logo svg{display:block;height:40px;width:auto}
+nav .scroll{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+nav .scroll a{flex:none;color:#fff;text-decoration:none;padding:12px 10px;font-size:16px}
+nav .scroll a:hover{text-decoration:underline}
+
+.hero{padding:clamp(20px,3vw,40px) max(5vw,16px) clamp(32px,4vw,56px)}
+.hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,48px);align-items:center}
+.hero p{margin-top:18px;font-size:18px;max-width:46ch}
+.go{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:6px;font-weight:600;text-decoration:none;background:#fff;color:#14203a!important}
+.btn.red{background:var(--red);color:#fff!important}
+#rig{display:block;width:100%;height:auto;touch-action:manipulation}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:6px}
+.ctl button{min-height:44px;padding:0 16px;border-radius:6px;border:1.5px solid #ffffff90;background:none;color:#fff;font:600 16px Figtree,Verdana,sans-serif;cursor:pointer}
+.ctl button[aria-pressed=true]{background:#fff;color:#14203a}
+
+.hero .key{margin:10px auto 0;font-size:16px;text-align:center}
+#rig{max-width:620px;margin:auto}
+.show{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:32px 28px;margin-top:36px}
+.show figure{grid-column:span 6}
+.paper{background:var(--draw);aspect-ratio:210/148;display:grid;place-items:center;box-shadow:0 1px 0 #0003,0 14px 28px -14px #0b1d4066;border-radius:2px;overflow:hidden}
+.paper svg{width:94%;height:92%}
+figcaption{margin-top:14px;color:var(--soft)}figcaption b{display:block;color:var(--ink);font-size:20px;line-height:1.3}
+.note{margin-top:28px;font-size:15px;color:var(--soft)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 56px;margin-top:40px}
+.two ul{padding-left:20px;margin-top:10px}.two li{margin:8px 0}
+
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 28px;margin-top:32px}
+.how img{display:block;width:100%;margin-bottom:12px}
+.how p{margin-top:6px}
+
+.pick{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:36px;align-items:start}
+form{background:var(--blue);color:#fff;border-radius:8px;padding:22px}
+fieldset{border:0;padding:0;margin:0 0 20px}legend{font-weight:800;font-size:18px;padding:0;margin-bottom:6px}
+form label,.cnt{display:flex;align-items:center;gap:10px;min-height:44px}
+form input[type=radio],form input[type=checkbox]{width:22px;height:22px;accent-color:#c62828;flex:none;margin:0}
+.cnt>span{flex:1}.cnt button{width:44px;height:44px;border-radius:6px;border:1.5px solid #ffffff90;background:none;color:#fff;font:600 20px/1 Figtree,sans-serif;cursor:pointer}
+.cnt output{width:22px;text-align:center;font-weight:800}
+form select{font:16px Figtree,Verdana,sans-serif;min-height:44px;border-radius:6px;border:0;padding:0 10px;background:#fff;color:#14203a}
+form small{display:block;font-size:14.5px;line-height:1.4;opacity:.92}
+.parts{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:24px 20px;margin-top:16px;padding:0;list-style:none}
+.parts li{display:flex;flex-direction:column}
+.parts .im{background:var(--tint);border-radius:6px;padding:10px;position:relative}
+.parts img{display:block;width:100%}
+.parts .q{position:absolute;left:0;top:0;background:var(--red);color:#fff;font-weight:800;font-size:20px;line-height:1;padding:8px 10px;border-radius:6px 0 6px 0}
+.parts b{margin-top:10px;line-height:1.3}.parts span{font-size:15px;line-height:1.45;color:var(--soft)}
+.parts a{font-size:15px;padding:10px 0}
+table{width:100%;border-collapse:collapse;margin-top:12px}
+td{padding:10px 12px 10px 0;border-top:1px solid var(--line);vertical-align:top}td:first-child{font-weight:800;width:3.4em;white-space:nowrap}
+td small{display:block;color:var(--soft);font-size:15px}
+.copy{min-height:44px;padding:0 16px;border-radius:6px;border:1.5px solid currentColor;background:none;color:var(--link);font:600 16px Figtree,Verdana,sans-serif;cursor:pointer}
+.hd{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between}
+
+.warn{background:var(--red);color:#fff;border-radius:8px;padding:20px 22px;margin-top:32px;max-width:none}
+.warn b{font-size:20px;display:block;margin-bottom:4px}
+.chk{columns:2;column-gap:56px;padding:0;margin-top:22px;list-style:none}
+.chk li{break-inside:avoid;padding:10px 0 10px 34px;position:relative}
+.chk li::before{content:"";position:absolute;left:0;top:13px;width:18px;height:18px;border:2.5px solid var(--red);border-radius:3px}
+
+[data-for].off,.steps>li.off,.stage.off{display:none}
+.setup{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;margin-top:28px;padding:12px 18px;border-radius:6px;background:var(--tint)}.setup label{display:flex;align-items:center;gap:10px;min-height:44px}
+.setup input{width:22px;height:22px;accent-color:var(--red)}
+.stage{margin-top:48px;border-top:4px solid var(--ink);padding-top:16px}
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 56px;margin-top:20px}
+.buy{font-size:16px;margin-top:4px}.buy span{display:block;padding:3px 0}
+.steps>li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:0 8px;align-content:start}
+.steps .n{font-weight:800;font-size:44px;line-height:.95;color:var(--link)}
+.steps .pic{display:block;grid-column:1/-1;background:#fff;border-radius:6px;padding:12px;margin-top:14px;align-self:start}
+.steps .pic img{display:block;width:100%}.tint .steps .pic,.steps .pic{box-shadow:0 0 0 1px var(--line)}
+.steps ul{margin:8px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:4px 18px;font-weight:600;font-size:16px}.steps ul.dep{font-weight:400}
+.steps .copy{margin-top:10px}
+.btn.line{background:none;color:var(--link)!important;box-shadow:inset 0 0 0 1.5px currentColor}
+dialog{width:min(1240px,96vw);max-width:none;height:94vh;max-height:none;border:0;border-radius:8px;padding:8px;background:#fff}
+dialog[open]{display:flex;flex-direction:column;gap:8px}dialog::backdrop{background:#0b1730cc}
+dialog .copy{align-self:flex-end;color:#1a4f97}dialog iframe{flex:1;width:100%;border:0}
+.steps p{margin-top:6px}.steps em{font-style:normal;font-weight:600;font-size:15px;color:var(--red)}
+:root[data-theme=dark] .steps em{color:#ff9d97}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .steps em{color:#ff9d97}}
+
+pre{overflow-x:auto;background:#0b1730;color:#e9eefb;padding:16px;border-radius:6px;font:15px/1.6 ui-monospace,Menlo,Consolas,monospace;margin:10px 0 0}
+code{font:.92em ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+details{border-top:1px solid var(--line);padding:4px 0}details:last-child{border-bottom:1px solid var(--line)}
+summary{font-weight:800;font-size:18px;padding:12px 0;cursor:pointer}details p{padding-bottom:16px;max-width:70ch}
+footer{background:var(--blue);color:#fff;padding:48px max(5vw,16px);font-size:16px}
+footer a{color:#fff}footer .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 48px}
+footer svg{height:64px;width:auto;margin-left:-6px}footer p+p{margin-top:8px}
+
+@media(max-width:900px){.hero .in,.pick,.steps{grid-template-columns:minmax(0,1fr)}
+.how{grid-template-columns:repeat(2,minmax(0,1fr))}.chk{columns:1}footer .in{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.show figure{grid-column:1/-1}.two{grid-template-columns:minmax(0,1fr)}
+.parts{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}nav .in{gap:12px}nav .logo svg{height:32px}
+nav .scroll a{padding:12px 8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav aria-label="Main"><div class="in">
+<a class="logo" href="#top" aria-label="PlotterTwist, to the top"><svg data-art="word" viewBox="4 5 141 29"></svg></a>
+<div class="scroll"><a href="#can">What it does</a><a href="#print">What to print</a><a href="#build">Assembly</a><a href="#draw">First drawing</a><a href="#faq">Questions</a></div>
+</div></nav>
+
+<header class="hero blue" id="top"><div class="in">
+<div>
+<h1>Turn an old Ender&nbsp;5 into a pen plotter</h1>
+<p>PlotterTwist takes the hotend off a Creality Ender 5 and puts a pen or a brush in its place. It writes letters, draws cards and can change its own pens.</p>
+<p>You 3D print the parts, bolt one dock to the printer and run everything from a page in your browser.</p>
+<div class="go"><a class="btn red" href="#print">Build your own</a><a class="btn" href="https://github.com/rmeertens/PlotterTwist">Files on GitHub</a></div>
+</div>
+<div>
+<svg id="rig" viewBox="-6 60 576 560" role="img" aria-label="Animated drawing of the plotter at work: the head moves over a card, draws it line by line and fetches the next colour from the pens parked at the front."></svg>
+<div class="ctl" id="ctl"></div>
+<p class="key">The yellow parts are the ones you 3D print.</p>
+</div>
+</div></header>
+
+<main>
+<section class="band" id="can"><div class="in">
+<h2>What it can draw</h2>
+<p class="lead">Any SVG drawing, plus letters and cards you make in the control panel. It works with ordinary pens, so the result looks written and not printed.</p>
+<div class="show">
+<figure><div class="paper"><svg data-art="letter" viewBox="-2 0 194 124"></svg></div><figcaption><b>Letters in handwriting</b>19 single-line fonts, with a wobble setting so no two letters are quite alike. Kanji, kana and emoji work too.</figcaption></figure>
+<figure><div class="paper"><svg data-art="tree" viewBox="4 6 192 128"></svg></div><figcaption><b>Christmas cards</b>Drag trees, stars, snowmen, animals and text onto a card. Each colour is a pen.</figcaption></figure>
+<figure><div class="paper"><svg data-art="rosette" viewBox="54 22 84 84"></svg></div><figcaption><b>Several colours that line up</b>This is part of the test card. It shows how far each pen is off, so you can correct it.</figcaption></figure>
+<figure><div class="paper"><svg id="fir" viewBox="0 0 200 140"></svg></div><figcaption><b>Brush strokes</b>A real brush paints a fir tree. The head lifts during each stroke, so it starts thick and ends in a point.</figcaption></figure>
+</div>
+<p class="note">The first three are drawing files made with PlotterTwist's own tools. The brush tree is a sketch of the stroke pattern. None of them are photos.</p>
+<div class="two">
+<div><h3>Also handy</h3><ul>
+<li>Queue several cards and click the printer's knob when the next one is in place.</li>
+<li>Preview a drawing line by line before the pen touches paper.</li>
+<li>Draw on A5 cards or A4 sheets, each with its own saved settings.</li>
+<li>Control it from your own scripts, or let Claude do it through the built-in <a href="https://github.com/rmeertens/PlotterTwist/blob/main/docs/API.md">API and MCP server</a>.</li>
+</ul></div>
+<div><h3>Good to know before you start</h3><ul>
+<li>It can't reach a whole A4 sheet. The head covers about 239 mm of the 297 mm width.</li>
+<li>You load the brush by hand. Dipping it in paint automatically is designed but hasn't been tried on the machine.</li>
+<li>A fixed pen needs a precise height, and changing pens automatically needs precise positions. Start with one pen.</li>
+<li>With the plotter firmware installed, the printer can't heat, so it no longer 3D prints.</li>
+</ul></div>
+</div>
+</div></section>
+
+<section class="band tint"><div class="in">
+<h2>How it holds a pen or brush</h2>
+<div class="how">
+<div><img src="parts/06b.png" alt="The dock, a flat plate with two cones and four round magnet pockets" width="480" height="360"><h3>A dock replaces the hotend</h3><p>Three screws hold it on the carriage. It uses the printer's own threaded holes.</p></div>
+<div><img src="parts/07.png" alt="The holder, a back plate with a hexagonal sleeve" width="480" height="360"><h3>Holders click on</h3><p>Four magnets pull a holder to the dock, and two cones put it in the same place every time.</p></div>
+<div><img src="parts/22d.png" alt="The tool station, a long bar with four numbered ports" width="480" height="360"><h3>A station parks spare pens</h3><p>It sits on the front beam. The head slides a pen into a port, backs away and picks up the next. It works with spring pens only.</p></div>
+<div><img src="parts/16.png" alt="The fixed pen holder, a back plate with a round tube and three screw holes" width="480" height="360"><h3>Fixed pen</h3><p>Three screws hold the pen at one height. It is the least to build. Nothing gives way, so you must calibrate the height precisely, and again each time you change the pen.</p></div>
+<div><img src="parts/08.png" alt="The plunger, a hexagonal rod with a round collar" width="480" height="360"><h3>Brush</h3><p>The brush sits in a plunger that slides freely, so gravity presses it on the card. It lifts if it hits something.</p></div>
+<div><img src="parts/19e.png" alt="The spring pen frame, a back plate with two arms and a shelf" width="480" height="360"><h3>Spring pen</h3><p>Two springs press the pen down. The deeper the head goes after the pen touches the paper, the harder they press, so you can tune the pressure.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="print"><div class="in">
+<h2>What to print and what to buy</h2>
+<p class="lead">Choose what you want to draw with. The print list, the buy list and the assembly steps then show only what that setup needs.</p>
+<div class="pick">
+<form id="f" onsubmit="return false">
+<fieldset><legend>Paper</legend>
+<label><input type="radio" name="size" id="s5" value="a5" checked>A5 cards</label>
+<label><input type="radio" name="size" id="s4" value="a4">A4 sheets, pens only</label>
+<label><input type="radio" name="size" id="sb" value="both">Both</label></fieldset>
+<fieldset><legend>Fixed pens</legend><div id="fx"></div><small>The least to build. Nothing gives way, so you must calibrate the height precisely.</small></fieldset>
+<fieldset><legend>Brushes</legend><div id="bs"></div><small>Gravity presses it down. It paints from a palette, on A5 only. Until automatic dipping works, you load the paint by hand.</small></fieldset>
+<fieldset><legend>Spring pens</legend><div id="sp"></div><label><input type="checkbox" id="stn">Station, so the printer changes them itself</label><small>For pens of exactly 10 mm. Springs press it down, and you tune the pressure. More to build. Get one pen drawing well before you add the station. While pens are parked in it, A4 loses a strip at the front, and you can't use a brush.</small></fieldset>
+</form>
+<div>
+<div class="hd"><h3 id="ph" aria-live="polite">Print</h3><a href="https://github.com/rmeertens/PlotterTwist/tree/main/prints">All STL files</a></div>
+<ul class="parts" id="pl"></ul>
+<p class="note">Use 0.2 mm layers, at least 4 walls and 15 to 20% infill. None of these parts need supports.</p>
+<div class="hd" style="margin-top:36px"><h3>Buy</h3><button class="copy" type="button" id="cp">Copy the lists</button></div>
+<table><tbody id="hw"></tbody></table>
+<p class="note">The links go to Amazon UK and US unless noted. They are suggestions, and any product of the same size works. They were found on 22 December 2026 from search results, so check the size, pack and price before you order. The spring sets are the least certain match.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band tint"><div class="in">
+<h2>Check these first</h2>
+<p class="lead">The parts are designed around one printer, an original Ender 5. Measure yours before you spend a day printing.</p>
+<ul class="chk">
+<li><b>Printer:</b> an original Creality Ender 5. The Pro, Plus and S1 haven't been tried.</li>
+<li><b>Second 3D printer:</b> the A5 base plate is 235 × 220 mm, too big for the Ender 5 itself. The parts were designed for a Prusa CORE One+.</li>
+<li><b>Bed:</b> 235 mm wide, and 7.5 mm thick with the glass on. The clips are made for that thickness.</li>
+<li><b>Under the bed:</b> about 10 mm of free space at the left and right edges, 75 and 145 mm from the front.</li>
+<li><b>Carriage:</b> the two hex standoffs that held the hotend are 14 mm apart, at most 7.5 mm tall and 5 to 5.5 mm wide.</li>
+<li><b>Your pens and brushes:</b> measure the widest part that goes inside the holder, then pick the matching size.</li>
+<li><b>OctoPrint:</b> the control panel sends its drawings through it, so you need it running and connected to the printer.</li>
+<li><b>Tools:</b> hex keys of 1.3, 1.5, 2.5 and 4 mm, and superglue.</li>
+</ul>
+</div></section>
+
+<section class="band" id="build"><div class="in">
+<h2>Put it together</h2>
+<p class="lead">Steps 1 to 16 build the machine. You only see the steps for the setup you chose under <a href="#print">What to print</a>, so some numbers are skipped. The numbers are the same as in the build manual, which you can also print or turn around in 3D.</p>
+<div class="setup"><p aria-live="polite">Your setup: <b class="su"></b></p><a href="#print">Change it</a><label><input type="checkbox" class="all">Show the steps for every setup</label></div>
+<div class="go"><a class="btn red" id="m3" href="manual/PlotterTwist_build_manual_3D.html">Open the 3D manual</a><a class="btn line" href="manual/PlotterTwist_build_manual.pdf">Manual as PDF</a></div>
+<dialog id="dlg" aria-label="3D build manual"><button class="copy" type="button" id="dx">Close</button><iframe title="3D build manual"></iframe></dialog>
+<div class="warn"><b>Take the pen off before you home the printer</b>The Ender 5 finds its height by raising the bed until it reaches the head. A pen or brush hanging below the head gets pushed into the bed.</div>
+<div id="st1"></div>
+</div></section>
+
+<section class="band tint" id="draw"><div class="in">
+<h2>Make your first drawing</h2>
+<p class="lead">Do these steps once, up to the last one. <span data-for="both">Do step 19 again for the other paper size. </span><span data-for="fixed">Each time you change a fixed pen, do steps 19 and 20 again. </span>After that, drawing is only step 22.</p>
+<div id="st2"></div>
+</div></section>
+
+
+<section class="band" id="faq"><div class="in">
+<h2>Questions</h2>
+<div style="margin-top:24px">
+<details open><summary>Does it work with another printer?</summary><p>Not without changes. The dock fits the Ender 5's carriage, and the clips and base plate fit its bed. The full design is in the <code>fusion</code> folder as a Fusion file and as STEP, so you can adapt it.</p></details>
+<details><summary>Can I go back to 3D printing?</summary><p>The dock comes off with three screws, so the hotend can go back on. You also need to put heating-capable firmware back, because the plotter firmware never switches a heater on.</p></details>
+<details><summary>Do I have to change the firmware?</summary><p>No, but it helps. It stops the drawing quickly when you cancel, lets you continue a pause with the printer's knob, and doesn't mind that the temperature sensor is gone. If you keep your own firmware, leave the sensor plugged in and never heat the hotend.</p></details>
+<details><summary>Which pens fit?</summary><p>Fixed holders take pens of 5 and 9.5 mm. The spring pen holder takes 10 mm pens, and the printer can change those itself. Brush handles can be 6, 7, 7.25 or 10.5 mm. You can change the size in the Fusion file and export your own.</p></details>
+<details><summary>What about jars of paint?</summary><p>The first design had a tray for five small jam jars. It turned out to be a bad idea, so the flat palette replaced it.</p></details>
+</div>
+</div></section>
+</main>
+
+<footer><div class="in">
+<div><svg data-art="word" viewBox="4 5 141 29" aria-hidden="true"></svg><p>Designed by Roland.</p></div>
+<div><p><a href="https://github.com/rmeertens/PlotterTwist">PlotterTwist on GitHub</a></p><p><a href="https://github.com/rmeertens/PlotterTwist/blob/main/README.md">Full documentation</a></p><p><a href="https://github.com/rmeertens/PlotterTwist/blob/main/firmware/README.md">Firmware notes</a></p></div>
+<div><p>Handwriting fonts: Evil Mad Scientist's EMS and Hershey collections.</p><p>Japanese characters: <a href="https://kanjivg.tagaini.net">KanjiVG</a>, CC BY-SA 3.0. Emoji: <a href="https://openmoji.org">OpenMoji</a>, CC BY-SA 4.0.</p></div>
+</div></footer>
+
+<script src="art.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),NS='http://www.w3.org/2000/svg';
+const el=(p,t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.append(e);return e};
+
+// ---------- still drawings
+for(const s of document.querySelectorAll('svg[data-art]')){
+  const word=s.dataset.art==='word';
+  if(!word)s.setAttribute('role','img'),s.setAttribute('aria-label',{letter:'A letter in joined handwriting, with a line of Japanese and three small drawings',tree:'A Christmas card with a tree, stars and the words Merry Christmas',rosette:'Fine rings and a braid in black, blue, green and red'}[s.dataset.art]);
+  for(const [c,p] of ART[s.dataset.art])el(s,'polyline',{points:p,fill:'none',stroke:word?'#fff':c,'stroke-width':word?1.3:s.dataset.art==='rosette'?.35:.6,'stroke-linecap':'round','stroke-linejoin':'round'});
+}
+{ // brush tree lying along the card: strokes from the middle out, thick to thin
+  const s=$('fir');s.setAttribute('role','img');s.setAttribute('aria-label','A fir tree of tapering green brush strokes');
+  for(let i=2;i<44;i++)for(const d of [-1,1]){
+    const x=182-i*3.5,L=8+i*1.2,j=((i*37+d*11)%7-3)*.6,k=L*.42+j,y=70,w=1.5+i*.012;
+    const ex=x-k,ey=y+d*(L+j),cx=x-k*.25,cy=y+d*L*.55;
+    el(s,'path',{d:`M${x+w} ${y-d*1.5}Q${cx+w} ${cy} ${ex} ${ey}Q${cx-w} ${cy} ${x-w} ${y-d*1.5}Z`,fill:i%3?'#1f7a3a':'#2b8c48'});
+  }
+}
+
+// ---------- the machine
+{
+const R=$('rig'),C=Math.cos(.42),Sn=Math.sin(.42),E=.62,Z=.785,K=1.36,OX=62,OY=372;
+const P=(x,y,z)=>[OX+(x*C+y*Sn)*K,OY+((x*Sn-y*C)*E-z*Z)*K];
+const poly=(g,pts,f)=>el(g,'polygon',{points:pts.map(p=>P(...p).map(v=>v.toFixed(1)).join()).join(' '),fill:f,stroke:'#0c1f42','stroke-width':1.2,'stroke-linejoin':'round'});
+const box=(g,x,y,z,w,d,h,a,b,c)=>{poly(g,[[x,y,z],[x+w,y,z],[x+w,y,z+h],[x,y,z+h]],b);poly(g,[[x+w,y,z],[x+w,y+d,z],[x+w,y+d,z+h],[x+w,y,z+h]],c);poly(g,[[x,y,z+h],[x+w,y,z+h],[x+w,y+d,z+h],[x,y+d,z+h]],a)};
+const F=['#7d94bd','#4a6392','#33497a'],RD=['#ffd040','#eab52c','#bd8a14'];
+const X0=-36,X1=276,Y0=-52,Y1=262,B=-92,T=66,t=20;
+// back of the frame, bed, card
+box(R,X0,Y0,B,t,t,T-B,...F);
+box(R,X0,Y1,B,t,t,T-B,...F);box(R,X1,Y1,B,t,t,T-B,...F);
+box(R,X0+t,Y1,B,X1-X0-t,t,t,...F);box(R,X0,Y0+t,B,t,Y1-Y0-t,t,...F);
+box(R,X0,Y1,T-t,X1-X0+t,t,t,...F);
+box(R,0,0,-12,235,232,8,'#2a3f6e','#1d2f57','#16264a');
+box(R,0,0,-4,235,220,4,...RD);
+box(R,12,56,0,211,149,1,'#fff','#c9d3e8','#b3c0da');
+const card=el(R,'g',{}),o=P(21.5,199,1.2),ux=P(22.5,199,1.2),uy=P(21.5,198,1.2);
+card.setAttribute('transform',`matrix(${ux[0]-o[0]} ${ux[1]-o[1]} ${uy[0]-o[0]} ${uy[1]-o[1]} ${o[0]} ${o[1]})`);
+box(R,X0,Y0+t,T-t,t,Y1-Y0-t,t,...F);
+const move=el(R,'g',{});
+const fr=el(R,'g',{});
+box(fr,X1,Y0+t,B,t,Y1-Y0-t,t,...F);box(fr,X1,Y0+t,T-t,t,Y1-Y0-t,t,...F);
+box(fr,X1,Y0,B,t,t,T-B,...F);box(fr,X0+t,Y0,B,X1-X0-t,t,t,...F);
+box(fr,X0,Y0,T-t,X1-X0+t,t,t,...F);
+box(fr,2,Y0+2,T,236,14,20,...RD);
+const COL=['#111111','#c62828','#1f7a3a','#1e5aa8'],PX=[22,86,150,214];
+const pen=(g,x,y,z,c,h=54)=>{const a=P(x,y,z),b=P(x,y,z+9),e=P(x,y,z+h),k=P(x,y,z+h-14);
+  el(g,'path',{d:`M${a}L${b[0]-5} ${b[1]}H${b[0]+5}Z`,fill:c,stroke:'#0c1f42'});
+  el(g,'rect',{x:e[0]-5,y:e[1],width:10,height:b[1]-e[1],fill:'#fff',stroke:'#0c1f42'});
+  el(g,'rect',{x:e[0]-5,y:e[1],width:10,height:k[1]-e[1],fill:c,stroke:'#0c1f42'})};
+const parked=COL.map((c,i)=>{const g=el(fr,'g',{});box(g,PX[i]-11,Y0+16,T-6,22,5,30,...RD);pen(g,PX[i],Y0+14,T-18,c,66);return g});
+let cur=0;
+const place=(x,y,z,c)=>{move.replaceChildren();
+  box(move,X0+t,y+22,T-t+2,X1-X0-t,14,14,...F);
+  box(move,x-22,y+14,30,44,8,44,'#8ea3c9','#5b74a4','#40578a');
+  box(move,x-15,y+4,28,30,10,30,...RD);
+  if(c>=0)pen(move,x,y,z,COL[c],72)};
+
+let job=[],pts,i,s,mode,pose=[190,190,16],wait=0,name='snowman',run=true,shown=null;
+const nearCol=c=>COL.indexOf(c);
+const load=(n,skip)=>{name=n;card.replaceChildren();
+  job=ART[n].map(([c,p])=>{const q=p.split(' ').map(a=>a.split(',').map(Number));let L=0;for(let k=1;k<q.length;k++)L+=Math.hypot(q[k][0]-q[k-1][0],q[k][1]-q[k-1][1]);
+    const e=el(card,'polyline',{points:p,fill:'none',stroke:c,'stroke-width':1.1,'stroke-linecap':'round','stroke-linejoin':'round','stroke-dasharray':`0 ${L+9}`});return{c:nearCol(c),q,L,e}});
+  i=0;s=0;wait=0;mode='go';cur=job[0].c;
+  const tot=job.reduce((a,b)=>a+b.L,0)*skip;let a=0;
+  while(i<job.length&&a+job[i].L<=tot){a+=job[i].L;job[i].e.removeAttribute('stroke-dasharray');cur=job[i].c;i++}
+  if(i<job.length)cur=job[i].c;else mode='end';
+  parked.forEach((g,k)=>g.style.display=k===cur?'none':'');
+  const j=job[Math.min(i,job.length-1)],h=at(j,0);pose=[h[0],h[1],skip>=1?18:4];place(...pose,cur)};
+const at=(j,d)=>{let k=1;for(;k<j.q.length;k++){const a=j.q[k-1],b=j.q[k],l=Math.hypot(b[0]-a[0],b[1]-a[1]);if(d<=l||k===j.q.length-1){const f=l?Math.min(1,d/l):1;return[21.5+a[0]+(b[0]-a[0])*f,199-a[1]-(b[1]-a[1])*f]}d-=l}return[21.5+j.q[0][0],199-j.q[0][1]]};
+const to=(x,y,z,v)=>{const d=Math.hypot(x-pose[0],y-pose[1],z-pose[2]);if(d<=v){pose=[x,y,z];return true}pose=pose.map((p,k)=>p+([x,y,z][k]-p)*v/d);return false};
+const tick=dt=>{
+  if(wait>0){wait-=dt;if(wait<=0&&mode==='end'){load({snowman:'tree',tree:'letter',letter:'snowman'}[name],0);press()}return}
+  if(mode==='end'){if(to(205,190,18,260*dt))wait=5;}
+  else{const j=job[i];
+    if(mode==='go'){
+      if(j.c!==cur){mode='park';}
+      else{const h=at(j,0);if(to(h[0],h[1],pose[2]>3||Math.hypot(h[0]-pose[0],h[1]-pose[1])>1?4:0,420*dt)){mode='ink';s=0}}}
+    if(mode==='park'&&to(PX[cur],-6,44,300*dt)){parked[cur].style.display='';cur=-1;mode='fetch'}
+    else if(mode==='fetch'&&to(PX[j.c],-6,44,300*dt)){cur=j.c;parked[cur].style.display='none';mode='go'}
+    else if(mode==='ink'){s+=95*dt;const h=at(j,s);pose=[h[0],h[1],0];j.e.setAttribute('stroke-dasharray',`${s} ${j.L+9}`);
+      if(s>=j.L){j.e.removeAttribute('stroke-dasharray');i++;mode=i<job.length?'go':'end'}}
+  }
+  place(...pose,cur)};
+const names={snowman:'Snowman card',tree:'Tree card',letter:'Letter'};
+$('ctl').innerHTML=Object.entries(names).map(([k,v])=>`<button type="button" data-k="${k}">${v}</button>`).join('')+'<button type="button" id="pp">Pause</button>';
+const press=()=>{for(const b of $('ctl').querySelectorAll('[data-k]'))b.setAttribute('aria-pressed',b.dataset.k===name);$('pp').textContent=run?'Pause':'Play'};
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;run=!calm;
+$('ctl').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='pp'){run=!run;if(run&&mode==='end')load(name,0)}else load(b.dataset.k,run?0:1);press()};
+load('snowman',calm?1:.62);press();
+const bb=R.getBBox();R.setAttribute('viewBox',[bb.x-4,bb.y-4,bb.width+8,bb.height+8].join(' '));
+let last=0,vis=true;const io=new IntersectionObserver(e=>vis=e[0].isIntersecting);io.observe(R);
+const loop=n=>{const dt=Math.min(.05,(n-last)/1000);last=n;if(run&&vis)tick(dt);requestAnimationFrame(loop)};requestAnimationFrame(loop);
+}
+
+// ---------- what to print and buy
+const RAW='https://github.com/rmeertens/PlotterTwist/raw/main/prints/';
+const PART={
+'01':['Base plate','01_base_plate','235 × 220 × 4.5 mm. Print flat with the skirt off. PETG or PLA.'],
+'02':['Card module','02_card_module','Holds the A5 card, landscape. Print flat.'],
+'03':['Hold-down frame','03_hold_down_frame','Keeps the card flat. Flip it in the slicer, thin lip up.'],
+'25d':['A4 plate holder','25d_acrylic_a4_plate_holder_embedded_print_2x','Left and right are the same part. Print flat, as exported.'],
+'05':['Bed clip','05_bed_clip_print_4x','PETG only, PLA cracks. Print on its side.'],
+'06b':['Dock','06b_brush_dock_no_ledge','Print on its back, cones up. PETG or PLA.'],
+'07':['Holder with sleeve','07_tool_cartridge','Print upright.'],
+'16':['Fixed pen holder, 9.5 mm','16_pen_cartridge_9.5mm_direct','Print upright.'],
+'16b':['Fixed pen holder, 5 mm','16b_pen_cartridge_5mm_direct','Print upright with a brim.'],
+'19e':['Spring pen frame','19e_spring_pen_swap_frame_2hooks','Print on its back, as exported.'],
+'18d':['Spring pen carriage','18d_spring_pen_carriage_10mm_hole','Print standing, as exported. Pen hole 10 mm.'],
+'20d':['Station, one pen','20d_tool_station_1_port','Print on its back, as exported.'],
+'22d':['Station, four pens','22d_tool_station_4_ports_v6_whole','238.5 mm long. Also in the folder as two halves.'],
+'04b':['Palette base','04b_palette_module','Print flat. PETG or PLA.'],
+'04c':['Palette frame','04c_palette_frame','Print flat, round bar up. PETG.']};
+const BR={'6':['08d_plunger_6mm_brush','M3 × 6'],'7':['08_plunger_7mm_tool','M3 × 5'],'7.25':['08b_plunger_7.25mm_brush','M3 × 5'],'10.5':['08c_plunger_10.5mm_brush','M2.5 × 3']};
+const n={p95:1,p5:0,br:0,au:0};
+const row=(k,l,x='')=>`<div class="cnt"><span>${l}</span>${x}<button type="button" data-n="${k}" data-d="-1" aria-label="One fewer: ${l}">−</button><output id="o_${k}">${n[k]}</output><button type="button" data-n="${k}" data-d="1" aria-label="One more: ${l}">+</button></div>`;
+$('fx').innerHTML=row('p95','9.5 mm pen')+row('p5','5 mm pen');
+$('bs').innerHTML=row('br','Brush')+'<label for="bw">Brush handle <select id="bw"><option value="6">6 mm</option><option value="7" selected>7 mm</option><option value="7.25">7.25 mm</option><option value="10.5">10.5 mm</option></select></label>';
+$('sp').innerHTML=row('au','10 mm pen');
+// where to buy, [UK, US] as [name, link, note]: copied from manual/shopping.json
+const SHOP={mag6:[["100 magnets, 6 × 2 mm", "https://www.amazon.co.uk/dp/B0F4BZ447N", ""], ["kkhouse, 100 magnets, N35", "https://www.amazon.com/dp/B096RFNYD9", ""]],
+mag12:[["25 magnets, 12 × 3 mm", "https://www.amazon.co.uk/dp/B0F89LXP53", ""], ["Boom, 50 magnets, N42", "https://www.amazon.com/dp/B075RCNTV6", ""]],
+bar:[["Spider Magnetics, 5 magnets, N52", "https://www.amazon.co.uk/dp/B00WGA4U08", "buy 6 packs"], ["A-Rating, 10 magnets, N52", "https://a-rating.com/product/neodymium-block-magnets-25-mm-long-8-mm-wide/", "not on Amazon; buy 3 packs"]],
+acr:[["CrestGlass, 297 × 210 × 6 mm", "https://www.amazon.co.uk/dp/B00LHV83QE", ""], ["Yana, 6 mm, cut to size", "https://www.amazon.com/dp/B0F1DWRZCR", "order 297 × 210 mm"]],
+m3:[["M3 set, 520 pieces", "https://www.amazon.co.uk/dp/B0DHCR94ZG", ""], ["DOOARC M3/M4/M5 set, 1777 pieces", "https://www.amazon.com/dp/B0HCLB898L", ""]],
+set:[["M3 set screws, 20 per size", "https://www.amazon.co.uk/dp/B08G8KX5WT", "choose M3x5 and M3x8, CupPoint"], ["M3 set screw set, 200 pieces", "https://www.amazon.com/dp/B07STW1PND", ""]],
+pin:[["TA-VIGOR, 10 pins", "https://www.amazon.co.uk/dp/B0DLFZSZFJ", "used in the original"], ["uxcell, 10 pins", "https://www.amazon.com/dp/B07MDFSJJ1", ""]],
+lm:[["sourcing map, 6 bearings", "https://www.amazon.co.uk/dp/B0DNSRWY3F", "used in the original"], ["uxcell, 6 bearings", "https://www.amazon.com/dp/B0D9N8XCP8", ""]],
+spr:[["Hilka spring set, 200 pieces", "https://www.amazon.co.uk/dp/B00IJYC1DI", "use the 5.6 × 17.5 size"], ["WMYCONGCONG spring set, 200 pieces", "https://www.amazon.com/dp/B0B9B925KD", "use the 7/32″ × 11/16″ size"]],
+m5:[["A2 steel, 5 screws", "https://www.amazon.co.uk/dp/B08KHMN2GL", ""], ["Glarks M3/M4/M5 set, 510 pieces", "https://www.amazon.com/dp/B08HHZHXTP", "has the nuts too"]],
+n5:[["A2 steel, 20 nuts", "https://www.amazon.co.uk/dp/B0080VPFGA", ""], ["In the Glarks set", "https://www.amazon.com/dp/B08HHZHXTP", ""]]};
+const buy=k=>!k?'':k==='m3+'?'<small>In the same M3 set</small>':'<div class="buy">'+SHOP[k].map(([t,u,x],i)=>`<span>${i?'US':'UK'}: <a href="${u}" rel="nofollow noopener">${t}</a>${x?` (${x})`:''}</span>`).join('')+'</div>';
+let text='';
+const list=()=>{
+  const z=document.querySelector('[name=size]:checked').value,a5=z!=='a4',a4=z!=='a5',br=a5?n.br:0,w=$('bw').value,pl=br;
+  $('stn').disabled=!n.au;const st=n.au&&$('stn').checked;
+  $('bw').disabled=!a5;document.querySelectorAll('[data-n=br]').forEach(x=>x.disabled=!a5);const pal=br>0;
+  const p=[];const add=(k,q)=>q&&p.push([k,q,...PART[k]]);
+  if(a5){add('01',1);add('02',1);add('03',1)}if(a4)add('25d',2);
+  add('05',4);add('06b',1);add('07',pl);
+  if(br)p.push(['08',br,`Plunger, ${w} mm brush`,BR[w][0],'Flip it in the slicer, collar down.']);
+  add('16',n.p95);add('16b',n.p5);add('19e',n.au);add('18d',n.au);add(n.au===1?'20d':'22d',st?1:0);
+  if(pal){add('04b',1);add('04c',1)}
+  const thin=w==='10.5';
+  const h=[
+  [(a5?33:0)+(pal?11:0),'Magnets, 6 × 2 mm disc','Hold the card, frame and palette in place','mag6'],
+  [4+4*(pl+n.p95+n.p5)+2*n.au,'Magnets, 12 × 3 mm disc','Dock and holders. Spring pens use only two each','mag12'],
+  [a4?28:0,'Magnets, 25 × 8 × 2 mm bar','14 in the holders and 14 on top of the paper','bar'],
+  [a4?1:0,'Acrylic plate, 297 × 210 × 6 mm','The surface you draw on. Exactly A4','acr'],
+  [3+3*n.p95+4*n.au,'M3 × 10 socket head screws','Three for the dock'+(n.p95+n.au?', the rest for pen holders':''),'m3'],
+  [3*n.p5,'M3 × 12 socket head screws','Clamp the 5 mm pen'],
+  [4*n.au,'M3 × 8 socket head screws','Clamp the pins of the spring pens','m3+'],
+  [pl,'M3 × 8 set screws','In the plunger collar','set'],
+  [br,BR[w][1]+' set screws',`Bottom of the ${w} mm plunger. A longer one catches`,/M3 × 5/.test(BR[w][1])?'set':''],
+  [pl+(thin?0:br)+3*(n.p95+n.p5)+8*n.au,'M3 nuts','','m3+'],
+  [thin?br:0,'M2.5 nuts',''],
+  [2*n.au,'Steel pins, 3 × 50 mm','Guides for the spring pens','pin'],
+  [2*n.au,'LM3UU linear bearings','3 mm bore, 7 mm outside, 10 mm long','lm'],
+  [2*n.au,'Compression springs, 5.5 × 17.5 mm','They must slide over a 3 mm pin','spr'],
+  [st?(n.au===1?2:4):0,'M5 × 20 socket head screws','Bolt the station to the front beam','m5'],
+  [st?(n.au===1?2:4):0,'M5 hex nuts','Slide into the front beam','n5'],
+  [pal?1:0,'Sheet of full-page A4 label paper','For the throw-away palette stickers'],
+  [1,'Tube of superglue','For the magnets']].filter(r=>r[0]);
+  const tot=p.reduce((a,b)=>a+b[1],0);
+  $('ph').textContent=`Print ${tot} parts`;
+  $('pl').innerHTML=p.map(([k,q,t,f,d])=>`<li><div class="im"><img src="parts/${k}.png" alt="" width="480" height="360"><div class="q">${q}×</div></div><b>${t}</b><span>${d}</span><a href="${RAW+encodeURIComponent(f)}.stl">Download STL<span hidden> ${t}</span></a></li>`).join('');
+  $('hw').innerHTML=h.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}${r[2]?`<small>${r[2]}</small>`:''}${buy(r[3])}</td></tr>`).join('');
+  for(const k in n)$('o_'+k).textContent=k==='br'?br:n[k];
+  text='PRINT\n'+p.map(r=>`${r[1]} x ${r[2]} (${r[3]}.stl)`).join('\n')+'\n\nBUY\n'+h.map(r=>`${r[0]} x ${r[1]}`).join('\n');
+};
+$('f').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;const k=b.dataset.n;n[k]=Math.max(0,Math.min(k==='au'?4:6,n[k]+ +b.dataset.d));list()});
+$('f').addEventListener('change',list);list();
+const copy=(b,t)=>{const o=b.textContent;navigator.clipboard.writeText(t).then(()=>b.textContent='Copied',()=>b.textContent='Copy failed').then(()=>setTimeout(()=>b.textContent=o,1600))};
+$('cp').onclick=e=>copy(e.target,text);
+
+// ---------- steps, numbered like the build manual. Pictures: steps/NN.png, made by make_step_images.py
+const GH='https://github.com/rmeertens/PlotterTwist/blob/main/';
+const pre=(id,t)=>`<pre id="${id}">${t}</pre><button class="copy" type="button" data-c="${id}">Copy</button>`;
+// [title, text, what you need, note after the setup label, text-only]. FOR says which setup a step is for; data-for does the same for a part of a step.
+const NAME={a5:'A5',a4:'A4',fixed:'a fixed pen',brush:'a brush',spring:'a spring pen',station:'the pen station'};
+const FOR={1:'a5',6:'a5',7:'a5',8:'a5',9:'a4',10:'fixed',11:'brush',12:'spring',13:'spring',14:'spring',15:'station',21:'station'};
+const STEPS=[
+['Glue the magnets in the bed parts','Glue one magnet of each pair. Let the second one snap onto it, then glue that one into the other part. This way every pair attracts. A magnet that is the wrong way round pushes the parts apart, so check each one before the glue sets.',['33 magnets, 6 × 2 mm']],
+['Do the same for the dock and the other parts','The dock has four large pockets.<span data-for="fixed brush"> So has the holder of a fixed pen or a brush.</span><span data-for="brush"> The small magnets are for the palette, which you only need for a brush.</span><span data-for="spring"> Spring pens get their magnets in step 13.</span>',['4 magnets, 12 × 3 mm, for the dock',['4 more for each fixed pen or brush holder','fixed brush'],['11 magnets, 6 × 2 mm, for the palette','brush']]],
+['Install the plotter firmware',`Send <code>M503</code> to the printer and save the reply. If it says <code>Z800</code>, don't use the ready-made file. Otherwise flash <code>TH3DUF_R2_ender5_knobresume.hex</code>, then send <code>M502</code> and <code>M500</code>. Send <code>M105</code> to check it: the answer should be <code>T:20.00 /0.00</code>. The file is only for the original Ender 5 with its 8-bit board. The <a href="${GH}firmware/README.md">firmware notes</a> explain how to flash it, and which three OctoPrint scripts make the knob work.`,0,'Optional, but recommended',1],
+['Take the hotend off','Switch the printer off and let it cool. Undo the two screws of the fan shroud and the two of the hotend. The two hex standoffs stay on. Tie the hotend out of the way. Without the plotter firmware, leave its temperature sensor plugged in, or the printer stops with an error.',['2.5 mm hex key']],
+['Bolt the dock on','The side marked BACK goes against the carriage. Its two sockets slip over the hex standoffs, and the open corner goes around the wheel nut.',['3 M3 × 10 screws','2.5 mm hex key']],
+['Clip the base plate on','Lay it on the glass with its left and right edges level with the bed. Push on two clips per side, 75 and 145 mm from the front. Always push the plate against the same stop at the back, so your calibration stays right.'],
+['Drop the card holder in','It goes at the back, and the magnets pull it into place.<span data-for="brush"> For a brush, the narrow palette goes at the front.</span>'],
+['Lay the card in and close the frame',`The card lies landscape in its pocket. The frame goes on top with its tab at the back.<span data-for="brush"> For a brush, print the <a href="${GH}templates/palette_stickers_A4.pdf">palette sticker</a> at 100%, stick it in and put the small frame over it.</span>`],
+['Put the A4 plate on','The two holders take the place of the A5 base plate, and your four clips hold them. Glue 14 magnets into the slots, all the same way up, and lay the acrylic plate in between. Test the other 14, mark the side that attracts and use them on top of the paper. Then choose the A4 setup in the Settings tab.',['28 magnets, 25 × 8 × 2 mm','6 mm acrylic plate, 297 × 210 mm']],
+['Put a pen in the holder','Push the three nuts into the slots on the side. Slide the pen in from the top and tighten the three screws.',['3 M3 × 10 screws, or M3 × 12 for a 5 mm pen','3 M3 nuts','2.5 mm hex key']],
+['Put a brush in its holder','Put in the nuts, one from the top and one from below. Slide the brush in and tighten both set screws. Then drop the plunger into the holder. It moves up and down freely, so only its own weight presses on the card.',['2 nuts and 2 set screws, sizes as in your list']],
+['Spring pen: the carriage','Push the nuts into the side slots. Slide a bearing up into each hole from below and turn its screw until it just touches. A squeezed bearing jams.',['2 LM3UU bearings','2 M3 × 10 screws','4 M3 nuts','2.5 mm hex key']],
+['Spring pen: the frame','Push the four nuts in from the sides and start the four screws, but leave the holes for the pins open. Glue magnets into only two of the four pockets, diagonally. With all four, the pen holds on too tightly for the station to pull it off.',['4 M3 × 8 screws','4 M3 nuts','2 magnets, 12 × 3 mm','2.5 mm hex key']],
+['Spring pen: put it together','Stand the springs in the carriage and slide it in from the front. Drop the pins through and tighten their four screws. Then slide the pen in and tighten its two screws. The pen should spring back when you push the tip up.',['2 steel pins, 3 × 50 mm','2 springs, 5.5 × 17.5 mm','2 M3 × 10 screws','2.5 mm hex key']],
+['Bolt the pen station on','It sits on the front top beam with its ridge in the slot. The corner post closes the slot, so loosen the beam at one end to slide the nuts in, or use M5 drop-in T-nuts. Put the station on and start the bolts.',['4 M5 × 20 screws','4 M5 nuts','4 mm hex key']],
+['Click the holder onto the dock','The two cones line it up and the magnets hold it. Take it off again before you home the printer.'],
+['Connect the software','Connect the printer to the computer that runs OctoPrint. On your own computer you need Python 3 and the PlotterTwist files:'+pre('c1','git clone https://github.com/rmeertens/PlotterTwist.git\ncd PlotterTwist')+'<p>Make a file called <code>.secrets.env</code> in that folder with the address and API key of your OctoPrint. Keep it to yourself.</p>'+pre('c2','OCTOPRINT_URL=http://octopi.local\nOCTOPRINT_KEY=your-key-here')+'<p>Start the control panel and open <code>http://localhost:8765</code>.</p>'+pre('c3','python3 server.py'),0,0,1],
+['Home the printer without a holder','To find its zero, the Ender 5 lifts the bed up towards the head. Press Home all, wait until the bed has dropped again, and only then click the holder on.'],
+['Tell it where the pen is','Choose your paper size in the Settings tab. Then move the pen until it just touches the paper at the point below. Send <code>M114</code> to read the printer\'s position. The offset is that position minus the numbers of the point. Fill it in on the Settings tab, draw the outline from the same tab and check that it stays on the paper.</p><ul class="dep"><li data-for="a5"><b>A5:</b> 3 mm inside the back left corner of the frame, X 19.5, Y 199.9, Z 5.</li><li data-for="a4"><b>A4:</b> the middle of the sheet, X 117.5, Y 107.5, Z 17.1.</li></ul><p>'],
+['Set the pressure','The pen-down depth in the Settings tab is how far the head goes on after the tip touches the paper.</p><ul class="dep"><li data-for="fixed"><b>Fixed pen, 0.2 to 0.5 mm.</b> Every tenth of a millimetre counts. The standard depth of 1 mm is too much.</li><li data-for="brush"><b>Brush, 1 mm.</b> Gravity sets the pressure, not the depth. For more pressure, put M8 nuts on the collar.</li><li data-for="spring"><b>Spring pen, 1 to 3 mm.</b> Start at 1 mm and go deeper until the line is even.</li></ul><p>'],
+['Line the station up and load it',`Put a pen on the head and move it to X 81.25, Y 0. Slide the station until the pen drops into port 2, then tighten the bolts and load the other ports by hand. Set every port in the Tools tab. It must be right to a quarter of a millimetre, and the <a href="${GH}TOOL_POSITIONS.md">port calibration</a> shows how. Start every job with all pens parked and the head empty.</p><p><b>The parked pens hang over the front of the bed.</b><span data-for="a4"> On A4, set the printable area to start at Y 40 or further back.</span><span data-for="brush"> Take the pens out before you paint with a brush.</span>`],
+['Draw your first card','Open the Christmas card tab or the Letter tab, make something and press Save &amp; generate. Check the preview, take the pen off and press Draw. The printer homes and pauses. Click the pen on, take its cap off and press Resume. Keep the Cancel button in reach the first time.']];
+const step=(k)=>{const [h,b,need,o,plain]=STEPS[k-1],f=String(k).padStart(2,'0');return `<li value="${k}"${FOR[k]?` data-for="${FOR[k]}"`:''}><div class="n" aria-hidden="true">${k}</div><div><em>${FOR[k]?'For '+NAME[FOR[k]]:'For every setup'}${o?`. ${o}`:''}</em><h3>${h}</h3>${b.includes('<pre')?`<div>${b.replace(/^[^<]+/,'<p>$&</p>')}</div>`:`<p>${b}</p>`}${need?`<ul>${need.map(x=>Array.isArray(x)?`<li data-for="${x[1]}">${x[0]}</li>`:`<li>${x}</li>`).join('')}</ul>`:''}</div>${plain?'':`<a class="pic" href="steps/${f}.png"><img src="steps/${f}.png" alt="Step ${k}: ${h}" loading="lazy"></a>`}</li>`};
+const stage=(t,a,z)=>{let o='';for(let k=a;k<=z;k++)o+=step(k);return `<div class="stage">${t?`<h3>${t}</h3>`:''}<ol class="steps" start="${a}">${o}</ol></div>`};
+$('st1').innerHTML=stage('Prepare the parts',1,2)+stage('Convert the printer',3,5)+stage('Set up the bed',6,9)+stage('Mount a pen or brush',10,14)+stage('Let the printer change pens',15,15)+stage('Click it on',16,16);
+$('st2').innerHTML=stage('',17,22);
+// show only what belongs to the setup chosen in the picker
+const all=document.querySelector('.all');
+const filter=()=>{
+  const a5=!$('s4').checked,a4=!$('s5').checked,on={a5,a4,both:a5&&a4,fixed:n.p95+n.p5>0,brush:a5&&n.br>0,spring:n.au>0,station:n.au>0&&$('stn').checked};
+  for(const e of document.querySelectorAll('[data-for]'))e.classList.toggle('off',!all.checked&&!e.dataset.for.split(' ').some(k=>on[k]));
+  for(const e of document.querySelectorAll('.stage'))e.classList.toggle('off',!e.querySelector('.steps>li:not(.off)'));
+  const t=[['fixed','fixed pen'],['brush','brush'],['spring','spring pen'],['station','pen station']].filter(x=>on[x[0]]).map(x=>x[1]);
+  document.querySelector('.su').textContent=[a5&&'A5',a4&&'A4',...(t.length?t:['no pen or brush chosen yet'])].filter(Boolean).join(', ');
+};
+all.onchange=filter;$('f').addEventListener('click',filter);$('f').addEventListener('change',()=>{list();filter()});filter();
+for(const b of document.querySelectorAll('[data-c]'))b.onclick=()=>copy(b,$(b.dataset.c).textContent);
+$('m3').onclick=e=>{if(e.metaKey||e.ctrlKey)return;e.preventDefault();const f=$('dlg').querySelector('iframe');if(!f.src)f.src=$('m3').getAttribute('href');$('dlg').showModal()};
+$('dx').onclick=()=>$('dlg').close();
+}
+</script>
+</body>
+</html>
