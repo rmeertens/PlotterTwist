@@ -44,7 +44,7 @@ New parts are yellow, parts that are already there are grey, and magnets are red
 
 | Choice | | Print | Steps |
 |---|---|---|---|
-| **Everyone** | | `05` ×4, `06b` | 2 to 5, 16 to 20, 22 |
+| **Everyone** | | `05` ×4, `06b` | 2, 4, 5, 16 to 20, 22 |
 | **Size** | **A5 card**, for pens and brushes | `01`, `02`, `03`, or split | 1, 6 to 8 |
 | | **A4 sheet**, pens only | `25d` ×2 | 9 |
 | **Tool** | **Spring pen** (start with one): for pens of 9, 9.5 or 10 mm. Springs press it down, and you tune the pressure | `18g` and `19f` for each pen | 12 to 14 |
@@ -54,15 +54,38 @@ New parts are yellow, parts that are already there are grey, and magnets are red
 | | **Jam jars**: a tray for five small jars | `04` | |
 | | **No tray**: you keep the paint next to the printer | | |
 | **Who swaps the pens** | **You, by hand** (start with this): works with every holder | | |
-| | **The printer**, from a station: spring pens only | `22d` | 15, 21 |
+| | **The printer**, from a station in **one piece**: four spring pens. Works with any firmware, performs less well | `22d` | 15, 21 |
+| | **The printer**, from a station in **two pieces**: four spring pens. Performs better, needs the plotter firmware | `22c` (both halves) | 3, 15, 21 |
 | **Where you print** | **On a second printer**: we recommend a Prusa CORE One+ | | |
-| | **On the Ender 5 itself**, before step 3 | | |
+| | **On the Ender 5 itself**, before step 4 (before step 3 with the plotter firmware) | | |
 | **A5 bed parts** | **In one piece**: needs a print bed of 235 × 220 mm | `01`, `02`, `03` | |
 | | **Split, then glued**: also fits on the Ender 5 | `01s`, `02s`, `03s` | glue before step 1 |
+| **Firmware** | **Keep what the printer has** (start with this) | | |
+| | **Plotter firmware**, [optional](#do-you-want-the-plotter-firmware) | | 3 |
 
 You can make more than one, and add the A4 plate, another holder or the station later. The dock stays the same. Every picture says who it is for: **Everyone**, or a yellow label with the choice. In the 3D version you tap
-your choices (one spring pen, swapped by hand, is picked at the start), and it shows only the steps, parts, products and notes for your setup. A link can carry the choices too:
-`PlotterTwist_build_manual_3D.html#setup=a5,fixed,hand` (`a5`, `a4`, `fixed`, `brush`, `spring`, `pal`, `jars`, `none`, `hand`, `auto`, `two`, `one`, `whole`, `split`).
+your choices (one spring pen, swapped by hand, with the firmware your printer has, is picked at the start), and it shows only the steps, parts, products and notes for your setup. A link can carry the choices too:
+`PlotterTwist_build_manual_3D.html#setup=a5,fixed,hand` (`a5`, `a4`, `fixed`, `brush`, `spring`, `pal`, `jars`, `none`, `hand`, `st1` (one-piece station), `st2` (two-piece station), `two`, `one`, `whole`, `split`, `stock`, `fw`).
+
+### Do you want the plotter firmware?
+
+It is optional, and you can install it later. Homing, A5 cards, the queue, the control panel and the one-piece pen station (`22d`) work without it. The two-piece station (`22c`) needs it.
+
+<p align="center"><img src="images/manual/00f_firmware-choice.png" width="820" alt="What you gain with the plotter firmware and what it costs"></p>
+
+| | With the plotter firmware | With the firmware your printer has |
+|---|---|---|
+| **Cancel** | stops at once | first finishes the moves it already has, a few seconds |
+| **Resume after a pause** (pen change, next card) | click the printer's knob, or Resume in the control panel | Resume in the control panel |
+| **Reach** | printer X −25 to 220: about 239 mm of an A4 sheet's width | X 0 to 220: about 220 mm. Set the left edge of the A4 printable area to 15 or more. A5 needs no change |
+| **Pen station** | one piece (`22d`) or two pieces (`22c`, bolted 5.5 mm to the left: the head goes from X −11 to 220). Two pieces perform better | one piece (`22d`): the head stays between X 5.25 and 214.75 |
+| **Heaters** | can never switch on, and the temperature sensor may be unplugged | leave the sensor plugged in, or the printer stops with an error, and never heat the loose hotend |
+| **3D printing** | not possible, until you put a normal firmware and the hotend back. Get a copy of that firmware first | possible again when the hotend is back on |
+| **Installing** | you flash the board. Some boards have no bootloader and need an extra programmer. It resets the saved settings, so keep the reply to `M503` | nothing to do |
+| **Fits** | the original Ender 5 with the 8-bit board (1284p). If `M503` says `Z800`, build it from the zip | any Ender 5 firmware with the usual Marlin commands |
+
+The panel's reach check allows X −25 for everyone, so it does not warn you when a drawing goes left of X 0 without the plotter firmware.
+PlotterTwist first drew on TH3D firmware without these changes. It has not been tried on the firmware that Creality puts on the printer, so start with one simple drawing.
 
 <p align="center"><img src="images/manual/00c_hardware.png" width="820" alt="What to buy, for each choice"></p>
 
@@ -90,7 +113,7 @@ Every screw and nut per part: [section 3](#3-parts-to-print-and-hardware-to-buy)
 
 **You do not need a second 3D printer.** We recommend one, a **Prusa CORE One+** (250 × 220 mm bed, every part fits), but the Ender 5 can print the parts
 itself:
-- **Print everything before step 3.** The plotter firmware cannot heat, and in step 4 the hotend comes off. To print again later, you have to put both back.
+- **Print everything before step 4**, where the hotend comes off. To print again later, put it back. If you install the plotter firmware, print everything before step 3: it cannot heat, so you would also have to put a normal firmware back.
 - Its print area is 220 × 220 mm. For A5, print the **split parts** `01s`, `02s` and `03s` and glue them together. The one-piece `01`, `02` and `03` are 227 to 235 mm wide.
 - Lay `04`, `04b` and `04c` from corner to corner, and print `22d` as its two halves.
 
@@ -107,13 +130,13 @@ Clips and the jar tray in PETG (PLA cracks). On the CORE One+ the one-piece base
 
 ### The printer
 
-<p align="center"><img src="images/manual/03_firmware.png" width="820" alt="Step 3: install the plotter firmware"></p>
+<p align="center"><img src="images/manual/03_firmware.png" width="820" alt="Step 3 (plotter firmware): install the plotter firmware"></p>
 
-→ [`firmware/README.md`](firmware/README.md)
+Optional: [what you gain and what it costs](#do-you-want-the-plotter-firmware). How to flash it → [`firmware/README.md`](firmware/README.md)
 
 <p align="center"><img src="images/manual/04_hotend.png" width="820" alt="Step 4: take the hotend off"></p>
 
-⚠️ Without the step 3 firmware, **leave the thermistor plugged in** (or Marlin stops with MINTEMP).
+⚠️ Without the step 3 firmware, **leave the thermistor plugged in** (or Marlin stops with MINTEMP), and never heat the hotend while it hangs loose.
 
 <p align="center"><img src="images/manual/05_dock.png" width="820" alt="Step 5: bolt the dock on"></p>
 
@@ -195,7 +218,7 @@ The A5 and the A4 setup each have their own pen-down depth.
 ⚠️ The parked pens hang over the front of the bed. On **A4**, set the printable area to **Y 40 or more**, and take the pens out before you paint
 with a **brush**.
 
-In the 🔧 Tools tab pick *4 ports v6, entrances inside (#22d)*.
+In the 🔧 Tools tab pick *4 ports v6, entrances inside (#22d)* for the one-piece station. For the two-piece station pick *4 ports v5 bolted 5.5 mm left (#22c, entrance 4 at X 220)* and set *Head reaches X from* −11 *up to* 220.
 → [calibrating a port](TOOL_POSITIONS.md#calibrating-a-port-do-this-once-per-port-after-bolting-the-station)
 
 <p align="center"><img src="images/manual/22_draw.png" width="820" alt="Step 22: draw your first card"></p>
@@ -370,7 +393,7 @@ apart, in front of** the plunger that sits in the cartridge. The tool-swap parts
 | 22 | `22_tool_station_3_ports.stl` | optional: 1 for several pens | PETG/PLA | **as exported: lying on its back**, no supports | **Tool station row**: **3 identical ports** (as many as fit in the Ender 5's 220 mm X travel with 48 mm tools, 22 mm slide and 4 mm between tools), for 3 swap pens with the same frame #19c. Ports at **nozzle X 47 / 121 / 195** (74 mm apart, centred in the travel), engraved 1 / 2 / 3 with an arrow at each window. Same pocket and tongue as #20d, 4 × M5 + drop-in T-nuts. 200 × 34.5 × 56 mm (fits the Core One bed). **v3 (26 Nov):** second, lower pocket for the 2-hook frame **#19d** (hangs below the base, 0.5 mm behind the extrusion's inner face, down to z −10.5), and **1.0 mm** play in the pockets (v2: 1.5, too loose); windows keep 1.5 mm. 79 mm tall now. **v4 (25 Nov):** base **14.5 mm** thick for **M5 × 20 socket head bolts + hex nuts in the slot channel** (the bolt ends 5.5 mm below the extrusion top, through the whole nut, 0.5 mm above the slot bottom). **v5 (27 Nov):** each pocket = a slide path with little clearance (0.4 below, 1.0 above, 0.3 front/back) plus a **seat** at the end (hook outline + 0.25 mm, 0.8 mm lower) that the tool drops into when the head lets go: held to ±0.25 mm and can't creep back along the slide. |
 | 22b | `22b_tool_station_4_ports.stl` | optional: 1 for four pens (instead of #22) | PETG/PLA | **as exported: lying on its back**, no supports; 247 mm long, so place it straight along X (or diagonally) on the Core One bed | **Tool station row, 4 ports**: same pocket, tongue and frame #19c as #22, but the **slide directions alternate** (port 1 → right, 2 ← left, 3 → right, 4 ← left), so ports 1+2 and 3+4 have their windows on the outside and sit only 50 mm apart. Ports at **nozzle X 24 / 74 / 146 / 196**, windows at **X 2 / 96 / 124 / 218** (2 mm inside the 220 mm travel), 2 mm between parked tools. 247 × 34.5 × 56 mm, 4 × M5 + drop-in T-nuts. **v3 (26 Nov):** second, lower pocket for the 2-hook frame **#19d** (hangs below the base, 0.5 mm behind the extrusion's inner face, down to z −10.5), and **1.0 mm** play in the pockets (v2: 1.5, too loose); windows keep 1.5 mm. 79 mm tall now. **v4 (25 Nov):** base **14.5 mm** thick for **M5 × 20 socket head bolts + hex nuts in the slot channel** (the bolt ends 5.5 mm below the extrusion top, through the whole nut, 0.5 mm above the slot bottom). *(Replaced by #22c on 27 Nov.)* |
 | 22c | `22c_tool_station_4_ports_left_ports_1_2.stl` + `22c_tool_station_4_ports_right_ports_3_4.stl` | optional: 1 set for four pens (instead of #22b) | PETG/PLA | **as exported: lying on its back**, no supports; each half 131 mm | **4-port station v5**: like #22b (alternating slides) with the v5 seats, and **9.5 mm between the tools of a pair** (was 2: the magnets of neighbouring tools / the head pulled on each other), so it is **262 mm** long and printed as **two halves** (ports 1+2, ports 3+4, 2 × M5 each) that butt together on the extrusion. Ports at **nozzle X 16.5 / 74 / 146 / 203.5**, windows at **X −5.5 / 96 / 124 / 225.5**: **the head must reach X −5.5 … 225.5** (231 mm). `22c_tool_station_4_ports_whole.stl` is the one-piece version for a bigger printer. |
-| 22d | `22d_tool_station_4_ports_v6_whole.stl` (or `22d_…_left_ports_1_2.stl` + `22d_…_right_ports_3_4.stl`) | optional: 1 for four pens (**recommended instead of #22c**) | PETG/PLA | **as exported: lying on its back**, no supports; the whole one is 238.5 mm (fits the Core One along X) | **Tool station row, 4 ports v6**: same pockets and seats as #22c, but the slide directions are turned round (1 ←, 2 →, 3 ←, 4 →), so the entrances sit **between** ports 1+2 and 3+4 and everything is inside the stock X 0…220 travel: ports at **X 5.25 / 81.25 / 138.75 / 214.75**, entrances **27.25 / 59.25 / 160.75 / 192.75**. Parked tools 28 / 9.5 / 28 mm apart (#22c: 9.5 / 24 / 9.5), 6 mm when sliding past a neighbour. 4 × M5 × 20 + hex nuts. Positions and calibration: [`TOOL_POSITIONS.md`](TOOL_POSITIONS.md). |
+| 22d | `22d_tool_station_4_ports_v6_whole.stl` (or `22d_…_left_ports_1_2.stl` + `22d_…_right_ports_3_4.stl`) | optional: 1 for four pens (**the station for any firmware**; #22c performs better but needs the plotter firmware) | PETG/PLA | **as exported: lying on its back**, no supports; the whole one is 238.5 mm (fits the Core One along X) | **Tool station row, 4 ports v6**: same pockets and seats as #22c, but the slide directions are turned round (1 ←, 2 →, 3 ←, 4 →), so the entrances sit **between** ports 1+2 and 3+4 and everything is inside the stock X 0…220 travel: ports at **X 5.25 / 81.25 / 138.75 / 214.75**, entrances **27.25 / 59.25 / 160.75 / 192.75**. Parked tools 28 / 9.5 / 28 mm apart (#22c: 9.5 / 24 / 9.5), 6 mm when sliding past a neighbour. 4 × M5 × 20 + hex nuts. Positions and calibration: [`TOOL_POSITIONS.md`](TOOL_POSITIONS.md). |
 
 Suggested settings: 0.2 mm layers, 4+ walls, 15–20 % infill. Use 5+ top/bottom layers on the paint
 module.
@@ -1298,3 +1321,5 @@ In order, so you can see why things are the way they are:
 107. **New build manual, made from a 3D model (22 Dec 2026):** Roland: "The current build manual looks really bad - redesign it, make sure it works in 3D, and then use that to create the images". `manual/` loads the print files, puts the machine together in the order of the manual and checks that the parts fit, that each one can get to its place and that the hex key reaches every screw. The pictures, PDF and turnable version are drawn from that model. It replaces the hand-drawn SVGs and `draw_manual.py`. It starts with the choices: Roland: "Make clear in the manual which choices people have - e.g. using A4 or A5 only, with or without brushes, simple holders or actuated holder" and "choices are: fixed pen (requires precision calibration!), brush (actuated by gravity) or pen (using springs to tune pressure)" and "make sure choices you make affect the manual in the future, or mark on pages what everything is for" (page *Choose your setup*; in the 3D version every page follows the choices, also its pictures and texts; in the PDF and the pictures everything is labelled). The 3D checks also cover the combinations: with pens parked, the head only clears them from Y 40, so A4 with the station needs a smaller printable area, and a brush needs an empty station. Fixed on the way: the manual named the older firmware `xmin-25` (now `knobresume`), and the M5 nuts of the station only go into the slot from the end of the beam.
 108. **Second printer, paint tray and split parts are choices (22 Dec 2026):** Roland: "make the second 3d printer optional -> parts can be printed on the original 3d printer or on a second one, do recommend the prusa printer", "also make it optional to have a tray for small jam jars, or a flat palette, both are optional" and "make it optional to split the parts". The Ender 5 prints 220 × 220 mm and the A5 bed parts #1, #2 and #3 are wider, so they got split versions (#1s in 4 pieces, #2s and #3s in 2), cut by `cad-scripts/split_a5_parts.py`; not printed yet. The seams of #1s and #2s do not lie on top of each other and miss the magnets and clips. The jar tray (#4) is back in the manual as a choice. Checked in 3D: the jars clear the brush and the fixed pen, but not a spring pen in front of Y 80, and not pens parked in the station. Roland: "Make the spring pen the default option" "and first option": the setup page starts with one spring pen, swapped by hand.
 109. **Spring pen first, with the longer pins (22 Dec 2026):** Roland: "Make the spring pen the default option", "and first option" and "make the default holder for the pring pen the one with the longer rods". The manual now starts with one spring pen, swapped by hand, and builds it as #19f + #18g: per pen 2 pins of 3 × 70 mm, 4 LM3UU, 2 springs, 4 set screws M3 × 5, 2 × M3 × 10, 4 × M3 × 8, 10 M3 nuts and 2 magnets. The nuts go in from the front, the bottom and the top, the carriage goes in from the side. All 378 checks pass, including the drawing corners, the jars and the four parked pens. #18d + #19e stays as the shorter alternative.
+110. **Plotter firmware optional (22 Dec 2026):** Roland: "Make the plotter firmware optional, and list the benefits and downsides of installing it". Checked in the code: homing, the queue, the panel and station #22d (tool moves at X 5.25 to 214.75) use commands that a normal Marlin 1.1 has. What needs the plotter firmware: the quick stop on Cancel, the knob (`M790`), X below 0 and running without the temperature sensor. The manual starts with the firmware the printer has, and step 3 is only shown to people who choose the plotter firmware.
+111. **Two pen stations to choose from (22 Dec 2026):** Roland: "For the station offer either the station in one piece (no firmware update needed, less performance), or in two pieces (firmware update needed, better performance)" and "station always has to hold 4 pens, but either the split design or in one piece". One piece = #22d, two pieces = #22c bolted 5.5 mm left (X −11 to 220). The manual's 3D model now has both, and choosing two pieces also chooses the plotter firmware.

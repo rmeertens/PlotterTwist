@@ -5,7 +5,7 @@ const RIG = {rig_: '#a4abb6'};
 export const FILES = {'01s': '01s_base_plate_split_…', '02s': '02s_card_module_split_…', '03s': '03s_hold_down_frame_split_…', '01': '01_base_plate', '02': '02_card_module', '03': '03_hold_down_frame', '04': '04_paint_module_5_jars', '04b': '04b_palette_module', '04c': '04c_palette_frame', '05': '05_bed_clip_print_4x',
   '06b': '06b_brush_dock_no_ledge', '07': '07_tool_cartridge', '08': '08_plunger_7mm_tool', '16': '16_pen_cartridge_9.5mm_direct', '18g': '18g_spring_pen_carriage_long_side_screws',
   '19f': '19f_spring_pen_swap_frame_long_pins_one_piece', '22d': '22d_tool_station_4_ports_v6_whole', '25d': '25d_acrylic_a4_plate_holder_embedded_print_2x',
-  '22d half': '22d_tool_station_4_ports_v6_left_ports_1_2 and 22d_tool_station_4_ports_v6_right_ports_3_4'};
+  '22c': '22c_tool_station_4_ports_left_… and …_right_…', '22d half': '22d_tool_station_4_ports_v6_left_ports_1_2 and 22d_tool_station_4_ports_v6_right_ports_3_4'};
 const HW = {jar: 'mini jam jar', mag6: 'magnet 6 × 2', mag12: 'magnet 12 × 3', magbar: 'magnet 25 × 8 × 2', m3x10: 'M3 × 10', m3x8: 'M3 × 8', g3x5: 'M3 × 5 set screw', g3x8: 'M3 × 8 set screw', nut3: 'M3 nut',
   nut5: 'M5 nut', m5x20: 'M5 × 20', pin0: 'steel pin 3 × 70', bearing0: 'LM3UU bearing', coil0: 'spring 5.5 × 17.5'};
 export const hwName = k => HW[k].replaceAll(' × ', '\u00a0×\u00a0'); // sizes stay on one line
@@ -29,12 +29,14 @@ export const SHOP = [
 const NOPAL = W => W.pal ? [] : ['palette', 'palframe', 'pb', 'pt', 'pf', 'sticker', ...(W.jars ? [] : ['bm4', 'bm5', 'bm6'])], TOOL = W => W.spring ? 'spring' : W.fixed ? 'fixed' : 'brush', WORD = W => W.tools === 1 && W.brush ? 'brush' : 'pen';
 const SIZE = W => !W.a5 ? 'a4' : W.pal ? 'a5p' : W.jars && TOOL(W) !== 'spring' ? 'a5j' : 'a5', PENT = {tool_pen95: '#3b6fd6', tool_penswap: '#3b6fd6'}, BEDFIT = ['base', 'hl', 'hr', 'clip', 'carr'];
 const ONE = W => W.one && !W.two, DIAG = W => ONE(W) ? 'corner to corner' : '';   // only the Ender 5 itself: its print area is 220 x 220
+// when the Ender 5 stops being a 3D printer: at the plotter firmware, or else when the hotend comes off
+const LAST = W => !W.stock ? 'step {firmware}' : !W.fw ? 'step {hotend}' : 'step {hotend}, or step {firmware} with the plotter firmware', RESUME = W => 'press Resume' + (!W.fw ? '' : W.stock ? ', or click the knob if you have the plotter firmware' : ' or click the knob');
 export const PAGES = [
 {id: 'cover', kind: 'cover', title: 'PlotterTwist', text: 'Turn an old Ender 5 into a machine that draws and paints',
   views: [{src: 'cover', box: [0, 0, 100, 100], az: 28, el: 27, zoom: 1.42, shift: [330, 215], tint: {...PENS, ...RIG, tool_pen: '#3aa655', dock: NEWC(), station: NEWC(), t0_fr: NEWC(), t2_fr: NEWC(), t3_fr: NEWC(), tool_fr: NEWC(), t0_carr: NEWC(), t2_carr: NEWC(), t3_carr: NEWC(), tool_carr: NEWC(), base: NEWC(), cardmod: NEWC(), frame: NEWC(), palette: NEWC(), palframe: NEWC(), clip: NEWC()}}]},
 
 {id: 'choose', kind: 'choose', title: 'Choose your setup', text: 'Pick what you want from each row. You then know what to buy, what to print and which steps to follow.',
-  live: 'Tap what you want to build. The manual then shows only the steps you need. You can tap more than one. One spring pen, swapped by hand, is picked for you.',
+  live: 'Tap what you want to build. The manual then shows only the steps you need. You can tap more than one. One spring pen, swapped by hand, is picked for you, with the firmware your printer has.',
   rows: [{q: 'How big do you want to draw?', note: 'You can make both and swap them on the bed.', opts: [
       {k: 'a5', name: 'A5 card', text: 'A frame holds the card down. For pens and brushes.', print: '01, 02, 03, 05', steps: ['magnets-bed', 'base', 'modules', 'card'], view: {src: 'card', az: 30, el: 34, explode: 0, tint: {base: NEWC(), cardmod: NEWC(), frame: NEWC(), palette: NEWC(), palframe: NEWC(), clip: NEWC()}}},
       {k: 'a4', name: 'A4 sheet', text: 'Magnets hold the paper on an acrylic plate. For pens only.', print: '25d, 05', steps: ['a4'], view: {src: 'a4', az: 30, el: 34, explode: 0, tint: {hl: NEWC(), hr: NEWC(), clip: NEWC()}}}]},
@@ -47,14 +49,30 @@ export const PAGES = [
       {k: 'jars', name: 'Jam jars', text: 'A tray for five small jam jars.', print: '04', view: {src: 'card_jars', az: 30, el: 26, explode: 0, only: ['tray', 'jar'], tint: {tray: NEWC()}}},
       {k: 'none', name: 'No tray', text: 'You keep the paint next to the printer.', print: 'nothing extra', view: {src: 'click_brush', az: 38, el: 14, explode: 0, only: ['brush', 'plunger']}}]},
     {q: 'Who swaps the pens?', note: 'Start by hand. You can add the station later.', opts: [
-      {k: 'hand', name: 'You, by hand', text: 'The printer waits while you click the next holder on. Works with every holder.', print: 'nothing extra', view: {src: 'click', az: 42, el: 18, explode: .7, hide: ['cm'], noguides: 1, tint: {pen95: '#3b6fd6', pencart: NEWC(), dock: NEWC()}}},
-      {k: 'auto', name: 'The printer', text: 'A station parks up to four pens. For spring pens only.', print: '22d', steps: ['station', 'load'], view: {src: 'parked', az: 150, el: 26, tint: {...PENS, ext: '#a4abb6', station: NEWC(), t0_fr: NEWC(), t1_fr: NEWC(), t2_fr: NEWC(), t3_fr: NEWC()}, fit: ['station', 't']}}]},
+      {k: 'hand', name: 'You, by hand', text: 'The printer waits while you click the next holder on.', print: 'nothing extra', view: {src: 'click', az: 42, el: 18, explode: .7, hide: ['cm'], noguides: 1, tint: {pen95: '#3b6fd6', pencart: NEWC(), dock: NEWC()}}},
+      {k: 'st1', name: 'Station in one piece', text: 'For four spring pens. Works with any firmware, performs less well.', print: '22d', steps: ['station', 'load'], view: {src: 'parked', az: 150, el: 26, tint: {...PENS, ext: '#a4abb6', station: NEWC(), t0_fr: NEWC(), t1_fr: NEWC(), t2_fr: NEWC(), t3_fr: NEWC()}, fit: ['station', 't']}},
+      {k: 'st2', name: 'Station in two pieces', text: 'For four spring pens. Performs better, needs the plotter firmware.', print: '22c', steps: ['station', 'load'], view: {src: 'parked2', az: 150, el: 26, tint: {...PENS, ext: '#a4abb6', station: NEWC(), t0_fr: NEWC(), t1_fr: NEWC(), t2_fr: NEWC(), t3_fr: NEWC()}, fit: ['station', 't']}}]},
     {q: 'Where do you print the parts?', note: 'A second 3D printer is optional.', opts: [
       {k: 'two', name: 'On a second printer', text: 'We recommend a Prusa CORE One+. Every part fits on it.', print: 'whenever you like', view: {src: 'printer2', az: 28, el: 16, tint: {prn_body: '#5a6070', prn_bed: '#ffc933'}}},
-      {k: 'one', name: 'On the Ender 5 itself', text: 'Print everything before you convert it. For A5, use the split bed parts.', print: 'before step {firmware}', view: {src: 'cover', az: 28, el: 20, only: ['rig_', 'bed', 'glass'], line: .4, tint: RIG}}]},
+      {k: 'one', name: 'On the Ender 5 itself', text: 'Print everything before you convert it. For A5, use the split bed parts.', print: W => 'before ' + LAST(W), view: {src: 'cover', az: 28, el: 20, only: ['rig_', 'bed', 'glass'], line: .4, tint: RIG}}]},
     {q: 'How do you print the A5 bed parts?', note: 'Glued together, they work the same.', opts: [
       {k: 'whole', name: 'In one piece', text: 'Needs a print bed of 235 × 220 mm.', print: '01, 02, 03', view: {src: 'print_01', az: 30, el: 34, tint: {part: NEWC()}}},
-      {k: 'split', name: 'Split, then glued', text: 'Eight pieces that fit on the Ender 5.', print: '01s, 02s, 03s', view: {src: 'print_01s', az: 30, el: 34, tint: {part: NEWC()}}}]}]},
+      {k: 'split', name: 'Split, then glued', text: 'Eight pieces that fit on the Ender 5.', print: '01s, 02s, 03s', view: {src: 'print_01s', az: 30, el: 34, tint: {part: NEWC()}}}]},
+    {q: 'Which firmware?', note: 'In yellow: what a pen reaches on A4. More on the next page.', opts: [
+      {k: 'stock', name: 'Keep what it has', text: 'Start with this. You can install the other one later.', print: 'nothing extra', reach: [15, 234]},
+      {k: 'fw', name: 'Plotter firmware', text: 'Stops faster and reaches further on A4, but cannot heat.', print: 'nothing extra', steps: ['firmware'], reach: [-5, 234]}]}]},
+
+{id: 'firmware-choice', kind: 'compare', title: 'Do you want the plotter firmware?', text: 'It is optional. Homing, A5 cards, the queue, the control panel and the one-piece pen station work without it, and you can install it later.',
+  cols: [{name: 'What you gain', list: [['Cancel stops at once', 'Without it, the printer first finishes the moves it already has. That takes a few seconds.'],
+      ['The knob resumes a pause', 'Click it after a pen change or when the next card is in. Without it, you press Resume in the control panel.'],
+      ['25 mm more reach to the left', 'On A4 the pen covers about 239 mm of the width. Without it, about 220 mm. A5 does not need it.'],
+      ['You can use the two-piece pen station', 'It performs better, but the head has to reach X −11. The one-piece station stays between X 0 and 220.'],
+      ['The heaters can never switch on', 'You can also unplug the temperature sensor with the hotend. Without it, the sensor must stay plugged in.']]},
+    {name: 'What it costs', list: [['No more 3D printing', 'To print again you have to put a normal firmware and the hotend back. Get a copy of that firmware first.'],
+      ['You have to flash the board', 'Some boards have no bootloader and need an extra programmer.'],
+      ['Not for every Ender 5', 'The file is for the original one with the 8-bit board (1284p). If `M503` says `Z800`, you have to build it yourself.'],
+      ['It resets the saved settings', 'Send `M503` first and keep the reply.']]}],
+  foot: 'PlotterTwist first drew on TH3D firmware without these changes. It has not been tried on the firmware that Creality puts on the printer, so start with one simple drawing.'},
 
 {id: 'hardware', kind: 'grid', title: 'What to buy', text: W => W.print ? 'Everyone needs the first box. Add the boxes for the choices you made.' : 'Everything for the setup you chose.', cols: 14,
   more: [{head: 'Everyone', span: 3, cells: [['mag12', 4], ['m3x10', 3]]}, {head: 'A5', for: 'a5', span: 3, cells: [['mag6', 30]]}, {head: 'A4', for: 'a4', span: 3, cells: [['magbar', 28]]},
@@ -67,14 +85,14 @@ export const PAGES = [
 {id: 'shop', kind: 'shop', title: 'Where to buy', text: 'Suggestions on Amazon in the UK and the US. Any product of the same size works.',
   foot: 'Found on 22 December 2026. Only the size and the pack were compared, from the search results. Check both, and the price, before you order.'},
 
-{id: 'print', kind: 'prints', title: 'What to print', text: 'Every part is shown the way it lies on the print bed. None of them needs supports.', cols: 12,
+{id: 'print', kind: 'prints', title: 'What to print', text: 'Every part is shown the way it lies on the print bed. None of them needs supports.', cols: 14,
   more: [{head: 'Everyone', span: 4, cells: [['05', 4, 'on its side, PETG'], ['06b', 1, 'on its back']]}, {head: 'A5, in one piece', for: 'whole', span: 6, cells: [['01', 1, 'skirt off'], ['02', 1], ['03', 1, 'turn it over']]}, {head: 'A4', for: 'a4', span: 2, cells: [['25d', 2]]},
     {head: 'Fixed pen', for: 'fixed', span: 2, cells: [['16', 1, 'for each pen']]}, {head: 'Brush', for: 'brush', span: 4, cells: [['07', 1], ['08', 1, 'collar down']]}, {head: 'Palette', for: 'pal', span: 4, cells: [['04b', 1, DIAG], ['04c', 1, DIAG]]}, {head: 'Jam jars', for: 'jars', span: 2, cells: [['04', 1, W => ['PETG', DIAG(W)].filter(Boolean).join(', ')]]},
-    {head: 'Spring pen', for: 'spring', span: 4, cells: [['18g', 1, 'for each pen'], ['19f', 1, 'for each pen']]}, {head: 'Pen station', for: 'auto', span: 2, cells: [W => ONE(W) ? ['22d half', 1, 'both halves'] : ['22d', 1]]},
+    {head: 'Spring pen', for: 'spring', span: 4, cells: [['18g', 1, 'for each pen'], ['19f', 1, 'for each pen']]}, {head: W => W.st1 && W.st2 ? 'Pen station: one of these' : 'Pen station', for: 'auto', span: 4, cells: W => [...(W.st1 ? [ONE(W) ? ['22d half', 1, 'both halves'] : ['22d', 1, 'in one piece']] : []), ...(W.st2 ? [['22c', 1, 'in two pieces']] : [])]},
     {head: 'A5, split', for: 'split', span: 6, cells: [['01s', 1, '4 pieces'], ['02s', 1, '2 pieces'], ['03s', 1, '2 pieces']]}],
   foot: W => [['', '0.2 mm layers, at least 4 walls, 15 to 20 % infill. Start with one clip and the dock, and check that they fit your printer.'],
     ['two', 'You do not need a second printer, but we recommend one: a Prusa CORE One+. Every part fits on its 250 × 220 mm bed.'],
-    ['one', 'Print every part before step {firmware}, because after that the printer cannot heat.' + (!W.a5 ? '' : W.split ? ' For A5, print the split parts 01s, 02s and 03s. The one-piece parts are wider than its 220 mm print area.' : ' Parts 01, 02 and 03 are wider than its 220 mm print area, so choose the split parts or have these printed on a bigger printer.') + (W.print ? ' Lay 04, 04b and 04c from corner to corner, and print 22d as its two halves.' : '')]]},
+    ['one', 'Print every part before ' + LAST(W) + '. After that the printer cannot print.' + (!W.a5 ? '' : W.split ? ' For A5, print the split parts 01s, 02s and 03s. The one-piece parts are wider than its 220 mm print area.' : ' Parts 01, 02 and 03 are wider than its 220 mm print area, so choose the split parts or have these printed on a bigger printer.') + (W.print ? ' Lay 04, 04b and 04c from corner to corner, and print 22d as its two halves.' : '')]]},
 
 {id: 'join', for: 'split', title: 'Glue the split A5 parts together', text: 'Work on a flat surface with baking paper on it. Lay the pieces down the way they were printed and press them into each other from above. If they fit, take them apart, put superglue on the seams and press them together again.',
   views: [{src: 'join_base', box: [0, 0, 56, 100], az: 30, el: 36, pad: 1.06, tint: {p0: NEWC(), p1: '#ffe08a', p2: '#ffe08a', p3: NEWC()}, labels: [{at: 'p0', t: '01s', d: [-20, 10]}]},
@@ -96,15 +114,16 @@ export const PAGES = [
   need: [['mag12', 4, '', 'for the dock'], ['mag12', 4, ['fixed', 'brush'], 'for each holder'], ['mag6', 11, 'pal', 'for the palette'], ['mag6', 3, 'jars', 'for the jar tray']], warn: 'Check every magnet before the glue sets.',
   note: W => W.fixed || W.brush ? [[['fixed', 'brush'], 'Match every holder to the same dock.'], ['spring', 'These get their magnets in step {spring-frame}.']] : []},
 
-{id: 'firmware', part: 'Printer', kind: 'list', title: 'Install the plotter firmware', text: 'It cannot heat, reaches 25 mm further to the left, and lets you resume with the knob.',
+{id: 'firmware', for: 'fw', part: 'Printer', kind: 'list', title: 'Install the plotter firmware', text: 'This step is optional. Page “Do you want the plotter firmware?” lists what you gain and what it costs.',
   list: [['Save the old settings', 'Send `M503` to the printer and keep the reply. If it says `Z800`, do not use the ready-made file. Build it from the zip next to it.'],
     ['Flash the file', '`firmware/TH3DUF_R2_ender5_knobresume.hex`, with the Firmware Updater in OctoPrint or with `avrdude`. The steps are in `firmware/README.md`.'],
-    ['Load the new settings', 'Send `M502` and then `M500`.'], ['Check it', 'Send `M105`. The answer should be `T:20.00 /0.00`.']],
+    ['Load the new settings', 'Send `M502` and then `M500`.'], ['Check it', 'Send `M105`. The answer should be `T:20.00 /0.00`.'],
+    ['Switch the knob on', 'Add three short scripts to OctoPrint. They are in `firmware/README.md`, under `PEN_PLOTTER_KNOB_RESUME`.']],
   warn: [['one', 'Is this your only 3D printer? Print every part first. After this step it cannot print any more, until you put the old firmware and the hotend back.'], ['', 'This file is only for the original Ender 5 with the 8-bit board (1284p).']]},
 
 {id: 'hotend', part: 'Printer', title: 'Take the hotend off', text: 'Switch the printer off and let it cool. Undo the four M3 screws, two for the fan shroud and two for the hotend. Tie the hotend out of the way.',
   views: [{src: 'hotend_off', box: [0, 0, 100, 100], az: -42, el: 14, reverse: 1, tint: {hotend: '#c3c9d2'}, corner: {hotend: [[0, 11, 14]]}, labels: [{at: [-7, -4.5, 39], t: 'two hex standoffs stay on', d: [40, -240], q: 1}, {at: [-15.6, -12, 16], t: 'wheel nut', d: [-90, 150], q: 1}]}],
-  need: [['key', '2.5']], warn: 'Without the plotter firmware, leave the temperature sensor plugged in. Otherwise the printer stops with an error.', note: 'The hotend is drawn as a sketch.'},
+  need: [['key', '2.5']], warn: [['stock', 'Leave the temperature sensor plugged in, or the printer stops with an error. Never heat the hotend while it hangs loose.']], note: 'The hotend is drawn as a sketch.'},
 
 {id: 'dock', part: 'Printer', title: 'Bolt the dock on', text: 'The side marked BACK goes against the carriage. Its two sockets slip over the hex standoffs, and the open corner goes around the wheel nut.',
   views: [{src: 'dock', box: [0, 0, 100, 100], az: 40, el: 20, labels: [{at: [22, -58, 60], t: '06b', d: [50, -90]}, {at: [-7, -4.5, 39], t: '', d: [0, 0], bare: 1}]},
@@ -127,7 +146,7 @@ export const PAGES = [
 
 {id: 'a4', for: 'a4', part: 'Bed', title: W => W.a5 ? 'Or put the A4 plate on' : 'Put the A4 plate on', text: W => (W.a5 ? 'Two holders take the place of the base plate, and the four clips hold them.' : 'Lay the two holders on the glass, and push two clips per side over them.') + ' The acrylic plate lies between them. Magnets on top hold the paper down.',
   views: [{src: 'a4', box: [0, 0, 100, 100], az: 28, el: 32, pad: 1.16, arrowAt: .5, labels: [{at: [-34, 3, 45], t: '25d', d: [-30, 70]}, {at: [268, 3, 45], t: '25d', d: [60, 60]}, {at: [266, 60, 60], t: '6 mm acrylic, A4', d: [120, -20], q: 1}, {at: [266, 180, 87], t: 'paper', d: [90, 0], q: 1}]}],
-  need: [['magbar', 28]], note: 'Glue 14 magnets into the slots, all the same way up. Test the other 14 and mark the side that attracts. Then choose the A4 setup in the Settings tab.'},
+  need: [['magbar', 28]], warn: [['stock', 'The head cannot go left of X 0. In the Settings tab, set the left edge of the printable area to 15 or more.']], note: 'Glue 14 magnets into the slots, all the same way up. Test the other 14 and mark the side that attracts. Then choose the A4 setup in the Settings tab.'},
 
 {id: 'pen', for: 'fixed', part: 'Pen or brush', title: 'Put a pen in the fixed holder', text: 'Push the three nuts into the slots on the side. Slide the pen in from the top and tighten the three screws.',
   views: [{src: 'pen_cart', box: [0, 0, 100, 100], az: 38, el: 20, hide: ['cm'], far_: {pen95: .62}, guideFor: ['xn', 'xs'], lines: [[[16, -28, 142], [16, -28, 96]]], tint: {pen95: '#3b6fd6', pencart: NEWC()}, labels: [{at: [-20, -15, 56], t: '16', d: [-80, -40]}]},
@@ -153,8 +172,9 @@ export const PAGES = [
     {src: 'swap_join', box: [103.4, 66, 28.4, 34], az: 34, el: 16, explode: 0, plain: true, tint: {penswap: '#3b6fd6', fr19: NEWC(), carr18: '#ffe08a'}, inset: 1}],
   need: [['pin0', 2], ['coil0', 2], ['m3x10', 2], ['key', '2.5']], note: 'The pen should spring back when you push the tip up.'},
 
-{id: 'station', for: 'auto', part: 'Upgrades', title: 'Bolt the pen station on', text: 'It sits on the front top beam with its ridge in the slot. Slide the four nuts into the slot from the end of the beam, put the station on, and start the bolts.',
-  views: [{src: 'station', box: [0, 0, 100, 100], az: -28, el: 30, far_: {m5n: .58}, tint: {ext: '#a4abb6'}, arrowAt: .5, labels: [{at: [229, -80, 80], t: '22d', d: [60, -30]}, {at: [-70, -70, 14], t: 'front beam', d: [-10, 90], q: 1}]},
+{id: 'station', for: 'auto', part: 'Upgrades', title: 'Bolt the pen station on', text: W => 'It sits on the front top beam with its ridge in the slot. Slide the four nuts into the slot from the end of the beam, put the station on, and start the bolts.' + (!W.st2 ? '' : W.st1 ? ' Push the halves of the two-piece station against each other.' : ' Push the two halves against each other.'),
+  views: W => [...(W.st1 ? [{src: 'station', cap: 'st1', capTop: 1, box: [0, 0, 100, W.st2 ? 49 : 100], az: -28, el: 30, far_: {m5n: .58}, tint: {ext: '#a4abb6'}, arrowAt: .5, labels: [{at: [229, -80, 80], t: '22d', d: [60, -30]}, {at: [-70, -70, 14], t: 'front beam', d: [-10, W.st2 ? 60 : 90], q: 1}]}] : []),
+    ...(W.st2 ? [{src: 'station2', cap: 'st2', capTop: 1, box: [0, W.st1 ? 51 : 0, 100, W.st1 ? 49 : 100], az: -28, el: 30, far_: {m5n: .58}, tint: {ext: '#a4abb6'}, arrowAt: .5, labels: [{at: [-20, -80, 80], t: '22c left', d: [-110, -10]}, {at: [229, -80, 80], t: '22c right', d: [60, -30]}]}] : []),
     {src: 'station', box: [103.4, 66, 28.4, 34], az: -90, el: 0, explode: 0, plain: true, tint: {ext: '#a4abb6', station: NEWC(), m5: '#8f98a6'}, clip: [-1, 0, 0, -98], noclip: ['m5'], box3: [[98, -66, 10], 24], inset: 1, noguides: 1, only: ['ext', 'station', 'm5b1', 'm5n1']}],
   need: [['m5x20', 4], ['nut5', 4], ['key', '4']], note: 'The corner post closes the slot, so loosen the beam at one end to get the nuts in. Or use M5 drop-in T-nuts.'},
 
@@ -184,26 +204,27 @@ export const PAGES = [
     {for: 'fixed', name: 'Fixed pen', big: '0.2 to 0.5 mm', text: 'Nothing gives way, so every tenth of a millimetre counts. Calibrate the height precisely, and again each time you change the pen. The standard depth of 1 mm is too much.', view: {src: 'press_fixed', tint: {pen95: '#3b6fd6', pencart: NEWC()}}},
     {for: 'brush', name: 'Brush', big: '1 mm', text: 'The plunger floats, so gravity sets the pressure and not the depth. For more pressure, put M8 nuts on the collar.', view: {src: 'press_brush', tint: {cart: NEWC(), plunger: '#ffe08a'}, lines: [[[22, -28, 118], [22, -28, 78]]]}}]},
 
-{id: 'load', for: 'auto', part: 'Upgrades', title: 'Line the station up and load it', text: 'Put a pen on the head and move it to X 81.25, Y 0. Slide the station until the pen drops into port 2, then tighten the bolts. Load the other ports by hand.',
-  views: [{src: 'align', hide: ['head_carriage'], box: [0, 0, 100, 50], az: 150, el: 28, tint: {head_pen: '#3aa655', ext: '#a4abb6'}, fit: ['station', 'head'], labels: [{at: [81.25, 0, 63], t: 'X 81.25', d: [-130, -20], q: 1}]},
-    {src: 'parked', box: [0, 50, 100, 50], az: 150, el: 28, tint: {...PENS, ext: '#a4abb6'}, fit: ['station', 't']}],
-  need: [], warn: [['a4', 'The parked pens hang over the front of the sheet. Set the printable area to Y 40 or more.'], ['pal', 'Take the parked pens out before you paint.'], ['jars', 'Never have the jars on the bed while pens are parked. They would hit each other.']], note: 'Then set every port in the Tools tab. It must be right to 0.25 mm. TOOL_POSITIONS.md shows how.'},
+{id: 'load', for: 'auto', part: 'Upgrades', title: 'Line the station up and load it', text: W => (W.st1 ? (W.st2 ? 'One piece: put' : 'Put') + ' a pen on the head and move it to X 81.25, Y 0. Slide the station until the pen drops into port 2, then tighten the bolts. ' : '') + (W.st2 ? (W.st1 ? 'Two pieces: slide the left half until the pen drops into port 2 at X 68.5, and' : 'Put a pen on the head and move it to X 68.5, Y 0. Slide the left half until the pen drops into port 2. Then do') + ' the right half with port 3 at X 140.5. ' : '') + 'Load the other ports by hand.',
+  views: W => [['st1', '', 'X 81.25', 81.25], ['st2', '2', 'X 68.5', 68.5]].filter(([k]) => W[k]).flatMap(([k, q, t, x], i, a) => { const w = 100 / a.length; return [
+    {src: 'align' + q, cap: k, hide: ['head_carriage'], box: [i * w, 0, w - 1, 50], az: 150, el: 28, tint: {head_pen: '#3aa655', ext: '#a4abb6'}, fit: ['station', 'head'], labels: [{at: [x, 0, 63], t, d: [a.length > 1 ? -90 : -130, -20], q: 1}]},
+    {src: 'parked' + q, box: [i * w, 50, w - 1, 50], az: 150, el: 28, tint: {...PENS, ext: '#a4abb6'}, fit: ['station', 't']}]; }),
+  need: [], warn: [['a4', 'The parked pens hang over the front of the sheet. Set the printable area to Y 40 or more.'], ['pal', 'Take the parked pens out before you paint.'], ['jars', 'Never have the jars on the bed while pens are parked. They would hit each other.']], note: [['st1', 'In the Tools tab, choose “4 ports v6, entrances inside”.'], ['st2', 'In the Tools tab, choose “4 ports v5 bolted 5.5 mm left”, and let the head reach X from −11 to 220.'], ['', 'Then set every port there. It must be right to 0.25 mm. TOOL_POSITIONS.md shows how.']]},
 
 {id: 'draw', part: 'First drawing', title: W => 'Draw your first ' + (W.a5 ? 'card' : 'sheet'), text: 'Choose a design, press Save & generate, and then Draw.',
-  views: W => [{src: `draw_${SIZE(W)}_${TOOL(W) === 'spring' && !W.hand ? 'auto' : TOOL(W)}`, box: [0, 0, 100, 100], az: 24, el: 33, tint: {tool_pen95: '#1d4ed8', tool_penswap: '#1d4ed8', t0_penswap: '#2b2d33', t2_penswap: '#3aa655', t3_penswap: '#d64545', tool_pencart: NEWC(), tool_cart: NEWC(), tool_fr19: NEWC(), dock: NEWC()}, fit: [...BEDFIT, 'tool']}],
-  need: [], note: [['brush', 'Use the Brush tree tab. The printer waits while you load the brush with paint, then press Resume. It does not dip by itself yet.'], ['hand', 'With several colours, the printer waits at each change. Click the next pen on, then click the knob.'], ['auto', 'With several colours, the printer takes each pen from its own port.'], ['', 'For several drawings, add them to the queue. Lay in new paper and click the knob to go on.']]},
+  views: W => [{src: `draw_${SIZE(W)}_${TOOL(W) === 'spring' && !W.hand ? W.st2 && !W.st1 ? 'auto2' : 'auto' : TOOL(W)}`, box: [0, 0, 100, 100], az: 24, el: 33, tint: {tool_pen95: '#1d4ed8', tool_penswap: '#1d4ed8', t0_penswap: '#2b2d33', t2_penswap: '#3aa655', t3_penswap: '#d64545', tool_pencart: NEWC(), tool_cart: NEWC(), tool_fr19: NEWC(), dock: NEWC()}, fit: [...BEDFIT, 'tool']}],
+  need: [], note: W => [['brush', 'Use the Brush tree tab. The printer waits while you load the brush with paint, then press Resume. It does not dip by itself yet.'], ['hand', 'With several colours, the printer waits at each change. Click the next pen on, then ' + RESUME(W) + '.'], ['auto', 'With several colours, the printer takes each pen from its own port.'], ['', 'For several drawings, add them to the queue. Lay in new paper, then ' + RESUME(W) + '.']]},
 ];
 function NEWC() { return '#ffc933'; }
-export const TAG = {'': 'Everyone', a5: 'A5', a4: 'A4', fixed: 'Fixed pen', brush: 'Brush', spring: 'Spring pen', auto: 'Pen station', hand: 'By hand', pal: 'Palette', jars: 'Jam jars', none: 'No tray', one: 'Ender 5', two: 'Second printer', whole: 'One piece', split: 'Split'};
-export const KEYS = ['a5', 'a4', 'spring', 'fixed', 'brush', 'pal', 'jars', 'none', 'hand', 'auto', 'two', 'one', 'whole', 'split'];  // the choices, in the order of the page
+export const TAG = {'': 'Everyone', a5: 'A5', a4: 'A4', fixed: 'Fixed pen', brush: 'Brush', spring: 'Spring pen', auto: 'Pen station', st1: 'Station, one piece', st2: 'Station, two pieces', hand: 'By hand', pal: 'Palette', jars: 'Jam jars', none: 'No tray', one: 'Ender 5', two: 'Second printer', whole: 'One piece', split: 'Split', stock: 'Own firmware', fw: 'Plotter firmware'};
+export const KEYS = ['a5', 'a4', 'spring', 'fixed', 'brush', 'pal', 'jars', 'none', 'hand', 'st1', 'st2', 'two', 'one', 'whole', 'split', 'stock', 'fw'];  // the choices, in the order of the page
 let n = 0; for (const p of PAGES) if (p.part) p.n = ++n;
 export const stepNo = id => PAGES.find(p => p.id === id).n;
-// W says what is shown: {a5, a4, fixed, brush, spring, hand, auto: true or false, pal, jars, none, one, two, whole, split, tools, sizes, paints: how many, print}. A field may be a function of W; anything with `for` belongs to that choice.
+// W says what is shown: {a5, a4, fixed, brush, spring, hand, st1, st2, auto (a station, either one): true or false, pal, jars, none, one, two, whole, split, stock (keeps its firmware), fw (the plotter firmware), tools, sizes, paints: how many, print}. A field may be a function of W; anything with `for` belongs to that choice.
 export const forW = (f, W) => !f?.length || [].concat(f).some(k => W[k]);
 export function resolve(x, W) { if (typeof x === 'function') return resolve(x(W), W); if (typeof x === 'string') return x.replace(/\{([\w-]+)\}/g, (_, id) => stepNo(id));
   if (Array.isArray(x)) return x.map(y => resolve(y, W)); return x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, resolve(v, W)])) : x; }
 // the name of a choice, if the page also shows the other ones
-export const tagOf = (f, W) => { const k = [].concat(f || []).filter(k => W[k]); if (!k.length) return ''; const many = k.some(q => ['a5', 'a4'].includes(q) ? W.sizes > 1 : ['fixed', 'brush', 'spring'].includes(q) ? W.tools > 1 : ['pal', 'jars', 'none'].includes(q) ? W.paints > 1 || W.tools > 1 : ['one', 'two'].includes(q) ? W.one && W.two : ['whole', 'split'].includes(q) ? W.whole && W.split : W.hand && W.auto); return many ? k.map(q => TAG[q]).join(', ') : ''; };
+export const tagOf = (f, W) => { const k = [].concat(f || []).filter(k => W[k]); if (!k.length) return ''; const many = k.some(q => ['a5', 'a4'].includes(q) ? W.sizes > 1 : ['fixed', 'brush', 'spring'].includes(q) ? W.tools > 1 : ['pal', 'jars', 'none'].includes(q) ? W.paints > 1 || W.tools > 1 : ['one', 'two'].includes(q) ? W.one && W.two : ['whole', 'split'].includes(q) ? W.whole && W.split : ['stock', 'fw'].includes(q) ? W.stock && W.fw : ['st1', 'st2'].includes(q) ? W.st1 && W.st2 : W.hand && W.auto); return many ? k.map(q => TAG[q]).join(', ') : ''; };
 // [6, 7, 8, 12] -> '6 to 8 and 12'
 export function ranges(ids) { const a = ids.map(stepNo).sort((x, y) => x - y), o = []; for (const x of a) { const l = o[o.length - 1]; if (l && l[1] === x - 1) l[1] = x; else o.push([x, x]); }
   const t = o.map(([x, y]) => x === y ? '' + x : y === x + 1 ? x + ', ' + y : x + ' to ' + y); return t.length > 1 ? t.slice(0, -1).join(', ') + ' and ' + t[t.length - 1] : t[0]; }

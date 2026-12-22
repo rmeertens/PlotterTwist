@@ -85,7 +85,7 @@ The head can't get past X 220 (home switch), so #22c's port 4 entrance (225.5) w
 bolted 5.5 mm further left, halves still touching: ports **11 → / 68.5 ← / 140.5 → / 198 ←**, entrances
 **−11 / 90.5 / 118.5 / 220**, needs X −11 … 220.
 
-### #22d, 4 ports v6: **new, recommended** (Tools tab preset **"4 ports v6, entrances inside (#22d)"**)
+### #22d, 4 ports v6: the one-piece station for any firmware (#22c performs better, but needs the plotter firmware) (Tools tab preset **"4 ports v6, entrances inside (#22d)"**)
 
 Prints: `prints/22d_tool_station_4_ports_v6_whole.stl` (238.5 mm, fits the Core One in one piece), or the two halves
 `…_left_ports_1_2.stl` + `…_right_ports_3_4.stl`.

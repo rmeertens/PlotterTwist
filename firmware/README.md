@@ -1,5 +1,7 @@
 # Ender 5 pen plotter firmware: X down to -25, no heaters (28 Nov / 1 Dec 2026)
 
+**This firmware is optional.** [What you gain and what it costs](../README.md#do-you-want-the-plotter-firmware).
+
 TH3D Unified U1.R2.B3 (the version already on the printer, Marlin 1.1.9 based), configured for the Ender 5 with two
 changes in `Configuration.h`:
 

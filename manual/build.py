@@ -72,6 +72,10 @@ for k in ("01", "02", "03", "04b", "04c", "05", "06b", "16", "18g", "19f", "22d"
     # same shape within 0.1 mm: allow a 0.1 mm skin
     a, b = BASE[k], BASE["cad" + k]; d = (a - b).volume() + (b - a).volume()
     report(d < 0.1 * a.surface_area(), "files", f"print file #{k} is the same part as in the CAD", differs_mm3=round(d, 1), of_mm3=round(a.volume()))
+a, b = BASE["22cl"] + BASE["22cr"], BASE["cad22c"]; d = (a - b).volume() + (b - a).volume()
+report(d < 0.1 * a.surface_area(), "files", "print files #22c (both halves) are the same part as in the CAD", differs_mm3=round(d, 1), of_mm3=round(a.volume()))
+report(min(S.PORTS + S.ENTR) >= 0 and max(S.PORTS + S.ENTR) <= 220, "station", "#22d: every tool move stays inside X 0 to 220, so any firmware will do")
+report(-25 <= min(S.PORTS2 + S.ENTR2) < 0 and max(S.PORTS2 + S.ENTR2) <= 220, "station", "#22c: every tool move stays inside X -25 to 220, the plotter firmware's reach, and needs X below 0")
 for k, ps in (("01", "abcd"), ("02", "ab"), ("03", "ab")):      # the split parts: together they are the one-piece part, and they lock
     P = {c: solid(k + c, g.tr()) for c in ps}; whole = BASE[k]; u = sum(p.volume() for p in P.values())
     report(.99 < u / whole.volume() < 1 and max((p - whole).volume() for p in P.values()) < 1, "split", f"#{k}: the pieces together are the one-piece part, minus the glue gap", part_kept=round(u / whole.volume(), 4))
@@ -105,12 +109,13 @@ for st in S.STEPS:
     print(f"{st.id}: {time.time() - t0:.0f}s", flush=True)
 
 # ---- extra questions
-park = next(s for s in S.STEPS if s.id == "park"); env = [(i, solid(k, T)) for i, k, T in park.have]
-for n in range(4):
-    v = max(hit(solid(k, T), m) for _, k, T in S.tool_at(n, -1.0) for _, m in env)
-    report(v <= TOL, "park", f"port {n + 1}: the parked tool sinks 1 mm into its seat", overlap_mm3=round(v, 2))
-    v = sum(hit(solid(k, g.tr(0, 3, 0) @ T), m) for _, k, T in S.tool_at(n, -1.0) for _, m in env)
-    report(v > 5, "park", f"port {n + 1}: the station holds the tool when the head backs off")
+for pk, ports in (("park", S.PORTS), ("park2", S.PORTS2)):
+    park = next(s for s in S.STEPS if s.id == pk); env = [(i, solid(k, T)) for i, k, T in park.have]
+    for n in range(4):
+        v = max(hit(solid(k, T), m) for _, k, T in S.tool_at(n, -1.0, ports=ports) for _, m in env)
+        report(v <= TOL, pk, f"port {n + 1}: the parked tool sinks 1 mm into its seat", overlap_mm3=round(v, 2))
+        v = sum(hit(solid(k, g.tr(0, 3, 0) @ T), m) for _, k, T in S.tool_at(n, -1.0, ports=ports) for _, m in env)
+        report(v > 5, pk, f"port {n + 1}: the station holds the tool when the head backs off")
 head = [(i, solid(k, T)) for i, k, T in S.CARR + S.DOCK + S.DOCK_SCREWS]
 for n, tool in (("pen cartridge", S.PEN16 + S.PC_NUT + S.PC_SCR), ("brush cartridge", S.CART + S.PLUNGER), ("spring pen", S.SW_ALL)):
     v = max(hit(solid(k, T), m) for _, k, T in tool for _, m in head)
@@ -138,8 +143,10 @@ for n, tool, ty in (("pen", S.PEN16 + S.PC_SCR + S.PEN, g.AY), ("spring pen", S.
     report(v[0] <= TOL, "a4", f"{n} at all four corners of the A4 drawing area: head clear of the plate, clips and magnets", overlap_mm3=round(v[0], 2), part=v[1])
 for n, bed, top in (("A5", [(i, solid(k, T)) for i, k, T in S.BED] + bedset, 5.0), ("A4", a4set, 17.1)):
     F = g.tr(S.FX, S.FY, top + .36 + 41); v = (0, "")
-    for i, k, T in S.ST + S.STB + [x for q in range(4) for x in S.tool_at(q, -1.0)]: v = max([v] + [(hit(solid(k, F @ T), m), i + "/" + j) for j, m in bed])
-    report(v[0] <= TOL, "station", f"{n} bed at drawing height: clear of the station and the four parked pens", overlap_mm3=round(v[0], 2), part=v[1])
+    for w, st, ports in (("22d", S.ST + S.STB, S.PORTS), ("22c", S.ST2 + S.STB2, S.PORTS2)):
+        v = (0, "")
+        for i, k, T in st + [x for q in range(4) for x in S.tool_at(q, -1.0, ports=ports)]: v = max([v] + [(hit(solid(k, F @ T), m), i + "/" + j) for j, m in bed])
+        report(v[0] <= TOL, "station", f"{n} bed at drawing height: clear of station #{w} and the four parked pens", overlap_mm3=round(v[0], 2), part=v[1])
 stn = [(i, solid(k, T)) for i, k, T in S.ST + S.STB]; pens4 = [(i, solid(k, T)) for q in range(4) for i, k, T in S.tool_at(q, -1.0)]
 def head_at(tool, ty, x, y, obst): M = g.tr(x - S.FX, y - ty - S.FY, 0); return max(hit(solid(k, M @ T), m) for _, k, T in tool + S.CARR + S.DOCK for _, m in obst)
 v = max(head_at(S.CART + S.PLUNGER + S.BRUSH, g.AY, x, 19.5, stn) for x in (32.5, 202.5))
@@ -148,6 +155,8 @@ v = max(head_at(S.CART + S.PLUNGER + S.BRUSH, g.AY, x, 62.9, stn + pens4) for x 
 report(v <= TOL, "station", "brush on the card: clear of the parked pens", overlap_mm3=round(v, 2))
 v = max(head_at(S.SW_ALL, -26.5, x, 40, stn + pens4) for x in range(15, 235, 20))
 report(v <= TOL, "station", "automatic pen drawing at Y 40 or further back: clear of the parked pens", overlap_mm3=round(v, 2))
+pens42 = [(i, solid(k, T)) for i, k, T in S.ST2 + S.STB2 + [x for q in range(4) for x in S.tool_at(q, -1.0, ports=S.PORTS2)]]
+v = max(head_at(S.SW_ALL, -26.5, x, 40, pens42) for x in range(15, 235, 20)); report(v <= TOL, "station", "the same with station #22c", overlap_mm3=round(v, 2))
 
 # jam jars instead of the palette: painting, and lowering the brush into every jar; and which parts fit on the Ender 5's own 220 mm bed
 jars = [(i, solid(k, T)) for i, k, T in S.JARS + S.TRAY]
@@ -162,7 +171,7 @@ def smallest(k):
     import shapely.geometry as sg, shapely.affinity as sa
     h = sg.MultiPoint(g.stl(g.PRINTS[k][0]).vertices[:, :2]).convex_hull
     return min(max(b[2] - b[0], b[3] - b[1]) for b in (sa.rotate(h, a, origin=(0, 0)).bounds for a in range(0, 180)))
-for k in ("01a", "01b", "01c", "01d", "02a", "02b", "03a", "03b", "04", "04b", "04c", "05", "06b", "07", "08", "16", "18g", "19f", "25d"): report(smallest(k) <= 220, "one printer", f"{k} fits on the Ender 5's own 220 mm bed", size_mm=round(smallest(k), 1))
+for k in ("01a", "01b", "01c", "01d", "02a", "02b", "03a", "03b", "04", "04b", "04c", "05", "06b", "07", "08", "16", "18g", "19f", "22cl", "22cr", "25d"): report(smallest(k) <= 220, "one printer", f"{k} fits on the Ender 5's own 220 mm bed", size_mm=round(smallest(k), 1))
 for k in ("01", "02", "03"): report(220 < smallest(k) <= 250, "one printer", f"{k} needs a bigger bed than the Ender 5's (the manual says so)", size_mm=round(smallest(k), 1))
 
 # does the checker see a mistake? each of these is wrong on purpose and has to be caught
@@ -197,6 +206,7 @@ for k, (f, T) in g.PRINTS.items():
 for k, ps, turn in (("01s", ("01a", "01b", "01c", "01d"), 0), ("02s", ("02a", "02b"), 0), ("03s", ("03a", "03b"), 1)):   # one picture with the pieces of a split part side by side
     it = [(p, g.tr(*((g.PRINTS[p][1][:3, 3] - (117.5, 110, 0)) * (.14, .14, 0)))) for p in ps]; R = g.TURN if turn else g.tr()
     scenes["print_" + k] = dict(have=[item("part" + p, p, R @ M) for p, M in it], adds=[], replaces={})
+scenes["print_22c"] = dict(have=[item("part" + p, p, g.tr(0, y, 0) @ np.linalg.inv(g.PRINTS[p][1])) for p, y in (("22cl", 46), ("22cr", -46))], adds=[], replaces={})
 for k in ("jar", "mag6", "mag12", "magbar", "m3x10", "m3x8", "g3x5", "g3x8", "nut3", "nut5", "m5x20", "pin0", "bearing0", "coil0"):
     c = L[k][0].bounds.mean(0); scenes["hw_" + k] = dict(have=[item("part", k, g.tr(*-c))], adds=[], replaces={})
 for s in scenes.values():

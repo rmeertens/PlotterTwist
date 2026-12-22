@@ -117,6 +117,7 @@ PRINTS = {   # key: (file, pose that takes the print orientation to the CAD fram
     "18g": ("18g_spring_pen_carriage_long_side_screws", tr(0, -30.831, 12)),
     "19f": ("19f_spring_pen_swap_frame_long_pins_one_piece", tr(0, -13.5, 36.25) @ LIE),
     "22d": ("22d_tool_station_4_ports_v6_whole", tr(110, -46, 29) @ LIE),
+    "22cl": ("22c_tool_station_4_ports_left_ports_1_2", tr(39, -46, 29) @ LIE), "22cr": ("22c_tool_station_4_ports_right_ports_3_4", tr(170, -46, 29) @ LIE),   # bolted 5.5 mm left
     "25d": ("25d_acrylic_a4_plate_holder_embedded_print_2x", tr()),
 }
 
@@ -202,6 +203,7 @@ def library():
     L["cad18g"] = (swap["Spring pen carriage"][0][1], "cad")
     row = step_solids(f"{ROOT}/fusion/tool_station_row_4_ports_v6.step")
     L["cad22d"] = (row["Station"][0][1], "cad")
+    c = step_solids(f"{ROOT}/fusion/tool_station_row_4_ports.step")["Station"][0][1]; c.apply_translation((-5.5, 0, 0)); L["cad22c"] = (c, "cad")
     for i, (_, t) in enumerate(sorted(row["M5 x 20 bolts (reference)"], key=lambda q: q[0][0])): L[f"m5b{i}"] = (t, "metal")
     for i, (_, t) in enumerate(sorted(row["M5 hex nuts in the slot (reference)"], key=lambda q: q[0][0])): L[f"m5n{i}"] = (t, "metal")
     L["cad06b"] = (step_solids(f"{ROOT}/fusion/brush_dock_no_ledge.step")["Brush dock (06b, no ledge)"][0][1], "cad")

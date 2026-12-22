@@ -86,6 +86,23 @@
   },
   {
    "ok": true,
+   "step": "files",
+   "check": "print files #22c (both halves) are the same part as in the CAD",
+   "differs_mm3": 2.0,
+   "of_mm3": 324985
+  },
+  {
+   "ok": true,
+   "step": "station",
+   "check": "#22d: every tool move stays inside X 0 to 220, so any firmware will do"
+  },
+  {
+   "ok": true,
+   "step": "station",
+   "check": "#22c: every tool move stays inside X -25 to 220, the plotter firmware's reach, and needs X below 0"
+  },
+  {
+   "ok": true,
    "step": "split",
    "check": "#01: the pieces together are the one-piece part, minus the glue gap",
    "part_kept": 0.9975
@@ -2038,6 +2055,94 @@
   },
   {
    "ok": true,
+   "step": "station2",
+   "check": "m5n fits",
+   "overlap_mm3": 0,
+   "where": ""
+  },
+  {
+   "ok": true,
+   "step": "station2",
+   "check": "m5n can get there",
+   "overlap_mm3": 0,
+   "where": "",
+   "at": null
+  },
+  {
+   "ok": true,
+   "step": "station2",
+   "check": "station_l fits",
+   "overlap_mm3": 0,
+   "where": ""
+  },
+  {
+   "ok": true,
+   "step": "station2",
+   "check": "station_l can get there",
+   "overlap_mm3": 0,
+   "where": "",
+   "at": null
+  },
+  {
+   "ok": true,
+   "step": "station2",
+   "check": "station_r fits",
+   "overlap_mm3": 0,
+   "where": ""
+  },
+  {
+   "ok": true,
+   "step": "station2",
+   "check": "station_r can get there",
+   "overlap_mm3": 0,
+   "where": "",
+   "at": null
+  },
+  {
+   "ok": true,
+   "step": "station2",
+   "check": "m5b fits",
+   "overlap_mm3": 0.03,
+   "where": "m5b0 in m5n0"
+  },
+  {
+   "ok": true,
+   "step": "station2",
+   "check": "m5b can get there",
+   "overlap_mm3": 0.02,
+   "where": "m5b0 in m5n0",
+   "at": [
+    0.0,
+    0.0,
+    1.5
+   ]
+  },
+  {
+   "ok": true,
+   "step": "station2",
+   "check": "hex key reaches m5b0",
+   "blocked_by": ""
+  },
+  {
+   "ok": true,
+   "step": "station2",
+   "check": "hex key reaches m5b1",
+   "blocked_by": ""
+  },
+  {
+   "ok": true,
+   "step": "station2",
+   "check": "hex key reaches m5b2",
+   "blocked_by": ""
+  },
+  {
+   "ok": true,
+   "step": "station2",
+   "check": "hex key reaches m5b3",
+   "blocked_by": ""
+  },
+  {
+   "ok": true,
    "step": "park",
    "check": "t0_ fits",
    "overlap_mm3": 0,
@@ -2091,6 +2196,66 @@
   {
    "ok": true,
    "step": "park",
+   "check": "t3_ can get there",
+   "overlap_mm3": 0,
+   "where": "",
+   "at": null
+  },
+  {
+   "ok": true,
+   "step": "park2",
+   "check": "t0_ fits",
+   "overlap_mm3": 0,
+   "where": ""
+  },
+  {
+   "ok": true,
+   "step": "park2",
+   "check": "t0_ can get there",
+   "overlap_mm3": 0,
+   "where": "",
+   "at": null
+  },
+  {
+   "ok": true,
+   "step": "park2",
+   "check": "t1_ fits",
+   "overlap_mm3": 0,
+   "where": ""
+  },
+  {
+   "ok": true,
+   "step": "park2",
+   "check": "t1_ can get there",
+   "overlap_mm3": 0,
+   "where": "",
+   "at": null
+  },
+  {
+   "ok": true,
+   "step": "park2",
+   "check": "t2_ fits",
+   "overlap_mm3": 0,
+   "where": ""
+  },
+  {
+   "ok": true,
+   "step": "park2",
+   "check": "t2_ can get there",
+   "overlap_mm3": 0,
+   "where": "",
+   "at": null
+  },
+  {
+   "ok": true,
+   "step": "park2",
+   "check": "t3_ fits",
+   "overlap_mm3": 0,
+   "where": ""
+  },
+  {
+   "ok": true,
+   "step": "park2",
    "check": "t3_ can get there",
    "overlap_mm3": 0,
    "where": "",
@@ -2157,6 +2322,50 @@
   },
   {
    "ok": true,
+   "step": "park2",
+   "check": "port 1: the parked tool sinks 1 mm into its seat",
+   "overlap_mm3": 0.0
+  },
+  {
+   "ok": true,
+   "step": "park2",
+   "check": "port 1: the station holds the tool when the head backs off"
+  },
+  {
+   "ok": true,
+   "step": "park2",
+   "check": "port 2: the parked tool sinks 1 mm into its seat",
+   "overlap_mm3": 0.0
+  },
+  {
+   "ok": true,
+   "step": "park2",
+   "check": "port 2: the station holds the tool when the head backs off"
+  },
+  {
+   "ok": true,
+   "step": "park2",
+   "check": "port 3: the parked tool sinks 1 mm into its seat",
+   "overlap_mm3": 0.0
+  },
+  {
+   "ok": true,
+   "step": "park2",
+   "check": "port 3: the station holds the tool when the head backs off"
+  },
+  {
+   "ok": true,
+   "step": "park2",
+   "check": "port 4: the parked tool sinks 1 mm into its seat",
+   "overlap_mm3": 0.0
+  },
+  {
+   "ok": true,
+   "step": "park2",
+   "check": "port 4: the station holds the tool when the head backs off"
+  },
+  {
+   "ok": true,
    "step": "click",
    "check": "pen cartridge sits on the dock without touching the carriage",
    "overlap_mm3": 0.0
@@ -2208,14 +2417,28 @@
   {
    "ok": true,
    "step": "station",
-   "check": "A5 bed at drawing height: clear of the station and the four parked pens",
+   "check": "A5 bed at drawing height: clear of station #22d and the four parked pens",
    "overlap_mm3": 0.0,
    "part": "t3_spring1/pt3"
   },
   {
    "ok": true,
    "step": "station",
-   "check": "A4 bed at drawing height: clear of the station and the four parked pens",
+   "check": "A5 bed at drawing height: clear of station #22c and the four parked pens",
+   "overlap_mm3": 0.0,
+   "part": "t3_spring1/pt3"
+  },
+  {
+   "ok": true,
+   "step": "station",
+   "check": "A4 bed at drawing height: clear of station #22d and the four parked pens",
+   "overlap_mm3": 0.0,
+   "part": "t3_spring1/tr6"
+  },
+  {
+   "ok": true,
+   "step": "station",
+   "check": "A4 bed at drawing height: clear of station #22c and the four parked pens",
    "overlap_mm3": 0.0,
    "part": "t3_spring1/tr6"
   },
@@ -2235,6 +2458,12 @@
    "ok": true,
    "step": "station",
    "check": "automatic pen drawing at Y 40 or further back: clear of the parked pens",
+   "overlap_mm3": 0.0
+  },
+  {
+   "ok": true,
+   "step": "station",
+   "check": "the same with station #22c",
    "overlap_mm3": 0.0
   },
   {
@@ -2368,6 +2597,18 @@
    "step": "one printer",
    "check": "19f fits on the Ender 5's own 220 mm bed",
    "size_mm": 81.5
+  },
+  {
+   "ok": true,
+   "step": "one printer",
+   "check": "22cl fits on the Ender 5's own 220 mm bed",
+   "size_mm": 131.0
+  },
+  {
+   "ok": true,
+   "step": "one printer",
+   "check": "22cr fits on the Ender 5's own 220 mm bed",
+   "size_mm": 131.0
   },
   {
    "ok": true,

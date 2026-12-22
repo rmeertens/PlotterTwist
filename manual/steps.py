@@ -207,7 +207,16 @@ s.has(*EXT).add(STN, [(-250, 0, 0)], "m5n").add(ST, [(0, 0, 45)], "station").add
 for i, x in enumerate((-1.25, 98, 122, 221.25)): s.key("m5b%d" % i, (x, -70.5, 33.7), (0, 0, 1), 2.3)
 
 
-def tool_at(n, dz=-1.0, pre=None): return moved(SW_ALL, tr(PORTS[n], 0, dz), pre or f"t{n}_")
+def tool_at(n, dz=-1.0, pre=None, ports=PORTS): return moved(SW_ALL, tr(ports[n], 0, dz), pre or f"t{n}_")
+
+
+# the station in two halves (#22c), 5.5 mm further left than drawn, so that its last entrance is at X 220 (TOOL_POSITIONS.md)
+PORTS2, ENTR2 = (11.0, 68.5, 140.5, 198.0), (-11.0, 90.5, 118.5, 220.0)
+ST2 = [one("station_l", "22cl"), one("station_r", "22cr")]
+STB2, STN2 = ([one(k + str(i), k + str(i), tr(d)) for i, d in enumerate((-17.25, -5.5, -5.5, 6.25))] for k in ("m5b", "m5n"))
+s = step("station2", "Tool station in two halves")
+s.has(*EXT).add(STN2, [(-250, 0, 0)], "m5n").add(ST2[:1], [(0, 0, 45)], "station_l").add(ST2[1:], [(0, 0, 45)], "station_r").add(STB2, [(0, 0, 78)], "m5b")
+for i, x in enumerate((-18.5, 92.5, 116.5, 227.5)): s.key("m5b%d" % i, (x, -70.5, 33.7), (0, 0, 1), 2.3)
 
 
 s = step("park", "Load the station")
@@ -215,6 +224,9 @@ s.has(*EXT, *ST, *STB, *STN)
 for n in range(4):
     e = ENTR[n] - PORTS[n]
     s.add(tool_at(n, 0), [(e, 46, 0), (e, 0, 0), (0, 0, 0)], f"t{n}_")
+s = step("park2", "Load the station in two halves")
+s.has(*EXT, *ST2, *STB2, *STN2)
+for n in range(4): s.add(tool_at(n, 0, ports=PORTS2), [(ENTR2[n] - PORTS2[n], 46, 0), (ENTR2[n] - PORTS2[n], 0, 0), (0, 0, 0)], f"t{n}_")
 s.drop = 1.0                               # in the seat the tool sinks 1.15 mm; checked at 1.0 (free) in build.py
 
 s = step("click_spring", "Click it on (spring pen)")
@@ -226,7 +238,7 @@ A4_UP = 17.1 - 5.36                        # the A4 sheet lies higher than the c
 Z_DRAW = 5.36 + 41                         # holder height above the glass when the tip touches the card
 
 
-def printer(px=None, py=None, bed=0.0, tool=None, parked=(), dock=True, card=("card",), station=True, paint=True, rig=True, size="a5p"):
+def printer(px=None, py=None, bed=0.0, tool=None, parked=(), dock=True, card=("card",), station=True, paint=True, rig=True, size="a5p", halves=False):
     """px, py: where the tip is on the bed (fixture mm); bed: how far the bed is lowered; parked: ports with a pen;
     size: a5 (card only), a5p (with the palette), a5j (with the jars) or a4."""
     Z = Z_DRAW + (A4_UP if size == "a4" else 0); H = tr(px, py - AY, Z); zt = Z_DRAW + 4.1; it = []
@@ -250,8 +262,8 @@ def printer(px=None, py=None, bed=0.0, tool=None, parked=(), dock=True, card=("c
     else: it += moved(BED + BASE[:1] + CLIPSET + CARDM[:1] + FRAME[:1] + (PAL[:1] + PALF[:1] if size == "a5p" else TRAY[:1] + JARS if size == "a5j" else []) + [one(c) for c in card], B)
     if paint and size == "a5p": it += moved([one(f"paint{i}") for i in range(6)] + [one("sticker")], B)
     if station:
-        it += moved(ST + STB, F)
-        for n in parked: it += moved(tool_at(n, -1.0), F)
+        it += moved(ST2 + STB2 if halves else ST + STB, F)
+        for n in parked: it += moved(tool_at(n, -1.0, ports=PORTS2 if halves else PORTS), F)
     return it
 
 
@@ -265,8 +277,10 @@ for z in ("a5", "a5p", "a5j", "a4"):                   # one picture for each se
         SCENES[f"home_bad_{z}_{t}"] = printer(117.5, 120, bed=.64, tool=T, station=False, rig=False, paint=False, size=z)
         SCENES[f"calibrate_{z}_{t}"] = printer(*((117.5, 107.5) if z == "a4" else (19.5, 199.9)), tool=T, station=False, rig=False, paint=False, size=z)
         SCENES[f"draw_{z}_{t}"] = printer(*twist_at(.8), tool=T, station=False, rig=False, card=("card", "ink_part"), size=z)
-    SCENES[f"draw_{z}_auto"] = printer(*twist_at(.8), tool=SW_ALL, parked=(0, 2, 3), rig=False, card=("card", "ink_part"), size=z)
+    for h in ("", "2"): SCENES[f"draw_{z}_auto{h}"] = printer(*twist_at(.8), tool=SW_ALL, parked=(0, 2, 3), rig=False, card=("card", "ink_part"), size=z, halves=bool(h))
 SCENES["align"] = moved(CARR + DOCK + DOCK_SCREWS + SW_ALL, tr(PORTS[1], 0, 0), "head_") + EXT + ST + STB
+SCENES["align2"] = moved(CARR + DOCK + DOCK_SCREWS + SW_ALL, tr(PORTS2[1], 0, 0), "head_") + EXT + ST2 + STB2
+SCENES["parked2"] = EXT + ST2 + STB2 + [x for n in range(4) for x in tool_at(n, ports=PORTS2)]
 SCENES["printer2"] = [one("prn_body"), one("prn_bed"), one("prn_head")]
 SCENES["parked"] = EXT + ST + STB + tool_at(0) + tool_at(1) + tool_at(2) + tool_at(3)
 PAD = [("pad", "pad", I)]
