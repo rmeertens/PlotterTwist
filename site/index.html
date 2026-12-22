@@ -69,7 +69,7 @@ figcaption{margin-top:14px;color:var(--soft)}figcaption b{display:block;color:va
 .pick{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:36px;align-items:start}
 form{background:var(--blue);color:#fff;border-radius:8px;padding:22px}
 fieldset{border:0;padding:0;margin:0 0 20px}legend{font-weight:800;font-size:18px;padding:0;margin-bottom:6px}
-form label,.cnt{display:flex;align-items:center;gap:10px;min-height:44px}
+form label,.cnt{display:flex;align-items:center;gap:10px;min-height:44px}form .cnt,form label:has(select){margin:8px 0}form small{margin:8px 0}
 form input[type=radio],form input[type=checkbox]{width:22px;height:22px;accent-color:#c62828;flex:none;margin:0}
 .cnt>span{flex:1}.cnt button{width:44px;height:44px;border-radius:6px;border:1.5px solid #ffffff90;background:none;color:#fff;font:600 20px/1 Figtree,sans-serif;cursor:pointer}
 .cnt output{width:22px;text-align:center;font-weight:800}
@@ -82,6 +82,9 @@ form small{display:block;font-size:14.5px;line-height:1.4;opacity:.92}
 .parts .q{position:absolute;left:0;top:0;background:var(--red);color:#fff;font-weight:800;font-size:20px;line-height:1;padding:8px 10px;border-radius:6px 0 6px 0}
 .parts b{margin-top:10px;line-height:1.3}.parts span{font-size:15px;line-height:1.45;color:var(--soft)}
 .parts a{font-size:15px;padding:10px 0;margin-top:auto}
+.pop{animation:pop .5s ease-out var(--t,0ms) backwards}.pop .im{animation:ring 1.8s ease-in var(--t,0ms) backwards}
+@keyframes pop{0%{opacity:0;transform:scale(.8)}65%{opacity:1;transform:scale(1.04)}100%{transform:none}}
+@keyframes ring{0%,50%{box-shadow:0 0 0 4px var(--red)}100%{box-shadow:0 0 0 4px transparent}}
 .tick{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:600;cursor:pointer}.tick input{width:24px;height:24px;margin:0;flex:none;accent-color:var(--red)}
 .done .im img,.done .q{opacity:.35}.parts .done b,.done .nm{text-decoration:line-through;color:var(--soft)}.done .buy{display:none}
 td.ck{width:44px;padding:0;font-weight:400}td.ck label{display:grid;place-items:center;width:44px;min-height:44px;margin-left:-10px;cursor:pointer}td.ck input{width:24px;height:24px;margin:0;accent-color:var(--red)}
@@ -128,12 +131,13 @@ footer{background:var(--blue);color:#fff;padding:48px max(5vw,16px);font-size:16
 footer a{color:#fff}footer .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 48px}
 footer svg{height:64px;width:auto;margin-left:-6px}footer p+p{margin-top:8px}
 
+@media(min-width:901px){#f{position:sticky;top:76px;max-height:calc(100vh - 92px);overflow-y:auto}}
 @media(max-width:900px){.hero .in,.pick,.steps{grid-template-columns:minmax(0,1fr)}
 .how{grid-template-columns:repeat(2,minmax(0,1fr))}.chk{columns:1}footer .in{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.show figure,.show figure:nth-child(3),.show figure.tall{grid-column:1/-1}.two{grid-template-columns:minmax(0,1fr)}
 .parts{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}nav .in{gap:12px}nav .logo svg{height:32px}
 nav .scroll a{padding:12px 8px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pop{animation:none}}
 </style>
 </head>
 <body>
@@ -415,6 +419,23 @@ const heads=()=>{
   const a=cur.p.filter(x=>has('p:'+x[3],x[1])).reduce((a,b)=>a+b[1],0),b=cur.h.filter(x=>has('b:'+x[1],x[0])).length;
   $('ph').textContent=`Print ${cur.tot} parts`+(a?`, ${a} done`:'');$('bh').textContent=`Buy ${cur.h.length} things`+(b?`, ${b} done`:'');
 };
+// Parts that a choice adds go to the top of the list and pop in, as soon as they are on screen.
+let order,had;const fresh=new Map,RING=1800;
+const pop=li=>{li.classList.add('pop');fresh.set(li.dataset.f,Date.now());io.unobserve(li)};
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)pop(e.target)},{rootMargin:'-80px 0px 0px'});
+const show=(p,li)=>{
+  const by=new Map(p.map(x=>[x[3],x])),now=Date.now();
+  const plus=had?p.filter(x=>!(had.get(x[3])>=x[1])).map(x=>x[3]):[];
+  order=had?[...plus,...order.filter(f=>by.has(f)&&!plus.includes(f))]:[...by.keys()];
+  had=new Map(p.map(x=>[x[3],x[1]]));
+  plus.forEach(f=>fresh.set(f,0));for(const [f,t] of fresh)if(!by.has(f)||t&&now-t>RING)fresh.delete(f);
+  io.disconnect();$('pl').innerHTML=order.map(f=>li(by.get(f))).join('');
+  for(const x of $('pl').children){
+    const f=x.dataset.f,b=x.getBoundingClientRect(),t=fresh.get(f);
+    if(t){x.style.setProperty('--t',t-now+'ms');x.classList.add('pop')}
+    else if(t===0){if(b.bottom>80&&b.top<innerHeight)pop(x);else io.observe(x)}
+  }
+};
 const list=()=>{
   const z=document.querySelector('[name=size]:checked').value,a5=z!=='a4',a4=z!=='a5',br=a5?n.br:0,w=$('bw').value,aw=$('aw').value,pl=br,own=$('o1').checked;
   $('stn').disabled=!n.au;const st=n.au&&$('stn').checked;
@@ -452,7 +473,7 @@ const list=()=>{
   cur={p,h,tot};
   const big=own?p.filter(x=>BIG[x[0]]):[];
   $('big').hidden=!big.length;$('big').innerHTML=big.length?`<b>The Ender 5 can't print three of these parts:</b> ${big.map(x=>x[2].toLowerCase()).join(', ')}. They are 227 to 235 mm wide, and it prints 220 mm. Choose the split versions, print those three on a bigger printer, or choose A4.`:'';
-  $('pl').innerHTML=p.map(([k,q,t,f,d])=>{const id='p:'+f,x=has(id,q);return `<li class="${x?'done':''}"><div class="im"><img src="parts/${/^22[lr]/.test(k)?'22d':k}.png" alt="" width="480" height="360"><div class="q">${q}×</div></div><label class="tick"><input type="checkbox" data-t="${id}" data-q="${q}"${x?' checked':''}>Printed<span hidden> ${t}</span></label><b>${t}</b><span>${d}${own&&DIAG[k]?' Turn it diagonally on the Ender 5.':''}</span><a href="${RAW+encodeURIComponent(f)}.stl" download>Download STL<span hidden> ${t}</span></a></li>`}).join('');
+  show(p,([k,q,t,f,d])=>{const id='p:'+f,x=has(id,q);return `<li data-f="${f}" class="${x?'done':''}"><div class="im"><img src="parts/${/^22[lr]/.test(k)?'22d':k}.png" alt="" width="480" height="360"><div class="q">${q}×</div></div><label class="tick"><input type="checkbox" data-t="${id}" data-q="${q}"${x?' checked':''}>Printed<span hidden> ${t}</span></label><b>${t}</b><span>${d}${own&&DIAG[k]?' Turn it diagonally on the Ender 5.':''}</span><a href="${RAW+encodeURIComponent(f)}.stl" download>Download STL<span hidden> ${t}</span></a></li>`});
   $('hw').innerHTML=h.map(r=>{const id='b:'+r[1],x=has(id,r[0]);return `<tr class="${x?'done':''}"><td class="ck"><label><input type="checkbox" data-t="${id}" data-q="${r[0]}" aria-label="Got it: ${r[0]} ${r[1]}"${x?' checked':''}></label></td><td class="qn">${r[0]}</td><td><span class="nm">${r[1]}</span>${r[2]?`<small>${r[2]}</small>`:''}${buy(r[3])}</td></tr>`}).join('');
   heads();
   for(const k in n)$('o_'+k).textContent=k==='br'?br:n[k];
