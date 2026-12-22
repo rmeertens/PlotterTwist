@@ -210,13 +210,14 @@ for i, x in enumerate((-1.25, 98, 122, 221.25)): s.key("m5b%d" % i, (x, -70.5, 3
 def tool_at(n, dz=-1.0, pre=None, ports=PORTS): return moved(SW_ALL, tr(ports[n], 0, dz), pre or f"t{n}_")
 
 
-# the station in two halves (#22c), 5.5 mm further left than drawn, so that its last entrance is at X 220 (TOOL_POSITIONS.md)
-PORTS2, ENTR2 = (11.0, 68.5, 140.5, 198.0), (-11.0, 90.5, 118.5, 220.0)
+# the station in two halves (#22c) as on the printer: the last entrance at X 220, and a 7.75 mm gap between the halves, which
+# keeps the magnets of the pens in ports 2 and 3 further apart (TOOL_POSITIONS.md)
+PORTS2, ENTR2 = (3.25, 60.75, 140.5, 198.0), (-18.75, 82.75, 118.5, 220.0)
 ST2 = [one("station_l", "22cl"), one("station_r", "22cr")]
-STB2, STN2 = ([one(k + str(i), k + str(i), tr(d)) for i, d in enumerate((-17.25, -5.5, -5.5, 6.25))] for k in ("m5b", "m5n"))
+STB2, STN2 = ([one(k + str(i), k + str(i), tr(d)) for i, d in enumerate((-25, -13.25, -5.5, 6.25))] for k in ("m5b", "m5n"))
 s = step("station2", "Tool station in two halves")
 s.has(*EXT).add(STN2, [(-250, 0, 0)], "m5n").add(ST2[:1], [(0, 0, 45)], "station_l").add(ST2[1:], [(0, 0, 45)], "station_r").add(STB2, [(0, 0, 78)], "m5b")
-for i, x in enumerate((-18.5, 92.5, 116.5, 227.5)): s.key("m5b%d" % i, (x, -70.5, 33.7), (0, 0, 1), 2.3)
+for i, x in enumerate((-26.25, 84.75, 116.5, 227.5)): s.key("m5b%d" % i, (x, -70.5, 33.7), (0, 0, 1), 2.3)
 
 
 s = step("park", "Load the station")

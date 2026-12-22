@@ -103,6 +103,12 @@
   },
   {
    "ok": true,
+   "step": "station",
+   "check": "#22c: 7.75 mm between the halves",
+   "gap_mm": 7.75
+  },
+  {
+   "ok": true,
    "step": "split",
    "check": "#01: the pieces together are the one-piece part, minus the glue gap",
    "part_kept": 0.9975

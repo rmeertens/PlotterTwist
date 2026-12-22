@@ -72,10 +72,12 @@ for k in ("01", "02", "03", "04b", "04c", "05", "06b", "16", "18g", "19f", "22d"
     # same shape within 0.1 mm: allow a 0.1 mm skin
     a, b = BASE[k], BASE["cad" + k]; d = (a - b).volume() + (b - a).volume()
     report(d < 0.1 * a.surface_area(), "files", f"print file #{k} is the same part as in the CAD", differs_mm3=round(d, 1), of_mm3=round(a.volume()))
-a, b = BASE["22cl"] + BASE["22cr"], BASE["cad22c"]; d = (a - b).volume() + (b - a).volume()
+a, b = BASE["22cl"].translate([7.75, 0, 0]) + BASE["22cr"], BASE["cad22c"]; d = (a - b).volume() + (b - a).volume()
 report(d < 0.1 * a.surface_area(), "files", "print files #22c (both halves) are the same part as in the CAD", differs_mm3=round(d, 1), of_mm3=round(a.volume()))
 report(min(S.PORTS + S.ENTR) >= 0 and max(S.PORTS + S.ENTR) <= 220, "station", "#22d: every tool move stays inside X 0 to 220, so any firmware will do")
 report(-25 <= min(S.PORTS2 + S.ENTR2) < 0 and max(S.PORTS2 + S.ENTR2) <= 220, "station", "#22c: every tool move stays inside X -25 to 220, the plotter firmware's reach, and needs X below 0")
+l, r = BASE["22cl"].bounding_box(), BASE["22cr"].bounding_box()
+report(abs(r[0] - l[3] - 7.75) < .05, "station", "#22c: 7.75 mm between the halves", gap_mm=round(r[0] - l[3], 2))
 for k, ps in (("01", "abcd"), ("02", "ab"), ("03", "ab")):      # the split parts: together they are the one-piece part, and they lock
     P = {c: solid(k + c, g.tr()) for c in ps}; whole = BASE[k]; u = sum(p.volume() for p in P.values())
     report(.99 < u / whole.volume() < 1 and max((p - whole).volume() for p in P.values()) < 1, "split", f"#{k}: the pieces together are the one-piece part, minus the glue gap", part_kept=round(u / whole.volume(), 4))

@@ -117,7 +117,7 @@ PRINTS = {   # key: (file, pose that takes the print orientation to the CAD fram
     "18g": ("18g_spring_pen_carriage_long_side_screws", tr(0, -30.831, 12)),
     "19f": ("19f_spring_pen_swap_frame_long_pins_one_piece", tr(0, -13.5, 36.25) @ LIE),
     "22d": ("22d_tool_station_4_ports_v6_whole", tr(110, -46, 29) @ LIE),
-    "22cl": ("22c_tool_station_4_ports_left_ports_1_2", tr(39, -46, 29) @ LIE), "22cr": ("22c_tool_station_4_ports_right_ports_3_4", tr(170, -46, 29) @ LIE),   # bolted 5.5 mm left
+    "22cl": ("22c_tool_station_4_ports_left_ports_1_2", tr(31.25, -46, 29) @ LIE), "22cr": ("22c_tool_station_4_ports_right_ports_3_4", tr(170, -46, 29) @ LIE),   # as on the printer: a 7.75 mm gap between them
     "25d": ("25d_acrylic_a4_plate_holder_embedded_print_2x", tr()),
 }
 

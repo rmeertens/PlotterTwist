@@ -64,7 +64,8 @@ is in `data/tool_positions.json`. The control panel reads its numbers from the `
 
 The v5 station (#22c) as it is on the printer now. The right half (ports 3 + 4) is where it was in "bolted 5.5 mm left"
 below, so port 4's entrance is still at X 220. The left half (ports 1 + 2) was moved **7.75 mm further left**, so the
-two halves no longer touch: there's a 7.75 mm gap between them. Slide 22.
+two halves no longer touch: there's a 7.75 mm gap between them. Slide 22. The gap makes it work better, because the magnets of the neighbouring pen
+holders (ports 2 and 3) pull on each other less. The build manual uses these positions too.
 
 | Port | Port X | Slides | Entrance X |
 |---|---|---|---|
