@@ -204,7 +204,7 @@ nav .scroll a{padding:12px 8px}}
 <label><input type="radio" name="size" id="s5" value="a5" checked>A5 cards</label>
 <label><input type="radio" name="size" id="s4" value="a4">A4 sheets, pens only</label>
 <label><input type="radio" name="size" id="sb" value="both">Both</label></fieldset>
-<fieldset><legend>Spring pens</legend><div id="sp"></div><label><input type="checkbox" id="stn">Station, so the printer changes them itself</label><small>For pens of exactly 10 mm. Springs press it down, and you tune the pressure. More to build. Get one pen drawing well before you add the station. While pens are parked in it, A4 loses a strip at the front, and you can't use a brush.</small></fieldset>
+<fieldset><legend>Spring pens</legend><div id="sp"></div><label><input type="checkbox" id="stn">Station, so the printer changes them itself</label><small>For pens of 9, 9.5 or 10 mm. Springs press it down, and you tune the pressure. More to build. Get one pen drawing well before you add the station. While pens are parked in it, A4 loses a strip at the front, and you can't use a brush.</small></fieldset>
 <fieldset><legend>Fixed pens</legend><div id="fx"></div><small>The least to build. Nothing gives way, so you must calibrate the height precisely.</small></fieldset>
 <fieldset><legend>Brushes</legend><div id="bs"></div><small>Gravity presses it down. For A5 only. You load the brush with paint by hand, because the printer can't dip it by itself yet.</small>
 <label><input type="checkbox" id="pal" checked>Flat palette with a sticker you throw away</label>
@@ -265,7 +265,7 @@ nav .scroll a{padding:12px 8px}}
 <details open><summary>Does it work with another printer?</summary><p>Not without changes. The dock fits the Ender 5's carriage, and the clips and base plate fit its bed. The full design is in the <code>fusion</code> folder as a Fusion file and as STEP, so you can adapt it.</p></details>
 <details><summary>Can I go back to 3D printing?</summary><p>The dock comes off with three screws, so the hotend can go back on. You also need to put heating-capable firmware back, because the plotter firmware never switches a heater on.</p></details>
 <details><summary>Do I have to change the firmware?</summary><p>No, but it helps. It stops the drawing quickly when you cancel, lets you continue a pause with the printer's knob, and doesn't mind that the temperature sensor is gone. If you keep your own firmware, leave the sensor plugged in and never heat the hotend.</p></details>
-<details><summary>Which pens fit?</summary><p>Fixed holders take pens of 5 and 9.5 mm. The spring pen holder takes 10 mm pens, and the printer can change those itself. Brush handles can be 6, 7, 7.25 or 10.5 mm. You can change the size in the Fusion file and export your own.</p></details>
+<details><summary>Which pens fit?</summary><p>Fixed holders take pens of 5 and 9.5 mm. The spring pen holder takes pens of 9, 9.5 or 10 mm, and the printer can change those itself. Brush handles can be 6, 7, 7.25 or 10.5 mm. You can change the size in the Fusion file and export your own.</p></details>
 <details><summary>What about jars of paint?</summary><p>There is an optional tray for five Bonne Maman mini jam jars, next to the flat palette. The jars are 46 mm high, so take them out before you draw with a spring pen, and never leave them on the bed while pens are parked in the station.</p></details>
 </div>
 </div></section>
@@ -379,8 +379,7 @@ const PART={
 '07':['Holder with sleeve','07_tool_cartridge','Print upright.'],
 '16':['Fixed pen holder, 9.5 mm','16_pen_cartridge_9.5mm_direct','Print upright.'],
 '16b':['Fixed pen holder, 5 mm','16b_pen_cartridge_5mm_direct','Print upright with a brim.'],
-'19e':['Spring pen frame','19e_spring_pen_swap_frame_2hooks','Print on its back, as exported.'],
-'18d':['Spring pen carriage','18d_spring_pen_carriage_10mm_hole','Print standing, as exported. Pen hole 10 mm.'],
+'19f':['Spring pen frame','19f_spring_pen_swap_frame_long_pins_one_piece','Print on its back, as exported.'],
 '20d':['Station, one pen','20d_tool_station_1_port','Print on its back, as exported.'],
 '22d':['Station, four pens','22d_tool_station_4_ports_v6_whole','238.5 mm long. Print on its back, as exported.'],
 '22l':['Station, left half','22d_tool_station_4_ports_v6_left_ports_1_2','Ports 1 and 2. Print on its back, as exported.'],
@@ -393,11 +392,12 @@ const PART={
 '02sa':['Card module, left','02s_card_module_split_left',SPL],'02sb':['Card module, right','02s_card_module_split_right',SPL],
 '03sa':['Hold-down frame, left','03s_hold_down_frame_split_left',SPL],'03sb':['Hold-down frame, right','03s_hold_down_frame_split_right',SPL]};
 const BR={'6':['08d_plunger_6mm_brush','M3 × 6'],'7':['08_plunger_7mm_tool','M3 × 5'],'7.25':['08b_plunger_7.25mm_brush','M3 × 5'],'10.5':['08c_plunger_10.5mm_brush','M2.5 × 3']};
+const AU={'9':'_9mm_pen','9.5':'_9.5mm_pen','10':''};
 const n={p95:0,p5:0,br:0,au:1};
 const row=(k,l,x='')=>`<div class="cnt"><span>${l}</span>${x}<button type="button" data-n="${k}" data-d="-1" aria-label="One fewer: ${l}">−</button><output id="o_${k}">${n[k]}</output><button type="button" data-n="${k}" data-d="1" aria-label="One more: ${l}">+</button></div>`;
 $('fx').innerHTML=row('p95','9.5 mm pen')+row('p5','5 mm pen');
 $('bs').innerHTML=row('br','Brush')+'<label for="bw">Brush handle <select id="bw"><option value="6">6 mm</option><option value="7" selected>7 mm</option><option value="7.25">7.25 mm</option><option value="10.5">10.5 mm</option></select></label>';
-$('sp').innerHTML=row('au','10 mm pen');
+$('sp').innerHTML=row('au','Spring pen')+'<label for="aw">Pen thickness <select id="aw"><option value="9">9 mm</option><option value="9.5">9.5 mm</option><option value="10" selected>10 mm</option></select></label>';
 // where to buy, [UK, US] as [name, link, note]: copied from manual/shopping.json
 const SHOP={mag6:[["100 magnets, 6 × 2 mm", "https://www.amazon.co.uk/dp/B0F4BZ447N", ""], ["kkhouse, 100 magnets, N35", "https://www.amazon.com/dp/B096RFNYD9", ""]],
 mag12:[["25 magnets, 12 × 3 mm", "https://www.amazon.co.uk/dp/B0F89LXP53", ""], ["Boom, 50 magnets, N42", "https://www.amazon.com/dp/B075RCNTV6", ""]],
@@ -406,7 +406,7 @@ acr:[["CrestGlass, 297 × 210 × 6 mm", "https://www.amazon.co.uk/dp/B00LHV83QE"
 jar:[["Bonne Maman 30 g, 15 jars", "https://www.rattonpantry.co.uk/products/bonne-maman-strawberry-conserve-30g-mini-jams-6-12-24-pack", "not on Amazon"], ["Bonne Maman 1 oz, 15 jars", "https://www.walmart.com/ip/Bonne-Maman-Mini-Preserves-Strawberry-1oz-Case-of-15/1631339048", "not on Amazon"]],
 m3:[["M3 set, 520 pieces", "https://www.amazon.co.uk/dp/B0DHCR94ZG", ""], ["DOOARC M3/M4/M5 set, 1777 pieces", "https://www.amazon.com/dp/B0HCLB898L", ""]],
 set:[["M3 set screws, 20 per size", "https://www.amazon.co.uk/dp/B08G8KX5WT", "choose M3x5 and M3x8, CupPoint"], ["M3 set screw set, 200 pieces", "https://www.amazon.com/dp/B07STW1PND", ""]],
-pin:[["TA-VIGOR, 10 pins", "https://www.amazon.co.uk/dp/B0DLFZSZFJ", "used in the original"], ["uxcell, 10 pins", "https://www.amazon.com/dp/B07MDFSJJ1", ""]],
+pin:[["Rod set, 100 mm long", "https://www.amazon.co.uk/dp/B0DPKGXDH1", "cut the 3 mm rods to 70 mm"], ["Metal shafts, 5 pieces", "https://www.amazon.com/dp/B0CNCJRZKX", "choose 3 mm and 70 mm"]],
 lm:[["sourcing map, 6 bearings", "https://www.amazon.co.uk/dp/B0DNSRWY3F", "used in the original"], ["uxcell, 6 bearings", "https://www.amazon.com/dp/B0D9N8XCP8", ""]],
 spr:[["Hilka spring set, 200 pieces", "https://www.amazon.co.uk/dp/B00IJYC1DI", "use the 5.6 × 17.5 size"], ["WMYCONGCONG spring set, 200 pieces", "https://www.amazon.com/dp/B0B9B925KD", "use the 7/32″ × 11/16″ size"]],
 m5:[["A2 steel, 5 screws", "https://www.amazon.co.uk/dp/B08KHMN2GL", ""], ["Glarks M3/M4/M5 set, 510 pieces", "https://www.amazon.com/dp/B08HHZHXTP", "has the nuts too"]],
@@ -423,7 +423,7 @@ const heads=()=>{
   $('ph').textContent=`Print ${cur.tot} parts`+(a?`, ${a} done`:'');$('bh').textContent=`Buy ${cur.h.length} things`+(b?`, ${b} done`:'');
 };
 const list=()=>{
-  const z=document.querySelector('[name=size]:checked').value,a5=z!=='a4',a4=z!=='a5',br=a5?n.br:0,w=$('bw').value,pl=br,own=$('o1').checked;
+  const z=document.querySelector('[name=size]:checked').value,a5=z!=='a4',a4=z!=='a5',br=a5?n.br:0,w=$('bw').value,aw=$('aw').value,pl=br,own=$('o1').checked;
   $('stn').disabled=!n.au;const st=n.au&&$('stn').checked;
   $('bw').disabled=!a5;document.querySelectorAll('[data-n=br]').forEach(x=>x.disabled=!a5);const pal=br>0&&$('pal').checked,jars=br>0&&$('jars').checked,split=$('sl').checked;
   $('pal').disabled=$('jars').disabled=!br;$('wh').disabled=$('sl').disabled=!a5;
@@ -431,23 +431,24 @@ const list=()=>{
   if(a5)for(const k of split?['01sa','01sb','01sc','01sd','02sa','02sb','03sa','03sb']:['01','02','03'])add(k,1);if(a4)add('25d',2);
   add('05',4);add('06b',1);add('07',pl);
   if(br)p.push(['08',br,`Plunger, ${w} mm brush`,BR[w][0],'Flip it in the slicer, collar down.']);
-  add('16',n.p95);add('16b',n.p5);add('19e',n.au);add('18d',n.au);if(st){if(n.au===1)add('20d',1);else if(own){add('22l',1);add('22r',1)}else add('22d',1)}
+  add('16',n.p95);add('16b',n.p5);add('19f',n.au);if(n.au)p.push(['18g',n.au,`Spring pen carriage, ${aw} mm`,'18g_spring_pen_carriage_long_side_screws'+AU[aw],'Print standing, as exported.']);if(st){if(n.au===1)add('20d',1);else if(own){add('22l',1);add('22r',1)}else add('22d',1)}
   if(pal){add('04b',1);add('04c',1)}add('04',jars?1:0);
-  const thin=w==='10.5';
+  const thin=w==='10.5',g5=BR[w][1]==='M3 × 5';
   const h=[
   [(a5?30:0)+(pal?14:0)+(jars?pal?3:6:0),'Magnets, 6 × 2 mm disc',`Hold the card${pal?', palette':''}${jars?', jar tray':''} and frame in place`,'mag6'],
   [4+4*(pl+n.p95+n.p5)+2*n.au,'Magnets, 12 × 3 mm disc','Dock and holders. Spring pens use only two each','mag12'],
   [a4?28:0,'Magnets, 25 × 8 × 2 mm bar','14 in the holders and 14 on top of the paper','bar'],
   [a4?1:0,'Acrylic plate, 297 × 210 × 6 mm','The surface you draw on. Exactly A4','acr'],
-  [3+3*n.p95+4*n.au,'M3 × 10 socket head screws','Three for the dock'+(n.p95+n.au?', the rest for pen holders':''),'m3'],
+  [3+3*n.p95+2*n.au,'M3 × 10 socket head screws','Three for the dock'+(n.p95+n.au?', the rest for pen holders':''),'m3'],
   [3*n.p5,'M3 × 12 socket head screws','Clamp the 5 mm pen'],
   [4*n.au,'M3 × 8 socket head screws','Clamp the pins of the spring pens','m3+'],
   [pl,'M3 × 8 set screws','In the plunger collar','set'],
-  [br,BR[w][1]+' set screws',`Bottom of the ${w} mm plunger. A longer one catches`,/M3 × 5/.test(BR[w][1])?'set':''],
-  [pl+(thin?0:br)+3*(n.p95+n.p5)+8*n.au,'M3 nuts','','m3+'],
+  [(g5?br:0)+4*n.au,'M3 × 5 set screws',[n.au?'Hold the bearings of the spring pens':'',br&&g5?`${n.au?'one for the':'Bottom of the'} ${w} mm plunger. A longer one catches there`:''].filter(Boolean).join(', '),'set'],
+  [g5?0:br,BR[w][1]+' set screws',`Bottom of the ${w} mm plunger. A longer one catches`],
+  [pl+(thin?0:br)+3*(n.p95+n.p5)+10*n.au,'M3 nuts','','m3+'],
   [thin?br:0,'M2.5 nuts',''],
-  [2*n.au,'Steel pins, 3 × 50 mm','Guides for the spring pens','pin'],
-  [2*n.au,'LM3UU linear bearings','3 mm bore, 7 mm outside, 10 mm long','lm'],
+  [2*n.au,'Steel pins, 3 × 70 mm','Guides for the spring pens','pin'],
+  [4*n.au,'LM3UU linear bearings','3 mm bore, 7 mm outside, 10 mm long','lm'],
   [2*n.au,'Compression springs, 5.5 × 17.5 mm','They must slide over a 3 mm pin','spr'],
   [st?(n.au===1?2:4):0,'M5 × 20 socket head screws','Bolt the station to the front beam','m5'],
   [st?(n.au===1?2:4):0,'M5 hex nuts','Slide into the front beam','n5'],
@@ -467,10 +468,10 @@ const list=()=>{
 $('f').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;const k=b.dataset.n;n[k]=Math.max(0,Math.min(k==='au'?4:6,n[k]+ +b.dataset.d));list()});
 $('f').addEventListener('change',list);
 const IDS=['s5','s4','sb','stn','o1','o2','pal','jars','wh','sl'];
-if(mem.s){for(const k in n)if(mem.s.n&&Number.isInteger(mem.s.n[k]))n[k]=mem.s.n[k];for(const i of IDS)if(i in mem.s)$(i).checked=mem.s[i];if(BR[mem.s.bw])$('bw').value=mem.s.bw;if(!document.querySelector('[name=size]:checked'))$('s5').checked=true;if(!$('o1').checked)$('o2').checked=true;if(!('sl'in mem.s)&&$('o1').checked)$('sl').checked=true}
+if(mem.s){for(const k in n)if(mem.s.n&&Number.isInteger(mem.s.n[k]))n[k]=mem.s.n[k];for(const i of IDS)if(i in mem.s)$(i).checked=mem.s[i];if(BR[mem.s.bw])$('bw').value=mem.s.bw;if(mem.s.aw in AU)$('aw').value=mem.s.aw;if(!document.querySelector('[name=size]:checked'))$('s5').checked=true;if(!$('o1').checked)$('o2').checked=true;if(!('sl'in mem.s)&&$('o1').checked)$('sl').checked=true}
 // the Ender 5 itself needs the split parts, a second printer doesn't. You can still change it.
 $('o1').addEventListener('change',()=>$('sl').checked=true);$('o2').addEventListener('change',()=>$('wh').checked=true);
-const keep=()=>{mem.s={n:{...n},bw:$('bw').value};for(const i of IDS)mem.s[i]=$(i).checked;save()};
+const keep=()=>{mem.s={n:{...n},bw:$('bw').value,aw:$('aw').value};for(const i of IDS)mem.s[i]=$(i).checked;save()};
 $('f').addEventListener('click',keep);$('f').addEventListener('change',keep);list();
 $('print').addEventListener('change',e=>{const c=e.target;if(!c.dataset.t)return;if(c.checked)mem.t[c.dataset.t]=+c.dataset.q;else delete mem.t[c.dataset.t];c.closest('li,tr').classList.toggle('done',c.checked);save();heads()});
 $('clr').onclick=()=>{mem.t={};save();list()};
@@ -521,9 +522,9 @@ const STEPS=[
 ['Put the A4 plate on','The two holders take the place of the A5 base plate, and your four clips hold them. Glue 14 magnets into the slots, all the same way up, and lay the acrylic plate in between. Test the other 14, mark the side that attracts and use them on top of the paper. Then choose the A4 setup in the Settings tab.',['28 magnets, 25 × 8 × 2 mm','6 mm acrylic plate, 297 × 210 mm']],
 ['Put a pen in the holder','Push the three nuts into the slots on the side. Slide the pen in from the top and tighten the three screws.',['3 M3 × 10 screws, or M3 × 12 for a 5 mm pen','3 M3 nuts','2.5 mm hex key']],
 ['Put a brush in its holder','Put in the nuts, one from the top and one from below. Slide the brush in and tighten both set screws. Then drop the plunger into the holder. It moves up and down freely, so only its own weight presses on the card.',['2 nuts and 2 set screws, sizes as in your list']],
-['Spring pen: the carriage','Push the nuts into the side slots. Slide a bearing up into each hole from below and turn its screw until it just touches. A squeezed bearing jams.',['2 LM3UU bearings','2 M3 × 10 screws','4 M3 nuts','2.5 mm hex key']],
+['Spring pen: the carriage','Push four nuts in from the front, one in from below and one in from the top. Slide two bearings up into each hole and turn their set screws in from the sides until they just touch. A squeezed bearing jams.',['4 LM3UU bearings','4 M3 × 5 set screws','6 M3 nuts','1.5 mm hex key']],
 ['Spring pen: the frame','Push the four nuts in from the sides and start the four screws, but leave the holes for the pins open. Glue magnets into only two of the four pockets, diagonally. With all four, the pen holds on too tightly for the station to pull it off.',['4 M3 × 8 screws','4 M3 nuts','2 magnets, 12 × 3 mm','2.5 mm hex key']],
-['Spring pen: put it together','Stand the springs in the carriage and slide it in from the front. Drop the pins through and tighten their four screws. Then slide the pen in and tighten its two screws. The pen should spring back when you push the tip up.',['2 steel pins, 3 × 50 mm','2 springs, 5.5 × 17.5 mm','2 M3 × 10 screws','2.5 mm hex key']],
+['Spring pen: put it together','Stand the springs in the carriage, press them down a little and slide it in from the side. Drop the pins through and tighten their four screws. Then slide the pen in and tighten its two screws. The pen should spring back when you push the tip up.',['2 steel pins, 3 × 70 mm','2 springs, 5.5 × 17.5 mm','2 M3 × 10 screws','2.5 mm hex key']],
 ['Bolt the pen station on','It sits on the front top beam with its ridge in the slot. The corner post closes the slot, so loosen the beam at one end to slide the nuts in, or use M5 drop-in T-nuts. Put the station on and start the bolts.',['4 M5 × 20 screws','4 M5 nuts','4 mm hex key']],
 ['Click the holder onto the dock','The two cones line it up and the magnets hold it. Take it off again before you home the printer.'],
 ['Connect the software','Connect the printer to the computer that runs OctoPrint. On your own computer you need Python 3 and the PlotterTwist files:'+pre('c1','git clone https://github.com/rmeertens/PlotterTwist.git\ncd PlotterTwist')+'<p>Make a file called <code>.secrets.env</code> in that folder with the address and API key of your OctoPrint. Keep it to yourself.</p>'+pre('c2','OCTOPRINT_URL=http://octopi.local\nOCTOPRINT_KEY=your-key-here')+'<p>Start the control panel and open <code>http://localhost:8765</code>.</p>'+pre('c3','python3 server.py'),0,0,1],

@@ -2,7 +2,7 @@
 import numpy as np, sys, os
 from PIL import Image
 HERE=os.path.dirname(os.path.abspath(__file__));P=os.path.join(HERE,'..','prints','')
-parts={'01':'01_base_plate','02':'02_card_module','03':'03_hold_down_frame','04b':'04b_palette_module','04c':'04c_palette_frame','05':'05_bed_clip_print_4x','06b':'06b_brush_dock_no_ledge','07':'07_tool_cartridge','08':'08_plunger_7mm_tool','16':'16_pen_cartridge_9.5mm_direct','16b':'16b_pen_cartridge_5mm_direct','19e':'19e_spring_pen_swap_frame_2hooks','18d':'18d_spring_pen_carriage_10mm_hole','20d':'20d_tool_station_1_port','22d':'22d_tool_station_4_ports_v6_whole','25d':'25d_acrylic_a4_plate_holder_embedded_print_2x','04':'04_paint_module_5_jars',
+parts={'01':'01_base_plate','02':'02_card_module','03':'03_hold_down_frame','04b':'04b_palette_module','04c':'04c_palette_frame','05':'05_bed_clip_print_4x','06b':'06b_brush_dock_no_ledge','07':'07_tool_cartridge','08':'08_plunger_7mm_tool','16':'16_pen_cartridge_9.5mm_direct','16b':'16b_pen_cartridge_5mm_direct','19f':'19f_spring_pen_swap_frame_long_pins_one_piece','18g':'18g_spring_pen_carriage_long_side_screws','20d':'20d_tool_station_1_port','22d':'22d_tool_station_4_ports_v6_whole','25d':'25d_acrylic_a4_plate_holder_embedded_print_2x','04':'04_paint_module_5_jars',
  '01sa':'01s_base_plate_split_front_left','01sb':'01s_base_plate_split_front_right','01sc':'01s_base_plate_split_back_left','01sd':'01s_base_plate_split_back_right',
  '02sa':'02s_card_module_split_left','02sb':'02s_card_module_split_right','03sa':'03s_hold_down_frame_split_left','03sb':'03s_hold_down_frame_split_right'}
 if len(sys.argv)>1: parts={k:v for k,v in parts.items() if k in sys.argv[1:]}   # only these
