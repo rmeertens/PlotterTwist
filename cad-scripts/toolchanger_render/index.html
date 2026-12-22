@@ -1,0 +1,44 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;background:#f4f5f7;font-family:-apple-system,Helvetica,Arial,sans-serif}
+#cap{position:absolute;left:18px;top:14px;font-size:21px;font-weight:600;color:#222}
+#sub{position:absolute;left:18px;top:44px;font-size:13px;color:#666}
+</style></head><body><div id="cap"></div><div id="sub">Tool-swap concept (simplified model, not final dimensions) · tools have a T-hook on the front that slides into a rail on the front extrusion</div>
+<script src="data.js"></script>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const W = window.innerWidth, H = window.innerHeight;
+const renderer = new THREE.WebGLRenderer({antialias:true, preserveDrawingBuffer:true});
+renderer.setSize(W, H); renderer.setPixelRatio(1); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.setClearColor(0xf4f5f7); document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+const cam = new THREE.PerspectiveCamera(32, W / H, 1, 3000);
+cam.position.set(-40, 300, 260); cam.lookAt(125, 0, -15);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x9aa0a8, 1.6));
+const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(80, 300, 220); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, {left:-250, right:250, top:250, bottom:-250, near:10, far:900}); scene.add(sun);
+const root = new THREE.Group(); root.rotation.x = -Math.PI / 2; scene.add(root);
+function geo(m){ const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(m.v, 3)); g.setIndex(m.f); const n = g.toNonIndexed(); n.computeVertexNormals(); return n; }
+function meshOf(name, color){ const o = OBJS[name]; const mt = new THREE.MeshStandardMaterial({color: color || o.c, roughness: .55, metalness: .05, flatShading: false});
+  const me = new THREE.Mesh(geo(o.m), mt); me.castShadow = true; me.receiveShadow = true; return me; }
+// floor hint (bed below)
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(1200, 1200), new THREE.ShadowMaterial({opacity: .18})); floor.rotation.x = -Math.PI/2; floor.position.y = -60; floor.receiveShadow = true; scene.add(floor);
+root.add(meshOf('extrusion')); { const st = meshOf('station'); st.material.transparent = true; st.material.opacity = 0.42; st.material.depthWrite = false; st.castShadow = false; root.add(st); }
+const head = new THREE.Group(); for (const n of ['carriage', 'dock', 'magnets']) head.add(meshOf(n)); root.add(head);
+const gantry = new THREE.Group();
+const tools = TOOLS.map(t => { const g = new THREE.Group(); g.add(meshOf('tool_body')); g.add(meshOf('tool_collar')); g.add(meshOf('tool_pen', t.pen)); root.add(g); return g; });
+const ease = u => u * u * (3 - 2 * u);
+window.setFrame = function(t){
+  const i = Math.min(Math.floor(t), KEYS.length - 1), j = Math.min(i + 1, KEYS.length - 1), u = ease(t - i);
+  const hx = KEYS[i][0] + (KEYS[j][0] - KEYS[i][0]) * u, hy = KEYS[i][1] + (KEYS[j][1] - KEYS[i][1]) * u;
+  head.position.set(hx, hy, 0); gantry.position.set(0, hy, 0);
+  TOOLS.forEach((td, k) => {
+    let onHead;
+    if (td.x === null) onHead = t < td.park; else if (td.pick !== undefined) onHead = t >= td.pick; else onHead = false;
+    if (onHead) tools[k].position.set(hx, hy, 0); else tools[k].position.set(td.x === null ? td.slot : td.x, 0, 0);
+  });
+  document.getElementById('cap').textContent = KEYS[Math.min(Math.round(t), KEYS.length - 1)][2];
+  renderer.render(scene, cam);
+};
+window.ready = true;
+</script></body></html>

@@ -1,0 +1,22 @@
+removed Acrylic A4 plate holder
+OK   one body each, holders identical
+OK   volume vs CadQuery (+-15 mm3: label font)
+OK   holder 84 x 240 x 17
+OK   8 magnet slots 2.1 deep, open on top, 0.9 mm below
+OK   plate rests on both (strip, ledge, webs)
+OK   plate free (1 mm play) and located
+OK   plate top flush (z 17)
+OK   clip zones 4.5 thick, way in open under the wall
+OK   glass corners free to z 8.6
+FAIL stands on the sheet (z 0)
+OK   14 rim magnet slots flush with the rim top, 1.2 mm+ below
+OK   rim 14 mm, flush with the plate top, sides + 70 mm front/back
+OK   6 strips: volumes as CadQuery, on the rim, 6 mm over the paper
+OK   strip magnet slots right over the 14 rim magnets
+volumes mm3: left 93254.4 right 93254.3 (CadQuery 93256.2)
+CHECKS FAILED
+Traceback (most recent call last):
+  File "<string>", line 37, in run
+  File "<string>", line 254, in run
+Exception: check failed
+

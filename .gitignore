@@ -1,0 +1,53 @@
+.secrets.env
+*.env
+gcode/snapshots/
+.DS_Store
+__pycache__/
+*.pyc
+painting.bundle
+
+# Strava run exports (personal GPS data)
+runs_london_2026/
+art/run_map_home.svg
+.osm_streets_cache*.json
+
+# More personal GPS data
+Gemma/
+James/
+
+# control panel: designs removed from the list (restorable)
+art/_removed/
+
+gcode/puffins*
+
+# control panel: job queue (job names are personal; uploaded copies with the knob pause)
+data/queue.json
+data/queue.json.tmp
+data/queue_uploads/
+data/job_uploads/
+_to_delete/
+
+# Scratch outputs (previews, camera snapshots, backups)
+Claude outputs/
+
+# Advent of Code puzzle input (AoC asks not to publish inputs)
+data/aoc2026_day03.txt
+
+# Designs: only the default ones are in git (22 Dec 2026). Everything else in art/, its folders included, and its
+# G-code stays on this computer. To publish a design, add it to both lists.
+/art/*
+!/art/SOURCES.md
+!/art/run_map.py
+!/art/converted.png
+!/art/aoc2026_day03_squares.py
+!/art/calibration_card.*
+!/art/write_kanji.*
+/gcode/*_pen.gcode
+/gcode/*_pen_nohome.gcode
+/gcode/*_pen_part*.gcode
+/gcode/*_pen_preview.png
+!/gcode/calibration_card_pen*
+!/gcode/write_kanji_pen*
+
+# Hand-made backup copies (git has the history)
+*.before_*

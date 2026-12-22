@@ -1,0 +1,21 @@
+OK   frame one body
+OK   carriage one body
+OK   frame: volume added vs CadQuery (+-15 mm3)
+OK   carriage volume vs CadQuery (+-15 mm3)
+OK   frame top z 77
+OK   upper hook at z 50-58, y -56
+OK   lower hook kept
+OK   no gussets (side insertion)
+OK   recess full width
+OK   pin holes clear (arm, shelf)
+OK   pen slot in the plate
+OK   carriage bores clear
+OK   carriage pen hole clear
+OK   9 mm carriage: one body, volume vs CadQuery (+-15 mm3)
+OK   9 mm carriage: pen hole 9.0 (clear at r 4.4, plastic at r 4.6)
+OK   carriage 43 wide, side screw holes + front nut slots
+source frame 31797.78 -> frame 41999.30 mm3 (added 10201.52, CadQuery 10198.60), carriage 24949.77 (CadQuery 24953.92)
+9 mm carriage 25560.40 (CadQuery 25564.22)
+INTERFERENCE []
+CHECKS all OK
+done; parked at +500 mm x

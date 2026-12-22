@@ -1,0 +1,7 @@
+STARTED
+===== Spring pen swap tool, 2 hooks
+CHECKS {'frame one body': True, 'carriage one body': True, 'pin covers both clamp screws': True, 'spine solid behind the pen': True, 'pin hole open in shelf / arm': True, 'shelf floor under pin': True, 'bolt pocket open': True, 'notch filled': True, 'nothing outside the plate width (swap: the hooks)': True, 'frame bottom / top flush with the plate': True, 'swap: hooks (neck + dovetail head) present': True, 'cone: open at the bearing top, solid outside it 1 mm up, 4 mm hole stays open': True, 'pin clamp holes open': True, 'pin nut slots open to the side, wall to the pin hole': True, 'shelf / arm plastic around the nut slots': True, 'pen bore open': True, 'bearing pocket open from below, shoulder above': True, 'bearing + pen clamp holes open': True, 'bearing nut slots open to the side, wall to the pocket': True, '#18c: bore straight through, pen nut slots open at bottom / top': True, 'pen nut slots open to the right': True, 'spring floor solid': True, 'bumps': True, 'closed wall behind the pen bore (not with PEN_DY: then it opens through the back)': True, 'pen channel open above the arms': True, 'back wall: recess open behind the carriage, solid above / below it': True, '2 hooks: upper bridge, neck, dovetail head, access holes': True, '2 hooks: lower bridge (down to z -0.5, 45 deg wedge), neck, dovetail head, access holes': True, 'shelf pen hole 15 mm + teardrop, centred on the carriage bore': True}
+VOLUMES frame 31797.78 carriage 13615.54 mm3
+INTERFERENCE []
+done; parked at +640 mm x
+RUN OK

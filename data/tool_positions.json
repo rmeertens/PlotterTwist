@@ -1,0 +1,430 @@
+{
+ "_note": "Where the swap tools (spring pens #19e) sit in the tool stations, in PRINTER coordinates (G-code X/Y). Written 28 Nov 2026 (v6 #22d added the same day) from the CAD (cad-scripts/spring_pen/tool_station_row.py, row.json) and gcode/toolchanger.py. Human version: TOOL_POSITIONS.md. Which pen is in which port is in data/toolchanger.json (Tools tab).",
+ "coordinates": {
+  "x": "printer X of the NOZZLE (= the tool axis) with the tool parked in the port and the head docked on it",
+  "y": "printer Y of the nozzle; the tool is docked/parked at y_dock",
+  "z": "bed Z (absolute); every tool move is done with the bed at safe_z",
+  "dir": "+1: window is LEFT of the port, the tool slides RIGHT into it; -1: window is RIGHT, slides LEFT",
+  "window_x": "x - dir * slide: where the head goes forward through the window when parking / leaves the port when picking up"
+ },
+ "moves": {
+  "y_dock": 0.0,
+  "y_slow": 13.0,
+  "y_clear": 46.0,
+  "slide": 22.0,
+  "safe_z": 50.0,
+  "park": "at y_clear go to window_x -> forward to y_dock+y_slow (fast) -> y_dock (slow) -> slide 22 mm to x -> wait -> back to y_dock+y_slow (the station holds the tool, the magnets let go) -> y_clear",
+  "pick": "at y_clear go to x (empty head) -> forward to y_dock (magnets snap, cones lift the tool out of its 1.15 mm seat) -> slide 22 mm to window_x -> back to y_clear",
+  "y_clear_why": "46 mm: a carried tool's hooks pass in front of the parked tools"
+ },
+ "stations": {
+  "4w-s": {
+   "name": "4 ports v5 (#22c), halves 7.75 mm apart",
+   "status": "ACTIVE since 2 Dec 2026: Roland moved the left half (ports 1 + 2) 7.75 mm further left; the right half (ports 3 + 4) stayed",
+   "toolchanger_preset": "4w-s",
+   "ports": [
+    {
+     "port": 1,
+     "x": 3.25,
+     "dir": 1,
+     "slides": "right (+X) into the port",
+     "window_x": -18.75
+    },
+    {
+     "port": 2,
+     "x": 60.75,
+     "dir": -1,
+     "slides": "left (-X) into the port",
+     "window_x": 82.75
+    },
+    {
+     "port": 3,
+     "x": 140.5,
+     "dir": 1,
+     "slides": "right (+X) into the port",
+     "window_x": 118.5
+    },
+    {
+     "port": 4,
+     "x": 198.0,
+     "dir": -1,
+     "slides": "left (-X) into the port",
+     "window_x": 220.0
+    }
+   ],
+   "align": "Right half as for '4w-' (port 4 entrance at X 220); left half 7.75 mm further left, leaving a 7.75 mm gap between the halves.",
+   "needs_x": [
+    -18.75,
+    220.0
+   ],
+   "soft_endstops": "port 1's moves go below X 0: M211 S0 for those moves only",
+   "print": "22c_tool_station_4_ports_left_ports_1_2.stl + 22c_tool_station_4_ports_right_ports_3_4.stl"
+  },
+  "4w-": {
+   "name": "4 ports v5 (#22c) bolted 5.5 mm further left",
+   "status": "28 Nov - 2 Dec 2026: port 4's entrance at X 220 (the head can't pass X 220), port 1's at X -11",
+   "toolchanger_preset": "4w-",
+   "ports": [
+    {
+     "port": 1,
+     "x": 11.0,
+     "dir": 1,
+     "slides": "right (+X) into the port",
+     "window_x": -11.0
+    },
+    {
+     "port": 2,
+     "x": 68.5,
+     "dir": -1,
+     "slides": "left (-X) into the port",
+     "window_x": 90.5
+    },
+    {
+     "port": 3,
+     "x": 140.5,
+     "dir": 1,
+     "slides": "right (+X) into the port",
+     "window_x": 118.5
+    },
+    {
+     "port": 4,
+     "x": 198.0,
+     "dir": -1,
+     "slides": "left (-X) into the port",
+     "window_x": 220.0
+    }
+   ],
+   "align": "Whole station 5.5 mm left of the CAD position (#22c): halves still touching.",
+   "needs_x": [
+    -11.0,
+    220.0
+   ],
+   "print": "22c_tool_station_4_ports_left_ports_1_2.stl + 22c_tool_station_4_ports_right_ports_3_4.stl"
+  },
+  "4v6": {
+   "print": "22d_tool_station_4_ports_v6_whole.stl (238.5 mm, one piece) or 22d_..._left_ports_1_2.stl + 22d_..._right_ports_3_4.stl",
+   "name": "4 ports v6, entrances inside (#22d)",
+   "status": "new 28 Nov 2026, recommended: everything inside X 0..220",
+   "toolchanger_preset": "4v6",
+   "ports": [
+    {
+     "port": 1,
+     "x": 5.25,
+     "dir": -1,
+     "slides": "left (-X) into the port",
+     "window_x": 27.25
+    },
+    {
+     "port": 2,
+     "x": 81.25,
+     "dir": 1,
+     "slides": "right (+X) into the port",
+     "window_x": 59.25
+    },
+    {
+     "port": 3,
+     "x": 138.75,
+     "dir": -1,
+     "slides": "left (-X) into the port",
+     "window_x": 160.75
+    },
+    {
+     "port": 4,
+     "x": 214.75,
+     "dir": 1,
+     "slides": "right (+X) into the port",
+     "window_x": 192.75
+    }
+   ],
+   "length_mm": 238.5,
+   "station_x_range": [
+    -9.25,
+    229.25
+   ],
+   "halves_x": {
+    "left (ports 1, 2)": [
+     -9.25,
+     110.0
+    ],
+    "right (ports 3, 4)": [
+     110.0,
+     229.25
+    ]
+   },
+   "bolts_x": [
+    -1.2,
+    98.0,
+    122.0,
+    221.2
+   ],
+   "gaps_parked_mm": {
+    "1-2": 28.0,
+    "2-3": 9.5,
+    "3-4": 28.0
+   },
+   "gap_while_sliding_past_a_neighbour_mm": 6.0,
+   "align": "Tool on the head at X 81.25, Y 0: slide the station (or left half) until the tool drops into port 2's seat; right half on port 3 at X 138.75. Then calibrate every port's X (TOOL_POSITIONS.md)."
+  },
+  "1": {
+   "print": "20d_tool_station_1_port.stl",
+   "name": "1 port (#20d)",
+   "status": "current (v5)",
+   "toolchanger_preset": "1",
+   "ports": [
+    {
+     "port": 1,
+     "x": 47,
+     "dir": 1,
+     "slides": "right (+X) into the port",
+     "window_x": 25.0
+    }
+   ],
+   "length_mm": 52.0,
+   "station_x_range": [
+    9.5,
+    61.5
+   ],
+   "bolts_x": [
+    17.5,
+    53.5
+   ],
+   "align": "Bolt it anywhere along the front extrusion; this is the default spot. Port X = head X with a tool parked in it."
+  },
+  "3": {
+   "print": "22_tool_station_3_ports.stl",
+   "name": "3 ports (#22)",
+   "status": "current (v5)",
+   "toolchanger_preset": "3",
+   "ports": [
+    {
+     "port": 1,
+     "x": 47,
+     "dir": 1,
+     "slides": "right (+X) into the port",
+     "window_x": 25.0
+    },
+    {
+     "port": 2,
+     "x": 121,
+     "dir": 1,
+     "slides": "right (+X) into the port",
+     "window_x": 99.0
+    },
+    {
+     "port": 3,
+     "x": 195,
+     "dir": 1,
+     "slides": "right (+X) into the port",
+     "window_x": 173.0
+    }
+   ],
+   "length_mm": 200.0,
+   "station_x_range": [
+    9.5,
+    209.5
+   ],
+   "bolts_x": [
+    17.5,
+    74.0,
+    148.0,
+    201.5
+   ],
+   "align": "Head at X 47, Y 0 with a tool on: slide the bar until the tool sits in port 1's seat, then tighten."
+  },
+  "4w": {
+   "print": "22c_tool_station_4_ports_left_ports_1_2.stl + 22c_tool_station_4_ports_right_ports_3_4.stl",
+   "name": "4 ports, alternating, 9.5 mm pair gap (#22c)",
+   "status": "current (v5); needs X travel -5.5 ... 225.5: set \"Head reaches X from -5.5 up to 225.5\" (Tools tab, Moves); those swaps switch the soft endstops off (M211 S0) for their moves only",
+   "toolchanger_preset": "4w",
+   "ports": [
+    {
+     "port": 1,
+     "x": 16.5,
+     "dir": 1,
+     "slides": "right (+X) into the port",
+     "window_x": -5.5
+    },
+    {
+     "port": 2,
+     "x": 74,
+     "dir": -1,
+     "slides": "left (-X) into the port",
+     "window_x": 96.0
+    },
+    {
+     "port": 3,
+     "x": 146,
+     "dir": 1,
+     "slides": "right (+X) into the port",
+     "window_x": 124.0
+    },
+    {
+     "port": 4,
+     "x": 203.5,
+     "dir": -1,
+     "slides": "left (-X) into the port",
+     "window_x": 225.5
+    }
+   ],
+   "length_mm": 262.0,
+   "station_x_range": [
+    -21.0,
+    241.0
+   ],
+   "halves_x": {
+    "left (ports 1, 2)": [
+     -21.0,
+     110.0
+    ],
+    "right (ports 3, 4)": [
+     110.0,
+     241.0
+    ]
+   },
+   "bolts_x": [
+    -13.0,
+    98.0,
+    122.0,
+    233.0
+   ],
+   "align": "Align each half on its INNER port (inside the normal 0-220 travel): head at X 74, Y 0 with a tool on -> slide the left half until the tool sits in port 2's seat; head at X 146 -> right half on port 3. Push the halves together and tighten."
+  },
+  "4w+": {
+   "print": "22c_tool_station_4_ports_left_ports_1_2.stl + 22c_tool_station_4_ports_right_ports_3_4.stl",
+   "name": "4 ports v5, 4 mm further in (#22c)",
+   "status": "not active (see \"4w-s\"): active setting since 28 Nov 2026 (Roland: 'make it slide a bit further in')",
+   "toolchanger_preset": "4w+",
+   "slide": 26.0,
+   "ports": [
+    {
+     "port": 1,
+     "x": 20.5,
+     "dir": 1,
+     "slides": "right (+X) into the port",
+     "window_x": -5.5
+    },
+    {
+     "port": 2,
+     "x": 70.0,
+     "dir": -1,
+     "slides": "left (-X) into the port",
+     "window_x": 96.0
+    },
+    {
+     "port": 3,
+     "x": 150.0,
+     "dir": 1,
+     "slides": "right (+X) into the port",
+     "window_x": 124.0
+    },
+    {
+     "port": 4,
+     "x": 199.5,
+     "dir": -1,
+     "slides": "left (-X) into the port",
+     "window_x": 225.5
+    }
+   ],
+   "note": "same station and entrances as #22c, slide 26 instead of 22: each tool ends 4 mm deeper. The pocket end is 0.25 mm past the nominal port in the CAD, so this assumes the station sits ~4 mm off on the printer; if a hook presses on the pocket end, take that port's X back."
+  },
+  "4": {
+   "print": "22b_tool_station_4_ports.stl",
+   "name": "4 ports, alternating, 2 mm pair gap (#22b)",
+   "status": "superseded by #22c on 27 Nov 2026",
+   "toolchanger_preset": "4",
+   "ports": [
+    {
+     "port": 1,
+     "x": 24,
+     "dir": 1,
+     "slides": "right (+X) into the port",
+     "window_x": 2.0
+    },
+    {
+     "port": 2,
+     "x": 74,
+     "dir": -1,
+     "slides": "left (-X) into the port",
+     "window_x": 96.0
+    },
+    {
+     "port": 3,
+     "x": 146,
+     "dir": 1,
+     "slides": "right (+X) into the port",
+     "window_x": 124.0
+    },
+    {
+     "port": 4,
+     "x": 196,
+     "dir": -1,
+     "slides": "left (-X) into the port",
+     "window_x": 218.0
+    }
+   ],
+   "length_mm": 247.0,
+   "station_x_range": [
+    -13.5,
+    233.5
+   ],
+   "align": "Head at X 24, Y 0 with a tool on: slide the bar until the tool sits in port 1, then tighten."
+  }
+ },
+ "tool": {
+  "frame": "19e_spring_pen_swap_frame_2hooks.stl (+ carriage 18d)",
+  "width_x_mm": 48.0,
+  "pen_axis": "same X as the nozzle / brush axis; 2 mm BEHIND the brush axis (towards the back of the printer)",
+  "pen_tip_offset_hint": "the pen offset in Settings was calibrated on 3 Nov with the non-swap pen on the brush axis; if a swap pen draws 2 mm too far forward, set that port's dY to +2 in the Tools tab (or re-calibrate the pen offset with a swap pen)",
+  "holder_frame": "x from the tool axis, y = 0 at the carriage plate face (-y = forward), z from the back plate's bottom edge",
+  "hooks_holder_frame": {
+   "upper": {
+    "x": [
+     -9.0,
+     9.0
+    ],
+    "neck_y": -52.0,
+    "head_y": -56.0,
+    "neck_z": [
+     50.0,
+     58.0
+    ]
+   },
+   "lower": {
+    "x": [
+     -9.0,
+     9.0
+    ],
+    "neck_y": -52.0,
+    "head_y": -56.0,
+    "neck_z": [
+     -0.5,
+     7.5
+    ]
+   }
+  },
+  "pen_axis_holder_frame": {
+   "x": 0.0,
+   "y": -26.5
+  },
+  "front_extrusion_holder_frame": {
+   "inner_face_y": -60.5,
+   "top_z": 14.1,
+   "top_slot_y": -70.5
+  }
+ },
+ "certain": {
+  "slide_mm": 22.0,
+  "entrance": "port X - dir*22; window 21 x 19 mm for an 18 x 16 mm hook + 2 mm lead-in: +-3.5 mm capture in X and Z",
+  "y0_hook_depth_mm": 10.0,
+  "y13_clearance_behind_station_mm": 3.0,
+  "min_y_to_pass_parked_tools": 42.47,
+  "y_clear_margin_mm": 3.53
+ },
+ "to_check_on_the_printer": {
+  "port_x_tolerance_mm": 0.25,
+  "why_x": "seat = hook + 0.25 mm each side; print shrinkage (~0.3 %) can shift the outer ports ~0.5 mm, so calibrate each port's X (TOOL_POSITIONS.md)",
+  "y_dock_tolerance_mm": 0.3,
+  "why_y": "slide path = hook + 0.3 mm front/back; Y 0 alignment (carriage plate 60.5 mm behind the front extrusion's inner face) is from the CAD, not measured",
+  "x_travel": "stock 0..220; #22c needs -5.5..225.5; #22d needs 5.25..214.75"
+ }
+}

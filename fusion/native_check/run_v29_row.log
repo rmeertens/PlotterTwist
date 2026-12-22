@@ -1,0 +1,7 @@
+STARTED
+CHECKS {'row: one body': True, '1 port: one body': True, '4-port row: one body': True, 'row: windows, lead-ins, lips, cavities, stops, bolt holes, tongue': True, '1 port: windows, lead-ins, lips, cavities, stops, bolt holes, tongue': True, '4-port row: windows, lead-ins, lips, cavities, stops, bolt holes, tongue': True, 'row: 200 mm long, ports at [47.0, 121.0, 195.0]': True}
+VOLUMES row 248.44, 1 port 60.97, 4-port row 324.92 cm3
+INTERFERENCE []
+4-port halves (mm long): [131.0, 131.0]
+done; parked at +700 mm x
+RUN OK

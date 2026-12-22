@@ -1,0 +1,10 @@
+OK   one body each
+OK   volumes vs CadQuery (holder +-60, bars / clamps +-3 mm3)
+OK   holder 327.6 x 269
+OK   whole sheet supported (77 points incl. both ends and the new front / back bands)
+OK   clip zones 4.5 thick; overhang free below z 8.6
+OK   side clamps grip the ends and press the paper
+OK   bars press the paper front and back
+volumes mm3: holder 830584.9, bar_f 15390.2, bar_b 15390.2, clamp_l 19891.0, clamp_r 19891.0  (CadQuery holder 830599.1, bar 15390.2, clamp 19891.0)
+CHECKS all OK
+done; shown 300 mm in front of the fixture

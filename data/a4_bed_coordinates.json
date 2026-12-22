@@ -1,0 +1,56 @@
+{
+ "checks": {
+  "plate 235 x 220, max height (mm)": [
+   235.0,
+   220.0,
+   10.0
+  ],
+  "clips fit their notches (overlap mm3)": 0.0,
+  "clip zones 4.5 thick (clips grip the same thickness as the base plate)": 4.5,
+  "paper above the clip jaws by (mm)": 1.0,
+  "A4 fits between the rims, flat inside the side rims (clearance mm)": 0.6,
+  "card module #02 fits on top (overlap mm3, x/y play mm)": [
+   0.0,
+   0.3,
+   0.3
+  ],
+  "clamp bars clear the plate (on paper, overlap mm3)": 0.0,
+  "clamp bar lips 0.3 from the rims, magnets inside the lips": [
+   0.3,
+   217.3
+  ],
+  "clamp bars press the paper (squeeze mm)": 0.15,
+  "magnet pockets clear the clip notches and corners": true,
+  "drawable on A4 (between the bars, plate width) mm": [
+   235.0,
+   197.3
+  ],
+  "fits the Core One bed (250 x 220)": [
+   235.0,
+   220.0
+  ]
+ },
+ "coords": {
+  "layout": "a4_bed: A4 landscape on bed #23 (replaces the base plate), pens only; or the card module #02 + frame #03 on top for A5",
+  "surface_z": 9.1,
+  "paper": {
+   "x0": -31.0,
+   "x1": 266.0,
+   "y0": 7.500000000000017,
+   "y1": 217.50000000000003
+  },
+  "drawable": {
+   "x0": 0.0,
+   "x1": 235.0,
+   "y0": 13.200000000000017,
+   "y1": 210.5
+  },
+  "clamp_bar_top_z": 13.0,
+  "a5_card_module_on_a4_bed": {
+   "card_area_same_xy_as_base_plate": true,
+   "z_offset_vs_base_plate": 6.0,
+   "card_surface_z_card_0.35": 11.35,
+   "frame_top_z": 15.0
+  }
+ }
+}

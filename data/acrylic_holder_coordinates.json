@@ -1,0 +1,61 @@
+{
+ "checks": {
+  "holders identical (right = left turned round)": 0.0,
+  "plate 297 x 210 x 6 fits (overlap mm3; play x / y each side mm)": [
+   0.0,
+   1.0,
+   1.0
+  ],
+  "plate rests on both holders (plastic or a magnet right under it, over and past the bed edge)": 11.0,
+  "plate embedded: 3 mm raised edge along the sides and the front / back ledges, flush with the plate top": 3.0,
+  "middle of the front / back edges open to lift the plate (raised edge ends at x)": [
+   42.0,
+   193.0
+  ],
+  "bed clips fit their notches (mm3)": 0.0,
+  "clips slide in under the shelves (mm3; gap above the jaws mm)": [
+   0.0,
+   0.6
+  ],
+  "clip zones 4.5 thick": 4.5,
+  "glass clips in the bed corners free up to z (mm)": 8.6,
+  "14 magnet slots right at the paper edge (slot centre this far in from the paper edge, mm)": [
+   4.0
+  ],
+  "14 magnet slots 25x8x2, flush under the plate, open on top, >= 0.8 mm plastic below, clear of the clip openings and corner clips": 14,
+  "plate opening = A4 + 1 mm each side (mm)": [
+   299.0,
+   212.0
+  ],
+  "prints flat (mm; <= 250 x 214)": [
+   218.0,
+   77.0,
+   17.0
+  ],
+  "stands on the sheet: wall, ledges, strip and webs reach z 0": 0
+ },
+ "volumes": {
+  "holder": 84500.00458248127
+ },
+ "coords": {
+  "plate_x": [
+   -31.0,
+   266.0
+  ],
+  "plate_y": [
+   3.0,
+   213.0
+  ],
+  "plate_top_z": 17.0,
+  "paper_top_z": 17.1,
+  "drawable_x": [
+   0,
+   235.0
+  ],
+  "drawable_y": [
+   3.0,
+   213.0
+  ],
+  "layout": "acrylic A4 plate holder v6 (#25d x 2): 6 mm A4 acrylic 297 x 210 on two side holders clipped to the bed"
+ }
+}

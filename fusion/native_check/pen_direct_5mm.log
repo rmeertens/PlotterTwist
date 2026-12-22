@@ -1,0 +1,5 @@
+CHECKS {'one body': True, 'bore open at axis': True, 'bore open at r=pen': True, 'wall at bore+0.3': True, 'hex filled': True, 'holes open': True, 'nut slots open': True, 'wall behind nut': True, 'wall between slot and bore': True, 'back of bore solid': True}
+INTERFERENCE (mounted on the dock) []
+bbox (world) [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+pen axis (holder frame) x 0.0 y -28.5; bore 5.30 mm; wall behind nuts 3.70 mm; screw length from the sleeve front to the pen 10.00 mm
+exported 16b_pen_cartridge_5mm_direct.stl

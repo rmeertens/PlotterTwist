@@ -1,0 +1,11 @@
+OK   one body each
+OK   volumes vs CadQuery (tray +-60, covers +-3 mm3)
+OK   tray 313 x 226 x 17.6
+OK   pocket: floor z 11.6, open to z 17.6
+OK   clip zones 4.5 thick, overhang free below z 8.6
+OK   12 floor magnet pockets 2.1 deep, 0.9 mm plastic below
+OK   12 cover magnet pockets right above them
+OK   cover presses all four paper edges
+volumes mm3: tray 709576.3, cover_l 25845.9, cover_r 25845.9  (CadQuery tray 709591.2, cover 25845.9)
+CHECKS all OK
+done; shown 560 mm in front of the fixture

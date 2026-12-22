@@ -1,0 +1,59 @@
+{
+ "checks": {
+  "A4 sheet supported over the whole holder (5 mm grid)": 0,
+  "A4 lies fully on the holder (plastic beyond each short edge, mm)": 15.3,
+  "paper lies between the rims (overlap mm3)": 0.0,
+  "both long edges clamped over the paper's whole width (points 2 mm in, every 1 mm)": 0,
+  "bed clips fit their notches (overlap mm3)": 0.0,
+  "clips slide in from outside under the overhang (overlap with the path mm3; gap above the jaw mm)": [
+   0.0,
+   0.6
+  ],
+  "clip zones 4.5 thick": 4.5,
+  "glass clips in the corners: free up to z (mm)": 8.6,
+  "clamp bars sit on the rims, clear of the lips (overlap mm3)": 0.0,
+  "the 2 bars are identical (back = front turned round)": 0.0,
+  "card module #02 fits on the platform against the back rim (overlap mm3)": 0.0,
+  "holder prints standing on its back edge, turned 41.25 deg (footprint mm, needs <= 250 x 220; height <= 270)": [
+   249.2,
+   219.31,
+   225.0
+  ],
+  "bar prints flat, diagonally (footprint mm)": [
+   239.1,
+   212.9
+  ],
+  "drawable (between the bars, bed width) mm": [
+   235.0,
+   195.6
+  ]
+ },
+ "coords": {
+  "layout": "a4_holder v7 (#24): one-piece A4 holder 327.6 x 225; A4 landscape fully on it; 2 clamp bars 305.6",
+  "x_origin": "bed's left edge",
+  "y_origin": "front edge of the holder",
+  "surface_z": 12.1,
+  "paper": {
+   "x0": -31.0,
+   "x1": 266.0,
+   "y0": 7.5,
+   "y1": 217.5
+  },
+  "drawable": {
+   "x0": 0.0,
+   "x1": 235.0,
+   "y0": 14.7,
+   "y1": 210.3
+  },
+  "bar_top_z": 16.0,
+  "a5_card_module": {
+   "y0": 53.0,
+   "y1": 217.5,
+   "card_surface_z": 14.35
+  }
+ },
+ "volumes": {
+  "holder": 701747.6968624444,
+  "bar": 15455.19824058903
+ }
+}

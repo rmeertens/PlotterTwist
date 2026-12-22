@@ -1,0 +1,11 @@
+OK   one body each
+OK   plate 235 x 220, top of rims z 10
+OK   volumes vs CadQuery (plate +-60, bars +-5 mm3)
+OK   clip zones 4.5 thick
+OK   paper platform z 9 between the rims, solid below
+OK   corners cut
+OK   magnet pockets open
+OK   bars press the paper (lip below z 9.1)
+volumes mm3: plate 458856.1 (CadQuery 458876), front_bar 9240.8 (CadQuery 9241), back_bar 7196.4 (CadQuery 7196)
+CHECKS all OK
+done; shown 260 mm in front of the fixture

@@ -1,0 +1,20 @@
+removed Acrylic A4 plate holder (no inner walls)
+OK   one body each, holders identical
+OK   volume vs CadQuery (+-15 mm3: label font)
+OK   holder 84 x 240 x 17
+OK   8 magnet slots 2.1 deep, open on top, 0.9 mm below
+OK   plate rests on both (strip, ledge, webs)
+OK   plate free (1 mm play)
+OK   open: nothing within 2.9 mm of the plate edge
+OK   plate top flush with the rim (z 17)
+OK   front/back rims tied to the bed strip by posts
+OK   clip zones 4.5 thick, way in open under the wall
+OK   glass corners free to z 8.6
+OK   stands on the sheet (z 0)
+OK   14 rim magnet slots flush with the rim top, 1.2 mm+ below
+OK   rim 14 mm, flush with the plate top, sides + 70 mm front/back
+OK   6 strips: volumes as CadQuery, on the rim, 6 mm over the paper
+OK   strip magnet slots right over the 14 rim magnets
+volumes mm3: left 86868.8 right 86868.8 (CadQuery 86870.7)
+CHECKS all OK
+exported 25d_acrylic_a4_plate_holder_print_2x.stl (left holder, as it sits on the bed: print flat as exported)

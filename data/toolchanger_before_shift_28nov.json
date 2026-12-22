@@ -1,0 +1,55 @@
+{
+  "station": "4w+",
+  "y_clear": 70.0,
+  "y_dock": 0.0,
+  "y_slow": 13.0,
+  "slide": 26.0,
+  "safe_z": 50.0,
+  "approach_f": 600,
+  "slide_f": 900,
+  "dwell_ms": 300,
+  "home_before_park": false,
+  "home_before_pick": false,
+  "home_after_pick": false,
+  "x_min": -5.5,
+  "x_max": 225.5,
+  "ports": [
+    {
+      "x": 20.5,
+      "dir": 1,
+      "colour": "#002aff",
+      "name": "yellow",
+      "dx": 0.0,
+      "dy": 0.0,
+      "dz": 0.0
+    },
+    {
+      "x": 70.0,
+      "dir": -1,
+      "colour": "#1eff00",
+      "name": "red",
+      "dx": 0.0,
+      "dy": 0.0,
+      "dz": 0.0
+    },
+    {
+      "x": 145.0,
+      "dir": 1,
+      "colour": "#ff1414",
+      "name": "green",
+      "dx": 0.0,
+      "dy": 0.0,
+      "dz": 0.0
+    },
+    {
+      "x": 199.5,
+      "dir": -1,
+      "colour": "#000000",
+      "name": "black",
+      "dx": 0.0,
+      "dy": 0.0,
+      "dz": 0.0
+    }
+  ],
+  "_note": "Tool changer settings, see gcode/toolchanger.py. Set in the control panel's Tools tab."
+}

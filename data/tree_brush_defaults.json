@@ -1,0 +1,16 @@
+{
+  "SHIFT_X": -11.5,
+  "TAIL_TIP": 16.0,
+  "PITCH": 2.9,
+  "CENTRE_OVERLAP": 0.5,
+  "SKIP_CHANCE": 0.45,
+  "SEED": 65737,
+  "PRESS": -0.4,
+  "LIFT": 4.0,
+  "HOLD_TOP": 0.0,
+  "TOUCH_LEN_TOP": 0.0,
+  "TOUCH_LEN": 0.0,
+  "TOUCH_FROM": 8.0,
+  "STROKE_F": 2800,
+  "SHOW_START": false
+}

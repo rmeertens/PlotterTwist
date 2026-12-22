@@ -1,0 +1,99 @@
+{
+  "by_colour": true,
+  "pen_mode": "auto",
+  "sort": false,
+  "margin": 0,
+  "size": 100.0,
+  "rotate": 0,
+  "shift_x": 0.0,
+  "shift_y": 0.0,
+  "drag": 0,
+  "min_line": 0,
+  "pens": {
+    "#000000": {
+      "colour": "#000000",
+      "name": "Black",
+      "tool": "4"
+    },
+    "#0000ff": {
+      "colour": "#0000ff",
+      "name": "Blue",
+      "tool": "1"
+    },
+    "#00a000": {
+      "colour": "#00a000",
+      "name": "Green",
+      "tool": "2"
+    },
+    "#ff0000": {
+      "colour": "#ff0000",
+      "name": "Red",
+      "tool": "3"
+    },
+    "#010101": {
+      "colour": "#000000",
+      "name": "Black",
+      "tool": "4",
+      "pass": 2
+    },
+    "#0101fe": {
+      "colour": "#0000ff",
+      "name": "Blue",
+      "tool": "1",
+      "pass": 2
+    },
+    "#019f01": {
+      "colour": "#00a000",
+      "name": "Green",
+      "tool": "2",
+      "pass": 2
+    },
+    "#fe0101": {
+      "colour": "#ff0000",
+      "name": "Red",
+      "tool": "3",
+      "pass": 2
+    },
+    "#020202": {
+      "colour": "#000000",
+      "name": "Black",
+      "tool": "4",
+      "pass": 3
+    },
+    "#0202fd": {
+      "colour": "#0000ff",
+      "name": "Blue",
+      "tool": "1",
+      "pass": 3
+    },
+    "#029e02": {
+      "colour": "#00a000",
+      "name": "Green",
+      "tool": "2",
+      "pass": 3
+    },
+    "#fd0202": {
+      "colour": "#ff0000",
+      "name": "Red",
+      "tool": "3",
+      "pass": 3
+    }
+  },
+  "order": [
+    "#000000",
+    "#0000ff",
+    "#00a000",
+    "#ff0000",
+    "#010101",
+    "#0101fe",
+    "#019f01",
+    "#fe0101",
+    "#020202",
+    "#0202fd",
+    "#029e02",
+    "#fd0202"
+  ],
+  "speed": 100,
+  "home_pause": true,
+  "_note": "Calibration card (gcode/calibration_card.py). Keep margin 0, size 100 %, rotate 0, shift 0: the drawing must come out at scale 1.0000. Keep sort off: the backlash combs rely on the drawing order. \"pass\" keeps each tool's passes 2 and 3 apart, so every tool is picked up three times."
+}

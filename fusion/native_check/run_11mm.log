@@ -1,0 +1,6 @@
+61517a23eecc249012d5d9aa93c7269a
+===== Spring pen cartridge 11 mm (straight)
+CHECKS {'frame one body': True, 'carriage one body': True, 'pin covers both clamp screws': True, 'spine solid behind the pen': True, 'pin hole open in shelf / arm': True, 'shelf floor under pin': True, 'bolt pocket open': True, 'notch filled': True, 'nothing outside the plate width': True, 'frame bottom / top flush with the plate (z 4 / 58)': True, 'cone: open at the bearing top, solid outside it 1 mm up, 4 mm hole stays open': True, 'pin clamp holes open': True, 'pin nut slots open to the side, wall to the pin hole': True, 'shelf / arm plastic around the nut slots': True, 'pen bore open': True, 'bearing pocket open from below, shoulder above': True, 'bearing + pen clamp holes open': True, 'bearing nut slots open to the side, wall to the pocket': True, 'pen nut slots open to the right': True, 'spring floor solid': True, 'bumps': True, 'closed wall behind the pen bore (not with PEN_DY: then it opens through the back)': True, 'pen channel open above the arms': True, 'back wall: recess open behind the carriage, solid above / below it': True}
+VOLUMES frame 22476.03 carriage 13091.28 mm3
+INTERFERENCE []
+done; parked at +230 mm x

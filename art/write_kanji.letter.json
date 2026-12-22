@@ -1,0 +1,17 @@
+{
+  "text": "Make sure to practice kanji every day\n\n \u9280\u3000\u75c5\u3000\u9662\u3000\u9928\u3000\u85ac\u3000\u99c5\u3000\u904b\u3000\u8ee2\u3000\u8a66\u3000\u9a13\n\n\ud83c\udf84 \ud83e\udd8a \ud83d\ude0e \ud83d\ude48\n\n\n",
+  "font": "HersheyScriptMed",
+  "size": 8.4,
+  "spacing": 112.0,
+  "letter_space": 0.0,
+  "word_space": 100.0,
+  "align": "left",
+  "valign": "top",
+  "margin": 6.0,
+  "slant": 0.0,
+  "wobble": 0.0,
+  "seed": 1,
+  "fit": true,
+  "indent": 0.0,
+  "_note": "Handwritten letter: text and options (control panel Letter tab / gcode/letter.py). The SVG next to it is made from this."
+}

@@ -1,0 +1,12 @@
+OK   one body each
+OK   volumes vs CadQuery (middle +-60, ends / covers +-3 mm3)
+OK   middle 235 x 214 x 17.6 (prints flat)
+OK   pocket: floor z 11.6, open to z 17.6
+OK   ledges z 8.6 with pegs; tongues on them
+OK   clip zones 4.5 thick, end pieces free below z 8.6
+OK   12 floor magnet pockets 2.1 deep, 0.9 mm plastic below
+OK   12 cover magnet pockets right above them
+OK   cover presses all four paper edges
+volumes mm3: middle 548284.5, end_l 51872.1, end_r 51872.1, cover_l 20219.1, cover_r 20219.1  (CadQuery {'middle': 548289.1, 'end': 51872.1, 'cover': 20219.1})
+CHECKS all OK
+done; shown 560 mm in front of the fixture
