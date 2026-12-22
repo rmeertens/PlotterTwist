@@ -4,7 +4,7 @@ name: Website
 on:
   push:
     branches: [main]
-    paths: [site/**, images/manual/**, .github/workflows/website.yml]
+    paths: [site/**, images/manual/**, prints/*.stl, .github/workflows/website.yml]
   workflow_dispatch:
 permissions:
   contents: read
@@ -20,7 +20,7 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
-      - run: mkdir -p site/manual && cp images/manual/PlotterTwist_build_manual.pdf images/manual/PlotterTwist_build_manual_3D.html site/manual/
+      - run: mkdir -p site/manual site/stl && cp prints/*.stl site/stl/ && cp images/manual/PlotterTwist_build_manual.pdf images/manual/PlotterTwist_build_manual_3D.html site/manual/
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
