@@ -37,6 +37,9 @@ aside p{overflow-wrap:anywhere}
 .list{list-style:none;padding:0;display:grid;gap:26px;counter-reset:l;max-width:1040px}.list li{border-top:2px solid var(--ink);padding-top:16px;font-size:27px}.list b{display:block;font-size:31px;margin-bottom:4px}
 .k-cover{display:block;padding:0}.k-cover .head{position:absolute;left:56px;top:48px;z-index:1;display:block;max-width:640px}.k-cover h2{font-size:112px;line-height:.95;letter-spacing:-.035em}.k-cover p{font-size:32px;max-width:15em;line-height:1.25;margin-top:18px}.k-cover .stage{position:absolute;inset:0}
 /* the printed pages and pictures: A4 landscape */
+body.print .k-choose .body{gap:9px}body.print .ask{padding-top:9px}body.print .ask h3{font-size:22px}body.print .ask .q p{font-size:17px;margin-top:3px;line-height:1.25}body.print .k-choose .head p{margin-top:4px}body.print .k-choose .foot{font-size:20px}body.print .opt{font-size:17px;line-height:1.22;grid-template-columns:170px minmax(0,1fr)}body.print .n3 .opt{grid-template-columns:100px minmax(0,1fr)}body.print .opt .pic{height:98px}body.print .opt b{font-size:21px;margin-bottom:1px}body.print .opt .f{margin-top:1px}
+body.print .shop{font-size:19px;line-height:1.2}body.print .shop>*{padding:4px 14px 4px 0;min-height:56px}body.print .shop .h{min-height:0}body.print .shop .cell canvas{height:46px}
+body.print .k-prints .body{gap:12px}body.print .k-prints .groups{gap:10px 30px}body.print .k-prints .group{padding-top:6px}body.print .k-prints .row .cell canvas{height:84px}body.print .k-prints .body>p{font-size:20px;line-height:1.3}
 body.print .page{width:1480px;height:1046px;overflow:hidden;break-after:page}
 @page{size:1480px 1046px;margin:0}
 /* on screen */
@@ -60,15 +63,18 @@ body.live .list li{font-size:21px}body.live .list b{font-size:23px}
 </style></head><body>
 <main id="m"><p style="padding:40px">Loading the 3D model…</p></main>
 <script type="module">
-import {load, View} from './draw.js'; import {PAGES, SHOP, FILES, hwName, TAG, stepNo, ranges, resolve, forW, tagOf} from './pages.js';
+import {load, View} from './draw.js'; import {PAGES, SHOP, FILES, hwName, TAG, stepNo, ranges, resolve, forW, tagOf, KEYS} from './pages.js';
 const Q = new URLSearchParams(location.search), print = Q.has('print'), M = document.getElementById('m'), $ = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; };
 const code = s => s.replace(/`([^`]+)`/g, '<code>$1</code>'); let views = [];
 // the choices: nothing picked in a row means everything in that row
 const sel = new Set(), any = (...k) => k.some(x => sel.has(x));
 const tool = k => !any('fixed', 'brush', 'spring') || sel.has(k);
-const wanted = f => !f || { a5: !any('a5', 'a4') || sel.has('a5'), a4: !any('a5', 'a4') || sel.has('a4'), brush: sel.has('brush') || !any('fixed', 'brush', 'spring') && (!any('a5', 'a4') || sel.has('a5')),
-  fixed: tool('fixed'), spring: tool('spring'), auto: tool('spring') && (!any('hand', 'auto') || sel.has('auto')) }[f];
-const world = () => { const W = {print, need: true, hand: print || !any('hand', 'auto') || sel.has('hand')}; for (const k of ['a5', 'a4', 'fixed', 'brush', 'spring', 'auto']) W[k] = print || !!wanted(k); W.tools = W.fixed + W.brush + W.spring; W.sizes = W.a5 + W.a4; return W; };
+const brush = () => sel.has('brush') || !any('fixed', 'brush', 'spring') && (!any('a5', 'a4') || sel.has('a5')), paint = k => brush() && (!any('pal', 'jars', 'none') || sel.has(k));
+// the A5 bed parts: what was picked, or else what fits: split for the Ender 5 itself, one piece for a bigger second printer
+const bed = (k, no, yes) => (!any('a5', 'a4') || sel.has('a5')) && (any('whole', 'split') ? sel.has(k) : !sel.has(no) || sel.has(yes));
+const wanted = f => !f || { a5: !any('a5', 'a4') || sel.has('a5'), a4: !any('a5', 'a4') || sel.has('a4'), brush: brush(),
+  fixed: tool('fixed'), spring: tool('spring'), pal: paint('pal'), jars: paint('jars'), none: paint('none'), one: !any('one', 'two') || sel.has('one'), two: !any('one', 'two') || sel.has('two'), whole: bed('whole', 'one', 'two'), split: bed('split', 'two', 'one'), auto: tool('spring') && (!any('hand', 'auto') || sel.has('auto')) }[f];
+const world = () => { const W = {print, need: true, hand: print || !any('hand', 'auto') || sel.has('hand')}; for (const k of KEYS.filter(k => k !== 'hand')) W[k] = print || !!wanted(k); W.tools = W.fixed + W.brush + W.spring; W.sizes = W.a5 + W.a4; W.paints = W.pal + W.jars + W.none; return W; };
 const small = (f, W) => { const t = tagOf(f, W); return t ? `<em class="tag s">${t}</em>` : ''; }; // which choice this line belongs to
 const lines = (x, c, W) => (Array.isArray(x) ? x : x ? [['', x]] : []).filter(([f]) => forW(f, W)).map(([f, t]) => $('p', c, small(f, W) + t));
 let pick = () => {};
@@ -86,18 +92,18 @@ function view(box, o, small) {
   return v;
 }
 function thumb(box, src, o = {}) { return view(box, {src, az: 30, el: 24, plain: true, noguides: 1, line: .9, ...o}, true); }
-const HWV = {mag6: {el: 40}, mag12: {el: 40}, magbar: {el: 40}, pin0: {az: 0, el: 0}, bearing0: {el: 25}, coil0: {el: 10}, m3x10: {el: 12}, m3x8: {el: 12}, g3x5: {el: 25}, g3x8: {el: 25}, nut3: {az: 20, el: 40}, nut5: {el: 40}, m5x20: {el: 12}};
-const SCALE = {mag6: 13, mag12: 17, magbar: 30, pin0: 52, bearing0: 14, coil0: 20, m3x10: 16, m3x8: 16, g3x5: 14, g3x8: 14, nut3: 13, nut5: 15, m5x20: 28};
+const HWV = {jar: {el: 14}, mag6: {el: 40}, mag12: {el: 40}, magbar: {el: 40}, pin0: {az: 0, el: 0}, bearing0: {el: 25}, coil0: {el: 10}, m3x10: {el: 12}, m3x8: {el: 12}, g3x5: {el: 25}, g3x8: {el: 25}, nut3: {az: 20, el: 40}, nut5: {el: 40}, m5x20: {el: 12}};
+const SCALE = {jar: 62, mag6: 13, mag12: 17, magbar: 30, pin0: 52, bearing0: 14, coil0: 20, m3x10: 16, m3x8: 16, g3x5: 14, g3x8: 14, nut3: 13, nut5: 15, m5x20: 28};
 function hw(box, k) { const v = thumb(box, 'hw_' + k, HWV[k]); const r = SCALE[k] / 2; v.half.set(r, r, r); return v; }
 
 function build(p0) {
   const W = world(), p = resolve(p0, W);
-  const e = $('section', 'page k-' + (p.kind || 'step')); e.id = p.id; const h = $('div', 'head' + (p.n ? '' : ' plain')); if (p.n) h.append($('div', 'num', p.n)); const t = $('div'); t.append($('h2', '', p.title + (p.n ? ` <span class="tag${p.for ? '' : ' all'}">${TAG[p.for || '']}</span>` : '')), $('p', '', !print && p.live || p.text)); h.append(t); e.append(h);
+  const e = $('section', 'page k-' + (p.kind || 'step')); e.id = p.id; const h = $('div', 'head' + (p.n ? '' : ' plain')); if (p.n) h.append($('div', 'num', p.n)); const t = $('div'); t.append($('h2', '', p.title + (p.n || p.for ? ` <span class="tag${p.for ? '' : ' all'}">${TAG[p.for || '']}</span>` : '')), $('p', '', !print && p.live || p.text)); h.append(t); e.append(h);
   const todo = [];
-  if (p.kind === 'grid' || p.kind === 'prints') { const b = $('div', 'body'); e.append(b); const cell = ([k, q, s], prints) => { const c = $('div', 'cell'); todo.push(() => { if (prints) { const v = thumb(c, 'print_' + k, {az: 32, el: 36, tint: {part: '#ffc933'}}); } else hw(c, k); c.append($('b', '', q + '×' + (prints ? ' &nbsp;' + k : '')), $('span', '', prints ? (s || '') : hwName(k) + (s ? '<br>' + s : ''))); if (prints) c.append($('span', 'f', FILES[k].replaceAll('_', '_<wbr>'))); }); return c; };
+  if (p.kind === 'grid' || p.kind === 'prints') { const b = $('div', 'body'); e.append(b); const cell = ([k, q, s], prints) => { const c = $('div', 'cell'); todo.push(() => { if (prints) { const v = thumb(c, 'print_' + k.split(' ')[0], {az: 32, el: 36, tint: {part: '#ffc933'}}); } else hw(c, k); c.append($('b', '', q + '×' + (prints ? ' &nbsp;' + k.split(' ')[0] : '')), $('span', '', prints ? (s || '') : hwName(k) + (s ? '<br>' + s : ''))); if (prints) c.append($('span', 'f', FILES[k].replaceAll('_', '_<wbr>'))); }); return c; };
     const gs = $('div', 'groups'); gs.style.gridTemplateColumns = `repeat(${p.cols},minmax(0,1fr))`; b.append(gs);
     p.more.filter(m => wanted(m.for)).forEach(m => { const q = $('div', 'group'); q.style.gridColumn = 'span ' + m.span; q.append($('h3', '', m.head)); const r = $('div', 'row'); m.cells.forEach(x => r.append(cell(x, p.kind === 'prints'))); q.append(r); gs.append(q); });
-    b.append($('p', '', p.foot)); }
+    b.append(...lines(p.foot, '', W)); }
   else if (p.kind === 'shop') { const b = $('div', 'body'), t = $('div', 'shop'); e.append(b); b.append(t);
     for (const h of ['', 'Part', 'You need', 'Amazon UK', 'Amazon US']) t.append($('b', 'h', h));
     const link = o => `<a href="${o.url}" target="_blank" rel="noopener">${o.name}</a>${o.note ? `<small>${o.note}</small>` : ''}`;
@@ -107,13 +113,13 @@ function build(p0) {
   else if (p.kind === 'choose') { const b = $('div', 'body'); e.append(b);
     for (const r of p.rows) { const w = $('div', 'ask n' + r.opts.length); b.append(w); w.append($('div', 'q', `<h3>${r.q}</h3><p>${r.note}</p>`));
       for (const o of r.opts) { const c = $(print ? 'div' : 'button', 'opt'); if (!print) { c.setAttribute('aria-pressed', sel.has(o.k)); c.onclick = () => pick(o.k); } const pic = $('div', 'pic');
-        c.append(pic, $('div', '', `<b>${o.name}</b><span>${o.text}</span><span class="f">Print: ${o.print}</span><span class="f">${o.steps ? (o.steps.length > 1 ? 'Steps ' : 'Step ') + ranges(o.steps) : 'No extra steps'}</span>`)); w.append(c);
+        c.append(pic, $('div', '', `<b>${o.name}</b><span>${o.text}</span><span class="f">Print${['one', 'two'].includes(o.k) ? '' : ':'} ${o.print}</span><span class="f">${['one', 'two'].includes(o.k) ? '' : o.k === 'split' ? 'Glue them before step ' + stepNo('magnets-bed') : o.steps ? (o.steps.length > 1 ? 'Steps ' : 'Step ') + ranges(o.steps) : 'No extra steps'}</span>`)); w.append(c);
         todo.push(() => view(pic, {plain: true, noguides: 1, line: .9, ...o.view}, true)); } }
     b.append($('p', 'foot', `<b>Everyone</b> also does steps ${ranges(PAGES.filter(x => x.n && !x.for).map(x => x.id))}.`)); }
   else if (p.kind === 'cols') { const b = $('div', 'body'), g = $('div', 'cols'); b.append(g); e.append(b);
     for (const c of p.cols.filter(c => wanted(c.for))) { const d = $('div', 'col'), pic = $('div', 'pic'); d.append(pic, $('h3', '', c.name), $('b', '', c.big), $('p', '', c.text)); g.append(d);
       todo.push(() => { const v = view(pic, {az: 36, el: 14, pad: 1.08, explode: 0, plain: true, ...c.view}); v.big = true; }); } }
-  else if (p.kind === 'list') { const b = $('div', 'body'); const l = $('ol', 'list'); p.list.forEach(([a, c]) => l.append($('li', '', `<b>${a}</b>${code(c)}`))); b.append(l); if (p.warn) b.append($('p', 'warn', p.warn)); e.append(b); }
+  else if (p.kind === 'list') { const b = $('div', 'body'); const l = $('ol', 'list'); p.list.forEach(([a, c]) => l.append($('li', '', `<b>${a}</b>${code(c)}`))); b.append(l); b.append(...lines(p.warn, 'warn', W)); e.append(b); }
   else { const s = $('div', 'stage'); e.append(s); const warn = lines(p.warn, 'warn', W), note = lines(p.note, 'note', W), need = (p.need || []).filter(r => forW(r[2], W)), wide = p.kind !== 'cover' && !(need.length || warn.length || note.length); if (wide) s.style.gridColumn = '1/-1';
     todo.push(() => { const vs = p.views.map(o => { const b = $('div', 'view' + (o.inset ? ' inset' : '') + (o.box[0] + o.box[2] > 101 ? ' side' : '')); const [x, y, w, h] = o.box; Object.assign(b.style, {left: x + '%', top: y + '%', width: w + '%', height: h + '%'}); s.append(b); const v = view(b, o); v.big = !o.inset; return v; });
       p.views.forEach((o, i) => { if (o.like != null) { vs[i].half = vs[o.like].half.clone(); } }); });
@@ -129,15 +135,19 @@ if (print) {
   const S = nav.querySelector('#s'), X = nav.querySelector('#x'), B = nav.querySelector('#b'), N = nav.querySelector('#n'); let i = 0;
   const list = () => S.replaceChildren(...PAGES.flatMap((p, k) => wanted(p.for) ? [new Option((p.n ? p.n + '. ' : '') + resolve(p.title, world()), k)] : [])); list();
   const bar = $('div'); bar.id = 'setup'; document.body.prepend(bar); // the choices also stand in the address, so a link or a reload keeps them
-  const setup = () => { bar.innerHTML = `<span>${sel.size ? 'Your setup: ' + ['a5', 'a4', 'fixed', 'brush', 'spring', 'hand', 'auto'].filter(k => sel.has(k)).map(k => k === 'hand' ? 'by hand' : TAG[k]).join(', ') : 'You see every setup'}</span><button>${sel.size ? 'Change' : 'Choose yours'}</button>`; bar.lastChild.onclick = () => show(PAGES.findIndex(p => p.id === 'choose')); };
+  const setup = () => { bar.innerHTML = `<span>${sel.size ? 'Your setup: ' + KEYS.filter(k => sel.has(k)).map(k => k === 'hand' ? 'by hand' : k === 'one' ? 'printed on the Ender 5' : k === 'two' ? 'printed on a second printer' : k === 'none' ? 'no paint tray' : k === 'whole' ? 'bed parts in one piece' : k === 'split' ? 'split bed parts' : TAG[k]).join(', ') : 'You see every setup'}</span><button>${sel.size ? 'Change' : 'Choose yours'}</button>`; bar.lastChild.onclick = () => show(PAGES.findIndex(p => p.id === 'choose')); };
   const read = () => { let [id, c = ''] = location.hash.slice(1).split(';'); if (id.startsWith('setup=')) [id, c] = ['hardware', id.slice(6)]; // #setup=a5,fixed or #dock;a5,fixed
-     sel.clear(); c.split(',').forEach(k => ['a5', 'a4', 'fixed', 'brush', 'spring', 'hand', 'auto'].includes(k) && sel.add(k)); if (sel.has('auto') && any('fixed', 'brush')) sel.add('spring'); if (sel.has('brush') && sel.has('a4')) sel.add('a5');
+     sel.clear(); c.split(',').forEach(k => KEYS.includes(k) && sel.add(k)); if (any('pal', 'jars', 'none') && any('fixed', 'spring', 'a4', 'auto')) sel.add('brush'); if (sel.has('auto') && any('fixed', 'brush')) sel.add('spring'); if (sel.has('brush') && sel.has('a4')) sel.add('a5');
     list(); setup(); let k = Math.max(0, PAGES.findIndex(p => p.id === id)); while (PAGES[k] && !wanted(PAGES[k].for)) k++; show(k); }; addEventListener('hashchange', read);
   const next = d => { let k = i + d; while (PAGES[k] && !wanted(PAGES[k].for)) k += d; return PAGES[k] ? k : i; };
-  pick = k => { sel.has(k) ? sel.delete(k) : sel.add(k); if (k === 'brush' && sel.has(k) && sel.has('a4')) sel.add('a5'); // a brush needs the A5 bed
+  pick = key => { let k = key; sel.has(k) ? sel.delete(k) : sel.add(k); if (['whole', 'split'].includes(k) && sel.has(k) && sel.has('a4')) sel.add('a5');
+    if (['pal', 'jars', 'none'].includes(k) && sel.has(k)) { sel.add('brush'); k = 'brush'; } // paint is for a brush
+    if (k === 'brush' && sel.has(k) && sel.has('a4')) sel.add('a5'); // a brush needs the A5 bed
     if (k === 'auto' && sel.has(k) && any('fixed', 'brush')) sel.add('spring'); if (k === 'spring' && !sel.has(k)) sel.delete('auto'); // the station needs spring pens
     if (k === 'a5' && !sel.has(k) && sel.has('a4')) sel.delete('brush'); if (k === 'a4' && sel.has('brush')) sel.add('a5');
-    list(); setup(); const y = scrollY; show(i); scrollTo(0, y); [...M.querySelectorAll('.opt')][['a5', 'a4', 'fixed', 'brush', 'spring', 'hand', 'auto'].indexOf(k)].focus({preventScroll: true}); };
+    if (!sel.has('a5') && sel.has('a4')) ['whole', 'split'].forEach(x => sel.delete(x));
+    if (!wanted('brush') || any('fixed', 'spring') && !sel.has('brush')) ['pal', 'jars', 'none'].forEach(x => sel.delete(x));
+    list(); setup(); const y = scrollY; show(i); scrollTo(0, y); [...M.querySelectorAll('.opt')][KEYS.indexOf(key)].focus({preventScroll: true}); };
   let raf; const draw = (fast) => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { views.forEach(v => v.render(fast ? 1 : 2)); }); };
   const show = k => { i = Math.max(0, Math.min(PAGES.length - 1, k)); views = []; const p = PAGES[i], [e, go] = build(p); M.replaceChildren(e); go(); draw(); S.value = i; B.disabled = !i; N.disabled = next(1) === i; X.value = 0;
     X.parentElement.style.visibility = views.some(v => v.big && v.items.some(m => m.add_)) ? '' : 'hidden'; history.replaceState(null, '', '#' + p.id + (sel.size ? ';' + [...sel].join(',') : '')); bar.hidden = p.id === 'choose' || p.id === 'cover'; scrollTo(0, 0); document.title = (p.n ? p.n + '. ' : '') + resolve(p.title, world()) + ' | PlotterTwist';

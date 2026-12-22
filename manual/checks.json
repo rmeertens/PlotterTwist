@@ -86,6 +86,456 @@
   },
   {
    "ok": true,
+   "step": "split",
+   "check": "#01: the pieces together are the one-piece part, minus the glue gap",
+   "part_kept": 0.9975
+  },
+  {
+   "ok": true,
+   "step": "split",
+   "check": "#01a: cannot be pulled out towards (1, 0, 0)",
+   "held_by_mm3": 321.3
+  },
+  {
+   "ok": true,
+   "step": "split",
+   "check": "#01b: cannot be pulled out towards (1, 0, 0)",
+   "held_by_mm3": 59.3
+  },
+  {
+   "ok": true,
+   "step": "split",
+   "check": "#01c: cannot be pulled out towards (1, 0, 0)",
+   "held_by_mm3": 336.9
+  },
+  {
+   "ok": true,
+   "step": "split",
+   "check": "#01d: cannot be pulled out towards (1, 0, 0)",
+   "held_by_mm3": 40.7
+  },
+  {
+   "ok": true,
+   "step": "split",
+   "check": "#01a: cannot be pulled out towards (-1, 0, 0)",
+   "held_by_mm3": 40.7
+  },
+  {
+   "ok": true,
+   "step": "split",
+   "check": "#01b: cannot be pulled out towards (-1, 0, 0)",
+   "held_by_mm3": 339.8
+  },
+  {
+   "ok": true,
+   "step": "split",
+   "check": "#01c: cannot be pulled out towards (-1, 0, 0)",
+   "held_by_mm3": 59.3
+  },
+  {
+   "ok": true,
+   "step": "split",
+   "check": "#01d: cannot be pulled out towards (-1, 0, 0)",
+   "held_by_mm3": 318.4
+  },
+  {
+   "ok": true,
+   "step": "split",
+   "check": "#01a: cannot be pulled out towards (0, 1, 0)",
+   "held_by_mm3": 295.0
+  },
+  {
+   "ok": true,
+   "step": "split",
+   "check": "#01b: cannot be pulled out towards (0, 1, 0)",
+   "held_by_mm3": 385.9
+  },
+  {
+   "ok": true,
+   "step": "split",
+   "check": "#01c: cannot be pulled out towards (0, 1, 0)",
+   "held_by_mm3": 42.5
+  },
+  {
+   "ok": true,
+   "step": "split",
+   "check": "#01d: cannot be pulled out towards (0, 1, 0)",
+   "held_by_mm3": 40.7
+  },
+  {
+   "ok": true,
+   "step": "split",
+   "check": "#01a: cannot be pulled out towards (0, -1, 0)",
+   "held_by_mm3": 40.7
+  },
+  {
+   "ok": true,
+   "step": "split",
+   "check": "#01b: cannot be pulled out towards (0, -1, 0)",
+   "held_by_mm3": 42.5
+  },
+  {
+   "ok": true,
+   "step": "split",
+   "check": "#01c: cannot be pulled out towards (0, -1, 0)",
+   "held_by_mm3": 397.9
+  },
+  {
+   "ok": true,
+   "step": "split",
+   "check": "#01d: cannot be pulled out towards (0, -1, 0)",
+   "held_by_mm3": 283.0
+  },
+  {
+   "ok": true,
+   "step": "split",
+   "check": "#01: magnet bm0 sits in one piece, away from the seams"
+  },
+  {
+   "ok": true,
+   "step": "split",
+   "check": "#01: magnet bm1 sits in one piece, away from the seams"
+  },
+  {
+   "ok": true,
+   "step": "split",
+   "check": "#01: magnet bm2 sits in one piece, away from the seams"
+  },
+  {
+   "ok": true,
+   "step": "split",
+   "check": "#01: magnet bm3 sits in one piece, away from the seams"
+  },
+  {
+   "ok": true,
+   "step": "split",
+   "check": "#01: magnet bm4 sits in one piece, away from the seams"
+  },
+  {
+   "ok": true,
+   "step": "split",
+   "check": "#01: magnet bm5 sits in one piece, away from the seams"
+  },
+  {
+   "ok": true,
+   "step": "split",
+   "check": "#01: magnet bm6 sits in one piece, away from the seams"
+  },
+  {
+   "ok": true,
+   "step": "split",
+   "check": "#02: the pieces together are the one-piece part, minus the glue gap",
+   "part_kept": 0.9986
+  },
+  {
+   "ok": true,
+   "step": "split",
+   "check": "#02a: cannot be pulled out towards (1, 0, 0)",
+   "held_by_mm3": 300.1
+  },
+  {
+   "ok": true,
+   "step": "split",
+   "check": "#02b: cannot be pulled out towards (1, 0, 0)",
+   "held_by_mm3": 6.0
+  },
+  {
+   "ok": true,
+   "step": "split",
+   "check": "#02a: cannot be pulled out towards (-1, 0, 0)",
+   "held_by_mm3": 6.0
+  },
+  {
+   "ok": true,
+   "step": "split",
+   "check": "#02b: cannot be pulled out towards (-1, 0, 0)",
+   "held_by_mm3": 300.1
+  },
+  {
+   "ok": true,
+   "step": "split",
+   "check": "#02a: cannot be pulled out towards (0, 1, 0)",
+   "held_by_mm3": 61.9
+  },
+  {
+   "ok": true,
+   "step": "split",
+   "check": "#02b: cannot be pulled out towards (0, 1, 0)",
+   "held_by_mm3": 61.9
+  },
+  {
+   "ok": true,
+   "step": "split",
+   "check": "#02a: cannot be pulled out towards (0, -1, 0)",
+   "held_by_mm3": 61.9
+  },
+  {
+   "ok": true,
+   "step": "split",
+   "check": "#02b: cannot be pulled out towards (0, -1, 0)",
+   "held_by_mm3": 61.9
+  },
+  {
+   "ok": true,
+   "step": "split",
+   "check": "#02: magnet cb0 sits in one piece, away from the seams"
+  },
+  {
+   "ok": true,
+   "step": "split",
+   "check": "#02: magnet cb1 sits in one piece, away from the seams"
+  },
+  {
+   "ok": true,
+   "step": "split",
+   "check": "#02: magnet cb2 sits in one piece, away from the seams"
+  },
+  {
+   "ok": true,
+   "step": "split",
+   "check": "#02: magnet cb3 sits in one piece, away from the seams"
+  },
+  {
+   "ok": true,
+   "step": "split",
+   "check": "#02: magnet ct0 sits in one piece, away from the seams"
+  },
+  {
+   "ok": true,
+   "step": "split",
+   "check": "#02: magnet ct1 sits in one piece, away from the seams"
+  },
+  {
+   "ok": true,
+   "step": "split",
+   "check": "#02: magnet ct2 sits in one piece, away from the seams"
+  },
+  {
+   "ok": true,
+   "step": "split",
+   "check": "#02: magnet ct3 sits in one piece, away from the seams"
+  },
+  {
+   "ok": true,
+   "step": "split",
+   "check": "#02: magnet ct4 sits in one piece, away from the seams"
+  },
+  {
+   "ok": true,
+   "step": "split",
+   "check": "#02: magnet ct5 sits in one piece, away from the seams"
+  },
+  {
+   "ok": true,
+   "step": "split",
+   "check": "#02: magnet ct6 sits in one piece, away from the seams"
+  },
+  {
+   "ok": true,
+   "step": "split",
+   "check": "#02: magnet ct7 sits in one piece, away from the seams"
+  },
+  {
+   "ok": true,
+   "step": "split",
+   "check": "#02: magnet ct8 sits in one piece, away from the seams"
+  },
+  {
+   "ok": true,
+   "step": "split",
+   "check": "#02: magnet ct9 sits in one piece, away from the seams"
+  },
+  {
+   "ok": true,
+   "step": "split",
+   "check": "#02: magnet ct10 sits in one piece, away from the seams"
+  },
+  {
+   "ok": true,
+   "step": "split",
+   "check": "#03: the pieces together are the one-piece part, minus the glue gap",
+   "part_kept": 0.9983
+  },
+  {
+   "ok": true,
+   "step": "split",
+   "check": "#03a: cannot be pulled out towards (1, 0, 0)",
+   "held_by_mm3": 38.6
+  },
+  {
+   "ok": true,
+   "step": "split",
+   "check": "#03b: cannot be pulled out towards (1, 0, 0)",
+   "held_by_mm3": 2.4
+  },
+  {
+   "ok": true,
+   "step": "split",
+   "check": "#03a: cannot be pulled out towards (-1, 0, 0)",
+   "held_by_mm3": 2.4
+  },
+  {
+   "ok": true,
+   "step": "split",
+   "check": "#03b: cannot be pulled out towards (-1, 0, 0)",
+   "held_by_mm3": 38.6
+  },
+  {
+   "ok": true,
+   "step": "split",
+   "check": "#03a: cannot be pulled out towards (0, 1, 0)",
+   "held_by_mm3": 61.6
+  },
+  {
+   "ok": true,
+   "step": "split",
+   "check": "#03b: cannot be pulled out towards (0, 1, 0)",
+   "held_by_mm3": 65.1
+  },
+  {
+   "ok": true,
+   "step": "split",
+   "check": "#03a: cannot be pulled out towards (0, -1, 0)",
+   "held_by_mm3": 65.1
+  },
+  {
+   "ok": true,
+   "step": "split",
+   "check": "#03b: cannot be pulled out towards (0, -1, 0)",
+   "held_by_mm3": 61.6
+  },
+  {
+   "ok": true,
+   "step": "split",
+   "check": "#03: magnet fm0 sits in one piece, away from the seams"
+  },
+  {
+   "ok": true,
+   "step": "split",
+   "check": "#03: magnet fm1 sits in one piece, away from the seams"
+  },
+  {
+   "ok": true,
+   "step": "split",
+   "check": "#03: magnet fm2 sits in one piece, away from the seams"
+  },
+  {
+   "ok": true,
+   "step": "split",
+   "check": "#03: magnet fm3 sits in one piece, away from the seams"
+  },
+  {
+   "ok": true,
+   "step": "split",
+   "check": "#03: magnet fm4 sits in one piece, away from the seams"
+  },
+  {
+   "ok": true,
+   "step": "split",
+   "check": "#03: magnet fm5 sits in one piece, away from the seams"
+  },
+  {
+   "ok": true,
+   "step": "split",
+   "check": "#03: magnet fm6 sits in one piece, away from the seams"
+  },
+  {
+   "ok": true,
+   "step": "split",
+   "check": "#03: magnet fm7 sits in one piece, away from the seams"
+  },
+  {
+   "ok": true,
+   "step": "split",
+   "check": "#03: magnet fm8 sits in one piece, away from the seams"
+  },
+  {
+   "ok": true,
+   "step": "split",
+   "check": "#03: magnet fm9 sits in one piece, away from the seams"
+  },
+  {
+   "ok": true,
+   "step": "split",
+   "check": "#03: magnet fm10 sits in one piece, away from the seams"
+  },
+  {
+   "ok": true,
+   "step": "join_base",
+   "check": "p1 fits",
+   "overlap_mm3": 0,
+   "where": ""
+  },
+  {
+   "ok": true,
+   "step": "join_base",
+   "check": "p1 can get there",
+   "overlap_mm3": 0,
+   "where": "",
+   "at": null
+  },
+  {
+   "ok": true,
+   "step": "join_base",
+   "check": "p2 fits",
+   "overlap_mm3": 0,
+   "where": ""
+  },
+  {
+   "ok": true,
+   "step": "join_base",
+   "check": "p2 can get there",
+   "overlap_mm3": 0,
+   "where": "",
+   "at": null
+  },
+  {
+   "ok": true,
+   "step": "join_base",
+   "check": "p3 fits",
+   "overlap_mm3": 0,
+   "where": ""
+  },
+  {
+   "ok": true,
+   "step": "join_base",
+   "check": "p3 can get there",
+   "overlap_mm3": 0,
+   "where": "",
+   "at": null
+  },
+  {
+   "ok": true,
+   "step": "join_card",
+   "check": "p1 fits",
+   "overlap_mm3": 0,
+   "where": ""
+  },
+  {
+   "ok": true,
+   "step": "join_card",
+   "check": "p1 can get there",
+   "overlap_mm3": 0,
+   "where": "",
+   "at": null
+  },
+  {
+   "ok": true,
+   "step": "join_frame",
+   "check": "p1 fits",
+   "overlap_mm3": 0,
+   "where": ""
+  },
+  {
+   "ok": true,
+   "step": "join_frame",
+   "check": "p1 can get there",
+   "overlap_mm3": 0,
+   "where": "",
+   "at": null
+  },
+  {
+   "ok": true,
    "step": "magnets_bed",
    "check": "7 magnets in #01 fits",
    "overlap_mm3": 0,
@@ -411,6 +861,36 @@
   },
   {
    "ok": true,
+   "step": "magnets_tray",
+   "check": "3 magnets in #04 fits",
+   "overlap_mm3": 0,
+   "where": ""
+  },
+  {
+   "ok": true,
+   "step": "magnets_tray",
+   "check": "3 magnets in #04 can get there",
+   "overlap_mm3": 0,
+   "where": "",
+   "at": null
+  },
+  {
+   "ok": true,
+   "step": "magnets_tray",
+   "check": "tb0 sits in a pocket"
+  },
+  {
+   "ok": true,
+   "step": "magnets_tray",
+   "check": "tb1 sits in a pocket"
+  },
+  {
+   "ok": true,
+   "step": "magnets_tray",
+   "check": "tb2 sits in a pocket"
+  },
+  {
+   "ok": true,
    "step": "magnets_head",
    "check": "4 magnets in #06b fits",
    "overlap_mm3": 0,
@@ -704,6 +1184,36 @@
   },
   {
    "ok": true,
+   "step": "modules_jars",
+   "check": "cardmod fits",
+   "overlap_mm3": 0,
+   "where": ""
+  },
+  {
+   "ok": true,
+   "step": "modules_jars",
+   "check": "cardmod can get there",
+   "overlap_mm3": 0,
+   "where": "",
+   "at": null
+  },
+  {
+   "ok": true,
+   "step": "modules_jars",
+   "check": "tray fits",
+   "overlap_mm3": 0,
+   "where": ""
+  },
+  {
+   "ok": true,
+   "step": "modules_jars",
+   "check": "tray can get there",
+   "overlap_mm3": 0,
+   "where": "",
+   "at": null
+  },
+  {
+   "ok": true,
    "step": "card",
    "check": "card fits",
    "overlap_mm3": 0,
@@ -758,6 +1268,51 @@
    "ok": true,
    "step": "card",
    "check": "palframe can get there",
+   "overlap_mm3": 0,
+   "where": "",
+   "at": null
+  },
+  {
+   "ok": true,
+   "step": "card_jars",
+   "check": "card fits",
+   "overlap_mm3": 0,
+   "where": ""
+  },
+  {
+   "ok": true,
+   "step": "card_jars",
+   "check": "card can get there",
+   "overlap_mm3": 0,
+   "where": "",
+   "at": null
+  },
+  {
+   "ok": true,
+   "step": "card_jars",
+   "check": "frame fits",
+   "overlap_mm3": 0,
+   "where": ""
+  },
+  {
+   "ok": true,
+   "step": "card_jars",
+   "check": "frame can get there",
+   "overlap_mm3": 0,
+   "where": "",
+   "at": null
+  },
+  {
+   "ok": true,
+   "step": "card_jars",
+   "check": "jar0 fits",
+   "overlap_mm3": 0,
+   "where": ""
+  },
+  {
+   "ok": true,
+   "step": "card_jars",
+   "check": "jar0 can get there",
    "overlap_mm3": 0,
    "where": "",
    "at": null
@@ -1627,8 +2182,170 @@
   {
    "ok": true,
    "step": "station",
+   "check": "brush on the card: clear of the parked pens",
+   "overlap_mm3": 0.0
+  },
+  {
+   "ok": true,
+   "step": "station",
    "check": "automatic pen drawing at Y 40 or further back: clear of the parked pens",
    "overlap_mm3": 0.0
+  },
+  {
+   "ok": true,
+   "step": "jars",
+   "check": "brush at the front edge of the card: head clear of the jars",
+   "overlap_mm3": 0.0
+  },
+  {
+   "ok": true,
+   "step": "jars",
+   "check": "fixed pen at the front edge of the card: head clear of the jars",
+   "overlap_mm3": 0.0
+  },
+  {
+   "ok": true,
+   "step": "jars",
+   "check": "spring pen at Y 80 or further back: head clear of the jars",
+   "overlap_mm3": 0.0
+  },
+  {
+   "ok": true,
+   "step": "jars",
+   "check": "jars under the station without parked pens: clear at drawing height",
+   "overlap_mm3": 0.0
+  },
+  {
+   "ok": true,
+   "step": "one printer",
+   "check": "01a fits on the Ender 5's own 220 mm bed",
+   "size_mm": 117.9
+  },
+  {
+   "ok": true,
+   "step": "one printer",
+   "check": "01b fits on the Ender 5's own 220 mm bed",
+   "size_mm": 134.9
+  },
+  {
+   "ok": true,
+   "step": "one printer",
+   "check": "01c fits on the Ender 5's own 220 mm bed",
+   "size_mm": 147.9
+  },
+  {
+   "ok": true,
+   "step": "one printer",
+   "check": "01d fits on the Ender 5's own 220 mm bed",
+   "size_mm": 109.9
+  },
+  {
+   "ok": true,
+   "step": "one printer",
+   "check": "02a fits on the Ender 5's own 220 mm bed",
+   "size_mm": 164.5
+  },
+  {
+   "ok": true,
+   "step": "one printer",
+   "check": "02b fits on the Ender 5's own 220 mm bed",
+   "size_mm": 164.5
+  },
+  {
+   "ok": true,
+   "step": "one printer",
+   "check": "03a fits on the Ender 5's own 220 mm bed",
+   "size_mm": 169.2
+  },
+  {
+   "ok": true,
+   "step": "one printer",
+   "check": "03b fits on the Ender 5's own 220 mm bed",
+   "size_mm": 162.2
+  },
+  {
+   "ok": true,
+   "step": "one printer",
+   "check": "04 fits on the Ender 5's own 220 mm bed",
+   "size_mm": 187.7
+  },
+  {
+   "ok": true,
+   "step": "one printer",
+   "check": "04b fits on the Ender 5's own 220 mm bed",
+   "size_mm": 187.7
+  },
+  {
+   "ok": true,
+   "step": "one printer",
+   "check": "04c fits on the Ender 5's own 220 mm bed",
+   "size_mm": 186.3
+  },
+  {
+   "ok": true,
+   "step": "one printer",
+   "check": "05 fits on the Ender 5's own 220 mm bed",
+   "size_mm": 20.0
+  },
+  {
+   "ok": true,
+   "step": "one printer",
+   "check": "06b fits on the Ender 5's own 220 mm bed",
+   "size_mm": 63.5
+  },
+  {
+   "ok": true,
+   "step": "one printer",
+   "check": "07 fits on the Ender 5's own 220 mm bed",
+   "size_mm": 40.1
+  },
+  {
+   "ok": true,
+   "step": "one printer",
+   "check": "08 fits on the Ender 5's own 220 mm bed",
+   "size_mm": 24.0
+  },
+  {
+   "ok": true,
+   "step": "one printer",
+   "check": "16 fits on the Ender 5's own 220 mm bed",
+   "size_mm": 40.1
+  },
+  {
+   "ok": true,
+   "step": "one printer",
+   "check": "18d fits on the Ender 5's own 220 mm bed",
+   "size_mm": 36.0
+  },
+  {
+   "ok": true,
+   "step": "one printer",
+   "check": "19e fits on the Ender 5's own 220 mm bed",
+   "size_mm": 66.5
+  },
+  {
+   "ok": true,
+   "step": "one printer",
+   "check": "25d fits on the Ender 5's own 220 mm bed",
+   "size_mm": 208.6
+  },
+  {
+   "ok": true,
+   "step": "one printer",
+   "check": "01 needs a bigger bed than the Ender 5's (the manual says so)",
+   "size_mm": 235.0
+  },
+  {
+   "ok": true,
+   "step": "one printer",
+   "check": "02 needs a bigger bed than the Ender 5's (the manual says so)",
+   "size_mm": 229.0
+  },
+  {
+   "ok": true,
+   "step": "one printer",
+   "check": "03 needs a bigger bed than the Ender 5's (the manual says so)",
+   "size_mm": 227.2
   },
   {
    "ok": true,
@@ -1659,6 +2376,12 @@
    "step": "self-test",
    "check": "wrong on purpose, must collide: tool in port 1 without the slide",
    "overlap_mm3": 1723.6
+  },
+  {
+   "ok": true,
+   "step": "self-test",
+   "check": "wrong on purpose, must collide: jars on the bed with the pens parked",
+   "overlap_mm3": 79.2
   },
   {
    "ok": true,

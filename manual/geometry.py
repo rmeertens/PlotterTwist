@@ -121,6 +121,16 @@ PRINTS = {   # key: (file, pose that takes the print orientation to the CAD fram
 }
 
 
+# the split versions of 01, 02 and 03 (cad-scripts/split_a5_parts.py prints where the middle of each piece belongs)
+TURN = rot([1, 0, 0], 180)
+PRINTS |= {
+    "01a": ("01s_base_plate_split_front_left", tr(53.95, 58.95)), "01b": ("01s_base_plate_split_front_right", tr(167.55, 58.95)),
+    "01c": ("01s_base_plate_split_back_left", tr(73.95, 165.05)), "01d": ("01s_base_plate_split_back_right", tr(187.55, 165.05)),
+    "02a": ("02s_card_module_split_left", tr(47.95, 135.25, 3)), "02b": ("02s_card_module_split_right", tr(158.55, 135.25, 3)),
+    "03a": ("03s_hold_down_frame_split_left", tr(83.4, 137.9, 9) @ TURN), "03b": ("03s_hold_down_frame_split_right", tr(184.1, 134.4, 9) @ TURN),
+}
+
+
 def step_solids(path):
     """{component name: [(solid centre, mesh)]} from a STEP assembly, placed. Slow, so kept in the temp folder."""
     c = os.path.join(tempfile.gettempdir(), f"plottertwist_{os.path.basename(path)}_{os.path.getmtime(path):.0f}.pkl".replace(" ", "_"))
@@ -216,6 +226,10 @@ def library():
     # props
     P("card", box(12.5, 58.9, 5.0, 222.5, 206.9, 5.35), "paper")
     P("pad", box(-34, -52, -43, 34, -5, -41), "paper")                      # a piece of the card, for the pressure page
+    # a Bonne Maman mini jar (octagon, 34 mm at the bottom, 41 mm at the top, 46.13 mm high) and a second 3D printer, as a sketch
+    def octo(a): return [(a / 2 / math.cos(math.pi / 8) * math.cos(math.pi / 8 + i * math.pi / 4), a / 2 / math.cos(math.pi / 8) * math.sin(math.pi / 8 + i * math.pi / 4)) for i in range(8)]
+    P("jar", m3.Manifold.extrude(m3.CrossSection([octo(34)]), 46.13, 0, 0, (41 / 34, 41 / 34)) - m3.Manifold.extrude(m3.CrossSection([octo(30)]), 46.13, 0, 0, (37 / 30, 37 / 30)).translate([0, 0, 25]), "glass")
+    P("prn_body", box(0, 0, 0, 415, 440, 555) - box(35, -1, 75, 380, 400, 520), "dark"); P("prn_bed", box(80, 90, 200, 330, 310, 208), "print"); P("prn_head", box(35, 180, 420, 380, 200, 440) + box(170, 140, 380, 235, 180, 460), "metal")
     P("sticker", box(15, 4.5, 5.7, 220, 48, 5.8), "paper")
     P("a4", box(-31, 3, 17, 266, 213, 17.1), "paper"); P("acrylic", box(-31, 3, 11, 266, 213, 17), "glass")
     for i, x in enumerate((32.5, 66.5, 100.5, 134.5, 168.5, 202.5)):

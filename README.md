@@ -5,8 +5,8 @@ real brush (or draws with a pen), using **acrylic paint in Bonne Maman mini jam 
 The hotend comes off and a magnetic quick-swap brush holder goes on in its place. A modular fixture on
 the bed holds the card and the paint jars.
 
-All the printed parts are designed to be printed on a **Prusa CORE One+**. The Ender 5 itself only does
-the painting.
+You can print the parts on the Ender 5 itself, before you convert it, or on a second 3D printer. We recommend a
+**Prusa CORE One+**, which the parts were designed for. The three wide A5 parts also come in split versions that fit the Ender 5.
 
 > **Status (December 2026):** in use. It draws cards, letters and SVG files with pens from a browser control panel, and
 > can paint a brush-stroke fir tree. Swapping pens automatically from the tool station is optional. This is a hobby build
@@ -45,17 +45,24 @@ New parts are yellow, parts that are already there are grey, and magnets are red
 | Choice | | Print | Steps |
 |---|---|---|---|
 | **Everyone** | | `05` ×4, `06b` | 2 to 5, 16 to 20, 22 |
-| **Size** | **A5 card**, for pens and brushes | `01`, `02`, `03` | 1, 6 to 8 |
+| **Size** | **A5 card**, for pens and brushes | `01`, `02`, `03`, or split | 1, 6 to 8 |
 | | **A4 sheet**, pens only | `25d` ×2 | 9 |
 | **Tool** | **Fixed pen**: the least to build, but the height needs **precise calibration** | `16` for each pen | 10 |
-| | **Brush**: gravity presses it down. A5 only | `07`, `08`, `04b`, `04c` | 11 |
+| | **Brush**: gravity presses it down. A5 only | `07`, `08` | 11 |
 | | **Spring pen**: springs press it down, and you tune the pressure | `18d` and `19e` for each pen | 12 to 14 |
+| **Paint**, for a brush | **Flat palette**: six colours on a throw-away sticker | `04b`, `04c` | |
+| | **Jam jars**: a tray for five small jars | `04` | |
+| | **No tray**: you keep the paint next to the printer | | |
 | **Who swaps the pens** | **You, by hand**: works with every holder | | |
 | | **The printer**, from a station: spring pens only | `22d` | 15, 21 |
+| **Where you print** | **On a second printer**: we recommend a Prusa CORE One+ | | |
+| | **On the Ender 5 itself**, before step 3 | | |
+| **A5 bed parts** | **In one piece**: needs a print bed of 235 × 220 mm | `01`, `02`, `03` | |
+| | **Split, then glued**: also fits on the Ender 5 | `01s`, `02s`, `03s` | glue before step 1 |
 
 You can make more than one, and add the A4 plate, another holder or the station later. The dock stays the same. Every picture says who it is for: **Everyone**, or a yellow label with the choice. In the 3D version you tap
 your choices, and it shows only the steps, parts, products and notes for your setup. A link can carry the choices too:
-`PlotterTwist_build_manual_3D.html#setup=a5,fixed,hand` (`a5`, `a4`, `fixed`, `brush`, `spring`, `hand`, `auto`).
+`PlotterTwist_build_manual_3D.html#setup=a5,fixed,hand` (`a5`, `a4`, `fixed`, `brush`, `spring`, `pal`, `jars`, `none`, `hand`, `auto`, `two`, `one`, `whole`, `split`).
 
 <p align="center"><img src="images/manual/00c_hardware.png" width="820" alt="What to buy, for each choice"></p>
 
@@ -66,10 +73,11 @@ so check both, and the price, before you order. The list is also in `manual/shop
 |---|---|---|---|---|
 | Magnet 12 × 3 mm | Everyone | dock 4, fixed pen 4 each, brush 4, spring pen 2 each | [25 magnets, 12 × 3 mm](https://www.amazon.co.uk/dp/B0F89LXP53) | [Boom, 50 magnets, N42](https://www.amazon.com/dp/B075RCNTV6) |
 | M3 × 8, M3 × 10 and M3 nuts | Everyone | dock 3, fixed pen 3 each, brush 2 nuts, spring pen 8 each | [M3 set, 520 pieces](https://www.amazon.co.uk/dp/B0DHCR94ZG) | [DOOARC M3/M4/M5 set, 1777 pieces](https://www.amazon.com/dp/B0HCLB898L) |
-| Magnet 6 × 2 mm | A5 | bed 30, palette 14 | [100 magnets, 6 × 2 mm](https://www.amazon.co.uk/dp/B0F4BZ447N) | [kkhouse, 100 magnets, N35](https://www.amazon.com/dp/B096RFNYD9) |
+| Magnet 6 × 2 mm | A5 | bed 30, palette 14, jar tray 6 | [100 magnets, 6 × 2 mm](https://www.amazon.co.uk/dp/B0F4BZ447N) | [kkhouse, 100 magnets, N35](https://www.amazon.com/dp/B096RFNYD9) |
 | Magnet 25 × 8 × 2 mm | A4 | 28 | [Spider Magnetics, 5 magnets, N52](https://www.amazon.co.uk/dp/B00WGA4U08) (buy 6 packs) | [A-Rating, 10 magnets, N52](https://a-rating.com/product/neodymium-block-magnets-25-mm-long-8-mm-wide/) (not on Amazon; buy 3 packs) |
 | Acrylic A4, 6 mm thick | A4 | 1 | [CrestGlass, 297 × 210 × 6 mm](https://www.amazon.co.uk/dp/B00LHV83QE) | [Yana, 6 mm, cut to size](https://www.amazon.com/dp/B0F1DWRZCR) (order 297 × 210 mm) |
 | M3 set screws, 5 and 8 mm | Brush | 1 of each | [M3 set screws, 20 per size](https://www.amazon.co.uk/dp/B08G8KX5WT) (choose M3x5 and M3x8, CupPoint) | [M3 set screw set, 200 pieces](https://www.amazon.com/dp/B07STW1PND) |
+| Mini jam jar, 34 mm wide at the bottom | Jam jars | 5 | [Bonne Maman 30 g, 15 jars](https://www.rattonpantry.co.uk/products/bonne-maman-strawberry-conserve-30g-mini-jams-6-12-24-pack) (not found on Amazon) | [Bonne Maman 1 oz, 15 jars](https://www.walmart.com/ip/Bonne-Maman-Mini-Preserves-Strawberry-1oz-Case-of-15/1631339048) (not found on Amazon) |
 | Steel pin 3 × 50 mm | Spring pen | 2 for each pen | [TA-VIGOR, 10 pins](https://www.amazon.co.uk/dp/B0DLFZSZFJ) (used in the original) | [uxcell, 10 pins](https://www.amazon.com/dp/B07MDFSJJ1) |
 | LM3UU bearing | Spring pen | 2 for each pen | [sourcing map, 6 bearings](https://www.amazon.co.uk/dp/B0DNSRWY3F) (used in the original) | [uxcell, 6 bearings](https://www.amazon.com/dp/B0D9N8XCP8) |
 | Spring 5.5 × 17.5 mm | Spring pen | 2 for each pen | [Hilka spring set, 200 pieces](https://www.amazon.co.uk/dp/B00IJYC1DI) (use the 5.6 × 17.5 size) | [WMYCONGCONG spring set, 200 pieces](https://www.amazon.com/dp/B0B9B925KD) (use the 7/32″ × 11/16″ size) |
@@ -80,14 +88,22 @@ Every screw and nut per part: [section 3](#3-parts-to-print-and-hardware-to-buy)
 
 <p align="center"><img src="images/manual/00d_print.png" width="820" alt="What to print, for each choice"></p>
 
-Clips in PETG (PLA cracks). The base plate only just fits the CORE One+, so turn the skirt off. Other pen and brush widths,
-and the jar module, are in [section 3](#3-parts-to-print-and-hardware-to-buy).
+**You do not need a second 3D printer.** We recommend one, a **Prusa CORE One+** (250 × 220 mm bed, every part fits), but the Ender 5 can print the parts
+itself:
+- **Print everything before step 3.** The plotter firmware cannot heat, and in step 4 the hotend comes off. To print again later, you have to put both back.
+- Its print area is 220 × 220 mm. For A5, print the **split parts** `01s`, `02s` and `03s` and glue them together. The one-piece `01`, `02` and `03` are 227 to 235 mm wide.
+- Lay `04`, `04b` and `04c` from corner to corner, and print `22d` as its two halves.
+
+Clips and the jar tray in PETG (PLA cracks). On the CORE One+ the one-piece base plate only just fits, so turn the skirt off. Other pen and brush widths are in
+[section 3](#3-parts-to-print-and-hardware-to-buy).
+
+<p align="center"><img src="images/manual/00e_join.png" width="820" alt="Glue the split A5 parts together"></p>
 
 ### The magnets
 
 <p align="center"><img src="images/manual/01_magnets-bed.png" width="820" alt="Step 1 (A5): glue the magnets in the bed parts"></p>
 
-<p align="center"><img src="images/manual/02_magnets-tools.png" width="820" alt="Step 2: glue the magnets in the dock, holder and palette"></p>
+<p align="center"><img src="images/manual/02_magnets-tools.png" width="820" alt="Step 2: glue the magnets in the dock, holder, palette and jar tray"></p>
 
 ### The printer
 
@@ -107,13 +123,13 @@ Two of the screws go into the standoffs, the third into the upper fan-shroud thr
 
 <p align="center"><img src="images/manual/06_base.png" width="820" alt="Step 6 (A5): clip the base plate on"></p>
 
-<p align="center"><img src="images/manual/07_modules.png" width="820" alt="Step 7 (A5): drop the card holder and palette in"></p>
-
-The jar module `04_paint_module_5_jars` fits in the place of the palette.
+<p align="center"><img src="images/manual/07_modules.png" width="820" alt="Step 7 (A5): drop the card holder and the palette or jar tray in"></p>
 
 <p align="center"><img src="images/manual/08_card.png" width="820" alt="Step 8 (A5): lay the card in and close the frame"></p>
 
 → [sticker palette](#the-sticker-palette-alternative-to-the-jars)
+
+⚠️ The jars are 46 mm high. Take them out before you draw with a spring pen, and never have them on the bed while pens are parked in the station.
 
 <p align="center"><img src="images/manual/09_a4.png" width="820" alt="Step 9 (A4): put the A4 plate on"></p>
 
@@ -182,7 +198,8 @@ In the 🔧 Tools tab pick *4 ports v6, entrances inside (#22d)*.
 
 <p align="center"><img src="images/manual/22_draw.png" width="820" alt="Step 22: draw your first card"></p>
 
-→ [Christmas cards](#christmas-cards--christmas-card-tab), [job queue](#job-queue--queue-tab). For a painted fir tree, use the 🖌 **Brush tree** tab.
+→ [Christmas cards](#christmas-cards--christmas-card-tab), [job queue](#job-queue--queue-tab). For a painted fir tree, use the 🖌 **Brush tree** tab. It waits while you
+load the brush with paint by hand. It does not dip in the jars or the palette by itself yet.
 
 <details><summary>How the pictures are made</summary>
 
@@ -303,7 +320,10 @@ apart, in front of** the plunger that sits in the cartridge. The tool-swap parts
 
 | # | File in `prints/` | Qty | Material | Orientation on the print bed | Notes |
 |---|---|---|---|---|---|
-| 1 | `01_base_plate.stl` | 1 | PETG or PLA | flat, as exported | **235 × 220 × 4.5 mm**. Fits the CORE One+ (250 × 220 × 270) only with the **skirt off**, 235 mm along X. |
+| 1 | `01_base_plate.stl` | 1 | PETG or PLA | flat, as exported | **235 × 220 × 4.5 mm**. Too wide for the Ender 5's own 220 mm print area: use #1s. Fits the CORE One+ (250 × 220 × 270) only with the **skirt off**, 235 mm along X. |
+| 1s | `01s_base_plate_split_front_left.stl`, `…_front_right`, `…_back_left`, `…_back_right` | optional: 1 set, **instead of #1** | as #1 | flat, as exported | **The base plate in 4 pieces** (largest 148 × 110 and 135 × 118 mm) for a 220 mm print bed such as the Ender 5's. Dovetails, 0.2 mm glue gap, superglue. Made by `cad-scripts/split_a5_parts.py`. |
+| 2s | `02s_card_module_split_left.stl`, `…_right` | optional: 1 set, **instead of #2** | as #2 | flat, as exported | **The card module in 2 pieces**, joined the same way. The card lies on the seam, so sand it smooth. |
+| 3s | `03s_hold_down_frame_split_left.stl`, `…_right` | optional: 1 set, **instead of #3** | as #3 | **as exported** (already turned over) | **The hold-down frame in 2 pieces**, joined with a slanted, hooked seam in the front and back bar. |
 | 2 | `02_card_module.stl` | 1 | PLA/PETG | flat | 229 × 164.5 mm. A5 **landscape** pocket 211.2 × 149.2 mm × 1 mm deep, finger notch at the front, clip notches on both sides. |
 | 3 | `03_hold_down_frame.stl` | 1 | PLA/PETG | **flip it in the slicer** so the flat top face is on the bed and the 0.8 mm lip points up (it's exported as assembled) | 227 × 169 mm, 3 mm thick. Narrow 5 mm border at the front (next to the jars), 8 mm elsewhere, lift tab at the **back**. |
 | 3b | `03b_card_line_guide.stl` | 1 (optional) | PLA/PETG | flat, as exported | **Card line guide**: a flat 2 mm plate (**200 × 138 mm**) that **drops into the opening of the hold-down frame** (opening 202 × 140 mm, so 1 mm clearance on every side) and lies on the card, with the frame left on. Mark the card, then lift it out by the cut-outs. A **30 mm wide open band along the long centre line** (Y 117.9–147.9, `guide_band_w`), ending 6 mm from the guide's ends; 1.2 mm slots (`guide_slot_w`) on the **fold line X 117.5** and **X 65 / X 170**, stopping 3 mm short of the band. In the Fusion model it is shown hovering 50 mm above the card (component "Card centre marker"). |
@@ -1107,7 +1127,7 @@ In order, so you can see why things are the way they are:
 
 1. **First version:** one-piece watercolour fixture for an A6 card, with half-pan paint holders, water
    wells and a sponge.
-2. **Printer for parts:** the Prusa CORE One+ (250 × 220 × 270 mm), so no part needed splitting.
+2. **Printer for parts:** the Prusa CORE One+ (250 × 220 × 270 mm), so no part needed splitting. Since 22 Dec 2026 a second printer is optional: see 108.
 3. **Paint:** switched to **acrylic**, so the half-pans became round paint wells.
 4. **Card:** switched to **A5 portrait**, and the sponge was removed to make room. The fixture became
    the full 220 × 220 bed.
@@ -1274,3 +1294,4 @@ In order, so you can see why things are the way they are:
 105. **Design folders, API and MCP server (22 Dec 2026):** Roland: "make sure we can support folders for designs. Git push the latest version but without designs except for default designs. Make sure we support an API and MCP". Folders are real ones below `art/`; `.gitignore` now lists the designs that ARE published. Also fixed: `svg_pen.py` fitted drawings to the A5 area when the A4 setup was active.
 106. **Renamed to PlotterTwist (22 Dec 2026):** Roland: "rename the project as PlotterTwist and update names everywhere". The control panel (was *Paint rig*), the MCP server (`paint-rig` → `plottertwist`), the manual's cover (was *PENSELDRAG*) and the docs. `PAINTRIG_URL` still works next to the new `PLOTTERTWIST_URL`. The folder on Roland's Mac is still `automatic-painting-printer`, because the CAD scripts have that path in them. Old logs, backups and quotes keep the old names.
 107. **New build manual, made from a 3D model (22 Dec 2026):** Roland: "The current build manual looks really bad - redesign it, make sure it works in 3D, and then use that to create the images". `manual/` loads the print files, puts the machine together in the order of the manual and checks that the parts fit, that each one can get to its place and that the hex key reaches every screw. The pictures, PDF and turnable version are drawn from that model. It replaces the hand-drawn SVGs and `draw_manual.py`. It starts with the choices: Roland: "Make clear in the manual which choices people have - e.g. using A4 or A5 only, with or without brushes, simple holders or actuated holder" and "choices are: fixed pen (requires precision calibration!), brush (actuated by gravity) or pen (using springs to tune pressure)" and "make sure choices you make affect the manual in the future, or mark on pages what everything is for" (page *Choose your setup*; in the 3D version every page follows the choices, also its pictures and texts; in the PDF and the pictures everything is labelled). The 3D checks also cover the combinations: with pens parked, the head only clears them from Y 40, so A4 with the station needs a smaller printable area, and a brush needs an empty station. Fixed on the way: the manual named the older firmware `xmin-25` (now `knobresume`), and the M5 nuts of the station only go into the slot from the end of the beam.
+108. **Second printer, paint tray and split parts are choices (22 Dec 2026):** Roland: "make the second 3d printer optional -> parts can be printed on the original 3d printer or on a second one, do recommend the prusa printer", "also make it optional to have a tray for small jam jars, or a flat palette, both are optional" and "make it optional to split the parts". The Ender 5 prints 220 × 220 mm and the A5 bed parts #1, #2 and #3 are wider, so they got split versions (#1s in 4 pieces, #2s and #3s in 2), cut by `cad-scripts/split_a5_parts.py`; not printed yet. The seams of #1s and #2s do not lie on top of each other and miss the magnets and clips. The jar tray (#4) is back in the manual as a choice. Checked in 3D: the jars clear the brush and the fixed pen, but not a spring pen in front of Y 80, and not pens parked in the station.

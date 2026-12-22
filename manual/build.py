@@ -72,6 +72,14 @@ for k in ("01", "02", "03", "04b", "04c", "05", "06b", "16", "18d", "19e", "22d"
     # same shape within 0.1 mm: allow a 0.1 mm skin
     a, b = BASE[k], BASE["cad" + k]; d = (a - b).volume() + (b - a).volume()
     report(d < 0.1 * a.surface_area(), "files", f"print file #{k} is the same part as in the CAD", differs_mm3=round(d, 1), of_mm3=round(a.volume()))
+for k, ps in (("01", "abcd"), ("02", "ab"), ("03", "ab")):      # the split parts: together they are the one-piece part, and they lock
+    P = {c: solid(k + c, g.tr()) for c in ps}; whole = BASE[k]; u = sum(p.volume() for p in P.values())
+    report(.99 < u / whole.volume() < 1 and max((p - whole).volume() for p in P.values()) < 1, "split", f"#{k}: the pieces together are the one-piece part, minus the glue gap", part_kept=round(u / whole.volume(), 4))
+    for d in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0)):
+        for c, p in P.items():
+            v = sum(hit(p.translate(d), q) for e, q in P.items() if e != c); report(v > 1, "split", f"#{k}{c}: cannot be pulled out towards {d}", held_by_mm3=round(v, 1))
+    for i, key, T in [x for x in S.BASE + S.CARDM + S.FRAME if x[1] == "mag6" and x[0][:2] in dict([("01", ("bm",)), ("02", ("cb", "ct")), ("03", ("fm",))])[k]]:
+        c = BASE[key].transform((T @ np.diag([1.12, 1.12, 1, 1]))[:3, :]); report(max(hit(solid(key, T), p) for p in P.values()) <= TOL and sum(hit(c, p) > 1 for p in P.values()) == 1, "split", f"#{k}: magnet {i} sits in one piece, away from the seams")
 for st in S.STEPS:
     present = [(i, solid(k, T)) for i, k, T in st.have]
     if getattr(st, "free", False):          # magnets glued in on the bench
@@ -136,8 +144,26 @@ stn = [(i, solid(k, T)) for i, k, T in S.ST + S.STB]; pens4 = [(i, solid(k, T)) 
 def head_at(tool, ty, x, y, obst): M = g.tr(x - S.FX, y - ty - S.FY, 0); return max(hit(solid(k, M @ T), m) for _, k, T in tool + S.CARR + S.DOCK for _, m in obst)
 v = max(head_at(S.CART + S.PLUNGER + S.BRUSH, g.AY, x, 19.5, stn) for x in (32.5, 202.5))
 report(v <= TOL, "station", "brush in the palette: clear of the station when no pens are parked", overlap_mm3=round(v, 2))
+v = max(head_at(S.CART + S.PLUNGER + S.BRUSH, g.AY, x, 62.9, stn + pens4) for x in range(17, 220, 20))
+report(v <= TOL, "station", "brush on the card: clear of the parked pens", overlap_mm3=round(v, 2))
 v = max(head_at(S.SW_ALL, -26.5, x, 40, stn + pens4) for x in range(15, 235, 20))
 report(v <= TOL, "station", "automatic pen drawing at Y 40 or further back: clear of the parked pens", overlap_mm3=round(v, 2))
+
+# jam jars instead of the palette: painting, and lowering the brush into every jar; and which parts fit on the Ender 5's own 220 mm bed
+jars = [(i, solid(k, T)) for i, k, T in S.JARS + S.TRAY]
+def over(tool, ty, x, y, tip, obst): M = g.tr(x, y - ty, tip + 41); return max(hit(solid(k, M @ T), m) for _, k, T in tool + S.CARR + S.DOCK for _, m in obst)
+for n, tool in (("brush", S.CART + S.PLUNGER + S.BRUSH), ("fixed pen", S.PEN16 + S.PC_SCR + S.PEN)):
+    v = max(over(tool, g.AY, x, 62.9, 5.36, jars) for x in (16.5, 32.5, 75, 117.5, 160, 202.5, 218.5))
+    report(v <= TOL, "jars", f"{n} at the front edge of the card: head clear of the jars", overlap_mm3=round(v, 2))
+v = max(over(S.SW_ALL, -26.5, x, 80, 5.36, jars) for x in (32.5, 75, 117.5, 160, 202.5)); report(v <= TOL, "jars", "spring pen at Y 80 or further back: head clear of the jars", overlap_mm3=round(v, 2))
+F = g.tr(S.FX, S.FY, 5.36 + 41); v = max(hit(solid(k, F @ T), m) for _, k, T in S.ST + S.STB for _, m in jars)
+report(v <= TOL, "jars", "jars under the station without parked pens: clear at drawing height", overlap_mm3=round(v, 2))
+def smallest(k):
+    import shapely.geometry as sg, shapely.affinity as sa
+    h = sg.MultiPoint(g.stl(g.PRINTS[k][0]).vertices[:, :2]).convex_hull
+    return min(max(b[2] - b[0], b[3] - b[1]) for b in (sa.rotate(h, a, origin=(0, 0)).bounds for a in range(0, 180)))
+for k in ("01a", "01b", "01c", "01d", "02a", "02b", "03a", "03b", "04", "04b", "04c", "05", "06b", "07", "08", "16", "18d", "19e", "25d"): report(smallest(k) <= 220, "one printer", f"{k} fits on the Ender 5's own 220 mm bed", size_mm=round(smallest(k), 1))
+for k in ("01", "02", "03"): report(220 < smallest(k) <= 250, "one printer", f"{k} needs a bigger bed than the Ender 5's (the manual says so)", size_mm=round(smallest(k), 1))
 
 # does the checker see a mistake? each of these is wrong on purpose and has to be caught
 mist = {"dock 2 mm to the left": (S.DOCK[:1], (-2, 0, 0), S.CARR), "card module turned round": ([("x", "02", g.rot([0, 0, 1], 180, (117.5, 110, 0)))], (0, 0, 0), S.BASE),
@@ -147,6 +173,7 @@ for n, (items, d, against) in mist.items():
     v = sum(hit(solid(k, g.tr(*d) @ T), solid(k2, T2)) for _, k, T in items for _, k2, T2 in against)
     report(v > 1, "self-test", f"wrong on purpose, must collide: {n}", overlap_mm3=round(v, 1))
 
+v = max(hit(solid(k, F @ T), m) for q in range(4) for _, k, T in S.tool_at(q, -1.0) for _, m in jars); report(v > 1, "self-test", "wrong on purpose, must collide: jars on the bed with the pens parked", overlap_mm3=round(v, 1))
 v = head_at(S.SW_ALL, -26.5, 95, 25, pens4); report(v > 1, "self-test", "wrong on purpose, must collide: automatic pen drawing at Y 25 with the pens parked", overlap_mm3=round(v, 1))
 v = head_at(S.CART + S.PLUNGER + S.BRUSH, g.AY, 95, 15, pens4); report(v > 1, "self-test", "wrong on purpose, must collide: brush in the palette with the pens parked", overlap_mm3=round(v, 1))
 
@@ -167,7 +194,10 @@ for k, (f, T) in g.PRINTS.items():
     M = PRINT.get(k, np.linalg.inv(T)); b = L[k][0].copy().apply_transform(M).bounds
     M = g.tr(-b.mean(0)[0], -b.mean(0)[1], -b[0][2]) @ M
     scenes["print_" + k] = dict(have=[item("part", k, M)], adds=[], replaces={}, size=[round(float(v), 1) for v in np.ptp(b, 0)])
-for k in ("mag6", "mag12", "magbar", "m3x10", "m3x8", "g3x5", "g3x8", "nut3", "nut5", "m5x20", "pin0", "bearing0", "coil0"):
+for k, ps, turn in (("01s", ("01a", "01b", "01c", "01d"), 0), ("02s", ("02a", "02b"), 0), ("03s", ("03a", "03b"), 1)):   # one picture with the pieces of a split part side by side
+    it = [(p, g.tr(*((g.PRINTS[p][1][:3, 3] - (117.5, 110, 0)) * (.14, .14, 0)))) for p in ps]; R = g.TURN if turn else g.tr()
+    scenes["print_" + k] = dict(have=[item("part" + p, p, R @ M) for p, M in it], adds=[], replaces={})
+for k in ("jar", "mag6", "mag12", "magbar", "m3x10", "m3x8", "g3x5", "g3x8", "nut3", "nut5", "m5x20", "pin0", "bearing0", "coil0"):
     c = L[k][0].bounds.mean(0); scenes["hw_" + k] = dict(have=[item("part", k, g.tr(*-c))], adds=[], replaces={})
 for s in scenes.values():
     for x in s["have"] + [y for a in s["adds"] for y in a["items"]]: used.add(x[1])

@@ -73,7 +73,7 @@
   "for": [
    "a5"
   ],
-  "need": "bed 30, palette 14",
+  "need": "bed 30, palette 14, jar tray 6",
   "uk": {
    "name": "100 magnets, 6 × 2 mm",
    "url": "https://www.amazon.co.uk/dp/B0F4BZ447N",
@@ -90,8 +90,12 @@
     "text": "bed 30"
    },
    {
-    "for": "brush",
+    "for": "pal",
     "text": "palette 14"
+   },
+   {
+    "for": "jars",
+    "text": "jar tray 6"
    }
   ]
  },
@@ -147,6 +151,24 @@
    "name": "M3 set screw set, 200 pieces",
    "url": "https://www.amazon.com/dp/B07STW1PND",
    "note": ""
+  }
+ },
+ {
+  "what": "Mini jam jar, 34 mm wide at the bottom",
+  "icon": "jar",
+  "for": [
+   "jars"
+  ],
+  "need": "5",
+  "uk": {
+   "name": "Bonne Maman 30 g, 15 jars",
+   "url": "https://www.rattonpantry.co.uk/products/bonne-maman-strawberry-conserve-30g-mini-jams-6-12-24-pack",
+   "note": "not found on Amazon"
+  },
+  "us": {
+   "name": "Bonne Maman 1 oz, 15 jars",
+   "url": "https://www.walmart.com/ip/Bonne-Maman-Mini-Preserves-Strawberry-1oz-Case-of-15/1631339048",
+   "note": "not found on Amazon"
   }
  },
  {
