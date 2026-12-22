@@ -26,7 +26,7 @@ export const SHOP = [
   {what: 'M5 × 20 screw', icon: 'm5x20', for: ['auto'], need: '4', uk: uk('A2 steel, 5 screws', 'B08KHMN2GL'), us: us('Glarks M3/M4/M5 set, 510 pieces', 'B08HHZHXTP', 'has the nuts too')},
   {what: 'M5 nut', icon: 'nut5', for: ['auto'], need: '4', uk: uk('A2 steel, 20 nuts', 'B0080VPFGA'), us: us('In the Glarks set', 'B08HHZHXTP')}];
 
-const NOPAL = W => W.pal ? [] : ['palette', 'palframe', 'pb', 'pt', 'pf', 'sticker', ...(W.jars ? [] : ['bm4', 'bm5', 'bm6'])], TOOL = W => W.fixed ? 'fixed' : W.spring ? 'spring' : 'brush', WORD = W => W.tools === 1 && W.brush ? 'brush' : 'pen';
+const NOPAL = W => W.pal ? [] : ['palette', 'palframe', 'pb', 'pt', 'pf', 'sticker', ...(W.jars ? [] : ['bm4', 'bm5', 'bm6'])], TOOL = W => W.spring ? 'spring' : W.fixed ? 'fixed' : 'brush', WORD = W => W.tools === 1 && W.brush ? 'brush' : 'pen';
 const SIZE = W => !W.a5 ? 'a4' : W.pal ? 'a5p' : W.jars && TOOL(W) !== 'spring' ? 'a5j' : 'a5', PENT = {tool_pen95: '#3b6fd6', tool_penswap: '#3b6fd6'}, BEDFIT = ['base', 'hl', 'hr', 'clip', 'carr'];
 const ONE = W => W.one && !W.two, DIAG = W => ONE(W) ? 'corner to corner' : '';   // only the Ender 5 itself: its print area is 220 x 220
 export const PAGES = [
@@ -34,19 +34,19 @@ export const PAGES = [
   views: [{src: 'cover', box: [0, 0, 100, 100], az: 28, el: 27, zoom: 1.42, shift: [330, 215], tint: {...PENS, ...RIG, tool_pen: '#3aa655', dock: NEWC(), station: NEWC(), t0_fr: NEWC(), t2_fr: NEWC(), t3_fr: NEWC(), tool_fr: NEWC(), t0_carr: NEWC(), t2_carr: NEWC(), t3_carr: NEWC(), tool_carr: NEWC(), base: NEWC(), cardmod: NEWC(), frame: NEWC(), palette: NEWC(), palframe: NEWC(), clip: NEWC()}}]},
 
 {id: 'choose', kind: 'choose', title: 'Choose your setup', text: 'Pick what you want from each row. You then know what to buy, what to print and which steps to follow.',
-  live: 'Tap what you want to build. The manual then shows only the steps you need. You can tap more than one.',
+  live: 'Tap what you want to build. The manual then shows only the steps you need. You can tap more than one. One spring pen, swapped by hand, is picked for you.',
   rows: [{q: 'How big do you want to draw?', note: 'You can make both and swap them on the bed.', opts: [
       {k: 'a5', name: 'A5 card', text: 'A frame holds the card down. For pens and brushes.', print: '01, 02, 03, 05', steps: ['magnets-bed', 'base', 'modules', 'card'], view: {src: 'card', az: 30, el: 34, explode: 0, tint: {base: NEWC(), cardmod: NEWC(), frame: NEWC(), palette: NEWC(), palframe: NEWC(), clip: NEWC()}}},
       {k: 'a4', name: 'A4 sheet', text: 'Magnets hold the paper on an acrylic plate. For pens only.', print: '25d, 05', steps: ['a4'], view: {src: 'a4', az: 30, el: 34, explode: 0, tint: {hl: NEWC(), hr: NEWC(), clip: NEWC()}}}]},
-    {q: 'What do you draw with?', note: 'All three click onto the same dock. You can make more than one.', opts: [
+    {q: 'What do you draw with?', note: 'Start with one spring pen. All three click onto the same dock.', opts: [
+      {k: 'spring', name: 'Spring pen', text: 'For 10 mm pens. Springs press it down, and you tune the pressure.', print: '18d, 19e for each pen', steps: ['spring-carriage', 'spring-frame', 'spring-join'], view: {src: 'swap_join', az: 34, el: 16, explode: 0, tint: {penswap: '#3b6fd6', fr19: NEWC(), carr18: '#ffe08a'}}},
       {k: 'fixed', name: 'Fixed pen', text: 'The least to build. Nothing gives way, so you must calibrate the height precisely.', print: '16 for each pen', steps: ['pen'], view: {src: 'pen_cart', az: 38, el: 14, explode: 0, tint: {pen95: '#3b6fd6', pencart: NEWC()}}},
-      {k: 'brush', name: 'Brush', text: 'Gravity presses it down. For A5 only.', print: '07, 08', steps: ['brush'], view: {src: 'click_brush', az: 38, el: 14, explode: 0, only: ['cart', 'plunger', 'brush'], tint: {cart: NEWC(), plunger: NEWC()}}},
-      {k: 'spring', name: 'Spring pen', text: 'Springs press it down. You tune the pressure. More to build.', print: '18d, 19e for each pen', steps: ['spring-carriage', 'spring-frame', 'spring-join'], view: {src: 'swap_join', az: 34, el: 16, explode: 0, tint: {penswap: '#3b6fd6', fr19: NEWC(), carr18: '#ffe08a'}}}]},
+      {k: 'brush', name: 'Brush', text: 'Gravity presses it down. For A5 only.', print: '07, 08', steps: ['brush'], view: {src: 'click_brush', az: 38, el: 14, explode: 0, only: ['cart', 'plunger', 'brush'], tint: {cart: NEWC(), plunger: NEWC()}}}]},
     {q: 'Where is the paint?', note: 'Only for a brush. Both trays are optional.', opts: [
       {k: 'pal', name: 'Flat palette', text: 'Six colours on a sticker that you throw away.', print: '04b, 04c', view: {src: 'card', az: 30, el: 34, explode: 0, only: ['palette', 'palframe', 'sticker'], tint: {palette: NEWC(), palframe: NEWC()}}},
       {k: 'jars', name: 'Jam jars', text: 'A tray for five small jam jars.', print: '04', view: {src: 'card_jars', az: 30, el: 26, explode: 0, only: ['tray', 'jar'], tint: {tray: NEWC()}}},
       {k: 'none', name: 'No tray', text: 'You keep the paint next to the printer.', print: 'nothing extra', view: {src: 'click_brush', az: 38, el: 14, explode: 0, only: ['brush', 'plunger']}}]},
-    {q: 'Who swaps the pens?', note: 'You can add the station later.', opts: [
+    {q: 'Who swaps the pens?', note: 'Start by hand. You can add the station later.', opts: [
       {k: 'hand', name: 'You, by hand', text: 'The printer waits while you click the next holder on. Works with every holder.', print: 'nothing extra', view: {src: 'click', az: 42, el: 18, explode: .7, hide: ['cm'], noguides: 1, tint: {pen95: '#3b6fd6', pencart: NEWC(), dock: NEWC()}}},
       {k: 'auto', name: 'The printer', text: 'A station parks up to four pens. For spring pens only.', print: '22d', steps: ['station', 'load'], view: {src: 'parked', az: 150, el: 26, tint: {...PENS, ext: '#a4abb6', station: NEWC(), t0_fr: NEWC(), t1_fr: NEWC(), t2_fr: NEWC(), t3_fr: NEWC()}, fit: ['station', 't']}}]},
     {q: 'Where do you print the parts?', note: 'A second 3D printer is optional.', opts: [
@@ -159,7 +159,7 @@ export const PAGES = [
   need: [['m5x20', 4], ['nut5', 4], ['key', '4']], note: 'The corner post closes the slot, so loosen the beam at one end to get the nuts in. Or use M5 drop-in T-nuts.'},
 
 {id: 'click', part: 'Pen or brush', title: 'Click the holder onto the dock', text: W => 'The two cones line it up and the magnets hold it. ' + (W.hand ? 'Every holder clicks on the same way, so you can swap tools by hand.' : 'Try it by hand first. Later the printer does it for you.'),
-  views: W => { const k = ['fixed', 'brush', 'spring'].filter(t => W[t]), w = 100 / k.length, V = {fixed: ['click', '16', [-20, -64, 56]], brush: ['click_brush', '07', [-14, -72, 56]], spring: ['click_spring', '19e', [-22, -64, 56]]};
+  views: W => { const k = ['spring', 'fixed', 'brush'].filter(t => W[t]), w = 100 / k.length, V = {fixed: ['click', '16', [-20, -64, 56]], brush: ['click_brush', '07', [-14, -72, 56]], spring: ['click_spring', '19e', [-22, -64, 56]]};
     return k.map((t, i) => ({src: V[t][0], cap: t, box: [i * w, 0, w - 1, 100], az: 42, el: 18, pad: 1.1, hide: ['cm'], tint: {pen95: '#3b6fd6', penswap: '#3b6fd6', carr18: '#ffe08a'}, lines: k.length < 3 ? [[[24, -84, 2], [24, -34, 2]]] : [], labels: [...(i ? [] : [{at: [22, -13, 60], t: '06b', d: [40, -80]}]), {at: V[t][2], t: V[t][1], d: [-30, -70]}]})); }, need: [],
   warn: 'Take the holder off again before you home the printer.'},
 
@@ -180,9 +180,9 @@ export const PAGES = [
   warn: [['fixed', 'Get Z right to 0.1 mm. This holder does not give way.']]},
 
 {id: 'pressure', part: 'First drawing', kind: 'cols', title: 'Set the pressure', text: 'The pen-down depth in the Settings tab is how far the head goes on after the tip touches the paper. The right depth depends on your holder.',
-  cols: [{for: 'fixed', name: 'Fixed pen', big: '0.2 to 0.5 mm', text: 'Nothing gives way, so every tenth of a millimetre counts. Calibrate the height precisely, and again each time you change the pen. The standard depth of 1 mm is too much.', view: {src: 'press_fixed', tint: {pen95: '#3b6fd6', pencart: NEWC()}}},
-    {for: 'brush', name: 'Brush', big: '1 mm', text: 'The plunger floats, so gravity sets the pressure and not the depth. For more pressure, put M8 nuts on the collar.', view: {src: 'press_brush', tint: {cart: NEWC(), plunger: '#ffe08a'}, lines: [[[22, -28, 118], [22, -28, 78]]]}},
-    {for: 'spring', name: 'Spring pen', big: '1 to 3 mm', text: 'The deeper it goes, the harder the springs press. Start at 1 mm and go deeper until the line is even.', view: {src: 'press_spring', tint: {penswap: '#3b6fd6', fr19: NEWC(), carr18: '#ffe08a'}, lines: [[[24, -28, 106], [24, -28, 68]]]}}]},
+  cols: [{for: 'spring', name: 'Spring pen', big: '1 to 3 mm', text: 'The deeper it goes, the harder the springs press. Start at 1 mm and go deeper until the line is even.', view: {src: 'press_spring', tint: {penswap: '#3b6fd6', fr19: NEWC(), carr18: '#ffe08a'}, lines: [[[24, -28, 106], [24, -28, 68]]]}},
+    {for: 'fixed', name: 'Fixed pen', big: '0.2 to 0.5 mm', text: 'Nothing gives way, so every tenth of a millimetre counts. Calibrate the height precisely, and again each time you change the pen. The standard depth of 1 mm is too much.', view: {src: 'press_fixed', tint: {pen95: '#3b6fd6', pencart: NEWC()}}},
+    {for: 'brush', name: 'Brush', big: '1 mm', text: 'The plunger floats, so gravity sets the pressure and not the depth. For more pressure, put M8 nuts on the collar.', view: {src: 'press_brush', tint: {cart: NEWC(), plunger: '#ffe08a'}, lines: [[[22, -28, 118], [22, -28, 78]]]}}]},
 
 {id: 'load', for: 'auto', part: 'Upgrades', title: 'Line the station up and load it', text: 'Put a pen on the head and move it to X 81.25, Y 0. Slide the station until the pen drops into port 2, then tighten the bolts. Load the other ports by hand.',
   views: [{src: 'align', hide: ['head_carriage'], box: [0, 0, 100, 50], az: 150, el: 28, tint: {head_pen: '#3aa655', ext: '#a4abb6'}, fit: ['station', 'head'], labels: [{at: [81.25, 0, 63], t: 'X 81.25', d: [-130, -20], q: 1}]},
@@ -195,7 +195,7 @@ export const PAGES = [
 ];
 function NEWC() { return '#ffc933'; }
 export const TAG = {'': 'Everyone', a5: 'A5', a4: 'A4', fixed: 'Fixed pen', brush: 'Brush', spring: 'Spring pen', auto: 'Pen station', hand: 'By hand', pal: 'Palette', jars: 'Jam jars', none: 'No tray', one: 'Ender 5', two: 'Second printer', whole: 'One piece', split: 'Split'};
-export const KEYS = ['a5', 'a4', 'fixed', 'brush', 'spring', 'pal', 'jars', 'none', 'hand', 'auto', 'two', 'one', 'whole', 'split'];  // the choices, in the order of the page
+export const KEYS = ['a5', 'a4', 'spring', 'fixed', 'brush', 'pal', 'jars', 'none', 'hand', 'auto', 'two', 'one', 'whole', 'split'];  // the choices, in the order of the page
 let n = 0; for (const p of PAGES) if (p.part) p.n = ++n;
 export const stepNo = id => PAGES.find(p => p.id === id).n;
 // W says what is shown: {a5, a4, fixed, brush, spring, hand, auto: true or false, pal, jars, none, one, two, whole, split, tools, sizes, paints: how many, print}. A field may be a function of W; anything with `for` belongs to that choice.
