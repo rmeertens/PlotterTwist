@@ -6,8 +6,8 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '..', 'images', 'manual')
 os.makedirs(os.path.join(HERE, 'steps'), exist_ok=True)
-for f in sorted(glob.glob(os.path.join(SRC, '[0-9][0-9]_*.png'))):
-    n = os.path.basename(f)[:2]
+for f in sorted(glob.glob(os.path.join(SRC, '[0-9][0-9]_*.png'))) + [os.path.join(SRC, '00e_join.png')]:
+    n = os.path.basename(f)[:2].replace('00', 'join')     # the page about the split parts has no number
     if n in ('03', '17'):       # these pages are only text
         continue
     im = Image.open(f).convert('RGB'); a = np.asarray(im).min(2) < 245
