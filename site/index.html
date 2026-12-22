@@ -161,14 +161,15 @@ nav .scroll a{padding:12px 8px}}
 <h2>What it can draw</h2>
 <p class="lead">Any SVG drawing, plus letters and cards you make in the control panel. It works with ordinary pens, so the result looks written and not printed.</p>
 <div class="show">
-<figure><div class="paper"><svg data-art="letter" viewBox="-2 0 194 124"></svg></div><figcaption><b>Letters in handwriting</b>19 single-line fonts, with a wobble setting so no two letters are quite alike. Kanji, kana and emoji work too.</figcaption></figure>
+<figure><div class="paper"><img src="photos/street_map.jpg" width="1400" height="987" loading="lazy" alt="A plotted city map, with fine black streets and routes in red"></div><figcaption><b>Detailed maps</b>Hundreds of fine streets in black, with routes in red on top.</figcaption></figure>
 <figure><div class="paper"><img src="photos/christmas_card.jpg" width="1400" height="987" loading="lazy" alt="A plotted Christmas card with a green tree, a seal and a fox in Santa hats, blue stars and the words Merry Christmas, the pen plotter works great!"></div><figcaption><b>Christmas cards</b>Drag trees, stars, snowmen, animals and text onto a card. Each colour is a pen.</figcaption></figure>
 <figure><div class="paper"><img src="photos/test_card.jpg" width="1400" height="987" loading="lazy" alt="The plotted test card: fine rings and a braid in black, blue, green and red, with rulers around them"></div><figcaption><b>Several colours that line up</b>This is the test card. It shows how far each pen is off, so you can correct it.</figcaption></figure>
 <figure class="tall"><div class="paper"><img src="photos/brush_tree.jpg" width="1000" height="1418" loading="lazy" alt="A tree painted with a brush in yellow, green, blue and purple strokes"></div><figcaption><b>Brush strokes</b>A real brush painted this tree. The head lifts during each stroke, so it starts thick and ends in a point.</figcaption></figure>
 </div>
-<p class="note">The letter is a drawing file made with PlotterTwist's own tools. The other three are photos of real cards.</p>
+<p class="note">These are photos of real cards.</p>
 <div class="two">
 <div><h3>Also handy</h3><ul>
+<li>Write letters in 19 single-line fonts, with a wobble setting so no two are quite alike. Kanji, kana and emoji work too.</li>
 <li>Queue several cards and click the printer's knob when the next one is in place.</li>
 <li>Preview a drawing line by line before the pen touches paper.</li>
 <li>Draw on A5 cards or A4 sheets, each with its own saved settings.</li>
@@ -286,7 +287,7 @@ const el=(p,t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.set
 // ---------- still drawings
 for(const s of document.querySelectorAll('svg[data-art]')){
   const word=s.dataset.art==='word';
-  if(!word)s.setAttribute('role','img'),s.setAttribute('aria-label',{letter:'A letter in joined handwriting, with a line of Japanese and three small drawings'}[s.dataset.art]);
+  
   for(const [c,p] of ART[s.dataset.art])el(s,'polyline',{points:p,fill:'none',stroke:word?'#fff':c,'stroke-width':word?1.3:.6,'stroke-linecap':'round','stroke-linejoin':'round'});
 }
 
