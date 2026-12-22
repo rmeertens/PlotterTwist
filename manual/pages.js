@@ -12,9 +12,9 @@ export const hwName = k => HW[k].replaceAll(' × ', '\u00a0×\u00a0'); // sizes 
 // Where to buy: [name, link id or address, note]. An id is an Amazon product; render.py also writes this list to shopping.json.
 const uk = (name, id, note = '') => ({name, url: id.startsWith('http') ? id : 'https://www.amazon.co.uk/dp/' + id, note}), us = (name, id, note = '') => ({name, url: id.startsWith('http') ? id : 'https://www.amazon.com/dp/' + id, note});
 export const SHOP = [
-  {what: 'Magnet 12 × 3 mm', icon: 'mag12', for: [], need: '4, and 2 or 4 for each holder', uk: uk('25 magnets, 12 × 3 mm', 'B0F89LXP53'), us: us('Boom, 50 magnets, N42', 'B075RCNTV6')},
-  {what: 'M3 × 8, M3 × 10 and M3 nuts', icon: 'm3x10', for: [], need: '3, and 3 or 8 for each pen', uk: uk('M3 set, 520 pieces', 'B0DHCR94ZG'), us: us('DOOARC M3/M4/M5 set, 1777 pieces', 'B0HCLB898L')},
-  {what: 'Magnet 6 × 2 mm', icon: 'mag6', for: ['a5'], need: '33, or 44 with a brush', uk: uk('100 magnets, 6 × 2 mm', 'B0F4BZ447N'), us: us('kkhouse, 100 magnets, N35', 'B096RFNYD9')},
+  {what: 'Magnet 12 × 3 mm', icon: 'mag12', for: [], need: [['', 'dock 4'], ['fixed', 'fixed pen 4 each'], ['brush', 'brush 4'], ['spring', 'spring pen 2 each']], uk: uk('25 magnets, 12 × 3 mm', 'B0F89LXP53'), us: us('Boom, 50 magnets, N42', 'B075RCNTV6')},
+  {what: 'M3 × 8, M3 × 10 and M3 nuts', icon: 'm3x10', for: [], need: [['', 'dock 3'], ['fixed', 'fixed pen 3 each'], ['brush', 'brush 2 nuts'], ['spring', 'spring pen 8 each']], uk: uk('M3 set, 520 pieces', 'B0DHCR94ZG'), us: us('DOOARC M3/M4/M5 set, 1777 pieces', 'B0HCLB898L')},
+  {what: 'Magnet 6 × 2 mm', icon: 'mag6', for: ['a5'], need: [['', 'bed 30'], ['brush', 'palette 14']], uk: uk('100 magnets, 6 × 2 mm', 'B0F4BZ447N'), us: us('kkhouse, 100 magnets, N35', 'B096RFNYD9')},
   {what: 'Magnet 25 × 8 × 2 mm', icon: 'magbar', for: ['a4'], need: '28', uk: uk('Spider Magnetics, 5 magnets, N52', 'B00WGA4U08', 'buy 6 packs'), us: us('A-Rating, 10 magnets, N52', 'https://a-rating.com/product/neodymium-block-magnets-25-mm-long-8-mm-wide/', 'not on Amazon; buy 3 packs')},
   {what: 'Acrylic A4, 6 mm thick', icon: null, for: ['a4'], need: '1', uk: uk('CrestGlass, 297 × 210 × 6 mm', 'B00LHV83QE'), us: us('Yana, 6 mm, cut to size', 'B0F1DWRZCR', 'order 297 × 210 mm')},
   {what: 'M3 set screws, 5 and 8 mm', icon: 'g3x8', for: ['brush'], need: '1 of each', uk: uk('M3 set screws, 20 per size', 'B08G8KX5WT', 'choose M3x5 and M3x8, CupPoint'), us: us('M3 set screw set, 200 pieces', 'B07STW1PND')},
@@ -24,6 +24,8 @@ export const SHOP = [
   {what: 'M5 × 20 screw', icon: 'm5x20', for: ['auto'], need: '4', uk: uk('A2 steel, 5 screws', 'B08KHMN2GL'), us: us('Glarks M3/M4/M5 set, 510 pieces', 'B08HHZHXTP', 'has the nuts too')},
   {what: 'M5 nut', icon: 'nut5', for: ['auto'], need: '4', uk: uk('A2 steel, 20 nuts', 'B0080VPFGA'), us: us('In the Glarks set', 'B08HHZHXTP')}];
 
+const NOPAL = W => W.brush ? [] : ['palette', 'palframe', 'pb', 'pt', 'pf', 'sticker', 'bm4', 'bm5', 'bm6'], TOOL = W => W.fixed ? 'fixed' : W.spring ? 'spring' : 'brush', WORD = W => W.tools === 1 && W.brush ? 'brush' : 'pen';
+const SIZE = W => W.a5 ? W.brush ? 'a5p' : 'a5' : 'a4', PENT = {tool_pen95: '#3b6fd6', tool_penswap: '#3b6fd6'}, BEDFIT = ['base', 'hl', 'hr', 'clip', 'carr'];
 export const PAGES = [
 {id: 'cover', kind: 'cover', title: 'PlotterTwist', text: 'Turn an old Ender 5 into a machine that draws and paints',
   views: [{src: 'cover', box: [0, 0, 100, 100], az: 28, el: 27, zoom: 1.42, shift: [330, 215], tint: {...PENS, ...RIG, tool_pen: '#3aa655', dock: NEWC(), station: NEWC(), t0_fr: NEWC(), t2_fr: NEWC(), t3_fr: NEWC(), tool_fr: NEWC(), t0_carr: NEWC(), t2_carr: NEWC(), t3_carr: NEWC(), tool_carr: NEWC(), base: NEWC(), cardmod: NEWC(), frame: NEWC(), palette: NEWC(), palframe: NEWC(), clip: NEWC()}}]},
@@ -41,12 +43,12 @@ export const PAGES = [
       {k: 'hand', name: 'You, by hand', text: 'The printer waits while you click the next holder on. Works with every holder.', print: 'nothing extra', view: {src: 'click', az: 42, el: 18, explode: .7, hide: ['cm'], noguides: 1, tint: {pen95: '#3b6fd6', pencart: NEWC(), dock: NEWC()}}},
       {k: 'auto', name: 'The printer', text: 'A station parks up to four pens, and the printer swaps them itself. For spring pens only.', print: '22d', steps: ['station', 'load'], view: {src: 'parked', az: 150, el: 26, tint: {...PENS, ext: '#a4abb6', station: NEWC(), t0_fr: NEWC(), t1_fr: NEWC(), t2_fr: NEWC(), t3_fr: NEWC()}, fit: ['station', 't']}}]}]},
 
-{id: 'hardware', kind: 'grid', title: 'What to buy', text: 'Everyone needs the first box. Add the boxes for the choices you made.', cols: 14,
-  more: [{head: 'Everyone', span: 3, cells: [['mag12', 4], ['m3x10', 3]]}, {head: 'A5', for: 'a5', span: 3, cells: [['mag6', 33]]}, {head: 'A4', for: 'a4', span: 3, cells: [['magbar', 28]]},
+{id: 'hardware', kind: 'grid', title: 'What to buy', text: W => W.print ? 'Everyone needs the first box. Add the boxes for the choices you made.' : 'Everything for the setup you chose.', cols: 14,
+  more: [{head: 'Everyone', span: 3, cells: [['mag12', 4], ['m3x10', 3]]}, {head: 'A5', for: 'a5', span: 3, cells: [['mag6', 30]]}, {head: 'A4', for: 'a4', span: 3, cells: [['magbar', 28]]},
     {head: 'Fixed pen, for each pen', for: 'fixed', span: 5, cells: [['mag12', 4], ['m3x10', 3], ['nut3', 3]]},
-    {head: 'Brush', for: 'brush', span: 7, cells: [['mag6', 11], ['mag12', 4], ['g3x8', 1], ['g3x5', 1], ['nut3', 2]]}, {head: 'Pen station', for: 'auto', span: 7, cells: [['m5x20', 4], ['nut5', 4]]},
+    {head: 'Brush', for: 'brush', span: 7, cells: [['mag6', 14], ['mag12', 4], ['g3x8', 1], ['g3x5', 1], ['nut3', 2]]}, {head: 'Pen station', for: 'auto', span: 7, cells: [['m5x20', 4], ['nut5', 4]]},
     {head: 'Spring pen, for each pen', for: 'spring', span: 14, cells: [['pin0', 2], ['bearing0', 2], ['coil0', 2], ['m3x10', 4], ['m3x8', 4], ['nut3', 8], ['mag12', 2]]}],
-  foot: 'Everyone needs a 2.5 mm hex key and superglue. A brush also needs a 1.5 mm key, and the station a 4 mm key. For A4 you need a 6 mm acrylic plate of 297 × 210 mm.'},
+  foot: W => ['You also need a 2.5 mm hex key and superglue.', W.brush && 'The brush needs a 1.5 mm hex key.', W.auto && 'The pen station needs a 4 mm hex key.', W.a4 && 'A4 needs a 6 mm acrylic plate of 297 × 210 mm.'].filter(Boolean).join(' ')},
 
 {id: 'shop', kind: 'shop', title: 'Where to buy', text: 'Suggestions on Amazon in the UK and the US. Any product of the same size works.',
   foot: 'Found on 22 December 2026. Only the size and the pack were compared, from the search results. Check both, and the price, before you order.'},
@@ -58,14 +60,17 @@ export const PAGES = [
   foot: '0.2 mm layers, at least 4 walls, 15 to 20 % infill. Start with one clip and the dock, and check that they fit your printer.'},
 
 {id: 'magnets-bed', for: 'a5', part: 'Magnets', title: 'Glue the magnets in the bed parts', text: 'Glue one magnet of each pair. Let the second one snap onto it, then glue that one into the other part. This way every pair attracts.',
-  views: [{src: 'magnets_bed', box: [0, 0, 100, 100], az: 32, el: 21, plain: true, corner: {frame: []}, guideFor: ['bm', 'cb', 'ct', 'fm'], arrows: false, tint: {base: NEWC(), cardmod: NEWC(), frame: NEWC()}, pad: 1.13,
-    labels: [{at: [227, 53, 134], t: '03', d: [40, 34]}, {at: [232, 60, 74], t: '02', d: [40, 34]}, {at: [235, 10, 3], t: '01', d: [40, 24]}, {at: 'fm0', t: '11×', d: [-80, 6], q: 1}, {at: 'ct0', t: '11×', d: [-80, 4], q: 1}, {at: 'cb3', t: '4×', d: [70, 50], q: 1}, {at: 'bm4', t: '7×', d: [-150, 10], q: 1}]}],
-  need: [['mag6', 33]], warn: 'Check every magnet before the glue sets. A turned magnet pushes the parts away from each other.'},
+  views: [{src: 'magnets_bed', box: [0, 0, 100, 100], az: 32, el: 21, plain: true, corner: {frame: []}, guideFor: ['bm', 'cb', 'ct', 'fm'], arrows: false, tint: {base: NEWC(), cardmod: NEWC(), frame: NEWC()}, pad: 1.13, hide: NOPAL,
+    labels: [{at: [227, 53, 134], t: '03', d: [40, 34]}, {at: [232, 60, 74], t: '02', d: [40, 34]}, {at: [235, 10, 3], t: '01', d: [40, 24]}, {at: 'fm0', t: '11×', d: [-80, 6], q: 1}, {at: 'ct0', t: '11×', d: [-80, 4], q: 1}, {at: 'cb3', t: '4×', d: [70, 50], q: 1}, {at: 'bm0', t: '4×', d: [-90, 40], q: 1}, {at: 'bm4', t: '3×', d: [-120, 60], q: 1, for: 'brush'}]}],
+  need: [['mag6', 30], ['mag6', 3, 'brush', 'hold the palette']], warn: 'Check every magnet before the glue sets. A turned magnet pushes the parts away from each other.'},
 
-{id: 'magnets-tools', part: 'Magnets', title: 'Glue the magnets in the dock, holder and palette',  text: 'Glue them in pairs again. The brush holder (07) and the pen holder (16) have the same four pockets.',
-  views: [{src: 'magnets_palette', box: [0, 0, 56, 100], az: 34, el: 30, plain: true, arrows: false, corner: {palframe: []}, tint: {palette: NEWC(), palframe: NEWC()}, labels: [{at: 'palframe', t: '04c', d: [60, -130]}, {at: 'palette', t: '04b', d: [40, 130]}, {at: 'pf0', t: '4×', d: [-10, -100], q: 1}, {at: 'pt0', t: '4×', d: [-20, 90], q: 1}, {at: 'pb1', t: '3×', d: [-40, 80], q: 1}]},
-    {src: 'magnets_head', box: [56, 0, 44, 100], az: 48, el: 22, plain: true, arrows: false, corner: {cart: []}, far_: {cart: 1.25}, tint: {dock: NEWC(), cart: NEWC()}, labels: [{at: [10, -5, 62], t: '06b', d: [-20, -90]}, {at: [-14, -92, 56], t: '07', d: [-40, -70]}, {at: 'dm0', t: '4×', d: [50, 130], q: 1}, {at: 'cm1', t: '4×', d: [20, 100], q: 1}]}],
-  need: [['mag12', 8], ['mag6', 11]], note: 'The palette (04b, 04c) and its small magnets are only for a brush. Spring pens get their magnets in step {spring-frame}.'},
+{id: 'magnets-tools', part: 'Magnets', title: W => 'Glue the magnets in the dock' + (W.brush ? ', holder and palette' : W.fixed ? ' and holder' : ''),
+  text: W => W.fixed || W.brush ? 'Glue one magnet of each pair. Let the second one snap onto it, then glue that one into the other part. This way every pair attracts.' : 'Glue four magnets into the pockets on the front of the dock. The spring pens get theirs in step {spring-frame}.',
+  views: W => [...(W.brush ? [{src: 'magnets_palette', cap: 'brush', capTop: 1, box: [0, 0, 56, 100], az: 34, el: 30, plain: true, arrows: false, corner: {palframe: []}, tint: {palette: NEWC(), palframe: NEWC()}, labels: [{at: 'palframe', t: '04c', d: [60, -130]}, {at: 'palette', t: '04b', d: [40, 130]}, {at: 'pf0', t: '4×', d: [-10, -100], q: 1}, {at: 'pt0', t: '4×', d: [-20, 90], q: 1}, {at: 'pb1', t: '3×', d: [-40, 80], q: 1}]}] : []),
+    {src: W.brush ? 'magnets_head' : 'magnets_head16', box: W.brush ? [56, 0, 44, 100] : [0, 0, 100, 100], az: 48, el: 22, plain: true, arrows: false, corner: {cart: [], pencart: []}, far_: {cart: 1.25, pencart: 1.25}, tint: {dock: NEWC(), cart: NEWC(), pencart: NEWC()}, ...(W.fixed || W.brush ? {} : {only: ['dock', 'dm']}),
+      labels: [{at: [10, -5, 62], t: '06b', d: [-20, -90]}, {at: 'dm0', t: '4×', d: [50, 130], q: 1}, ...(W.fixed || W.brush ? [{at: [-14, -92, 56], t: W.fixed && W.brush ? '07 or 16' : W.brush ? '07' : '16', d: [-40, -70]}, {at: 'cm1', t: '4×', d: [20, 100], q: 1}] : [])]}],
+  need: [['mag12', 4, '', 'for the dock'], ['mag12', 4, ['fixed', 'brush'], 'for each holder'], ['mag6', 11, 'brush', 'for the palette']], warn: 'Check every magnet before the glue sets.',
+  note: W => W.fixed || W.brush ? [[['fixed', 'brush'], 'Match every holder to the same dock.'], ['spring', 'These get their magnets in step {spring-frame}.']] : []},
 
 {id: 'firmware', part: 'Printer', kind: 'list', title: 'Install the plotter firmware', text: 'It cannot heat, reaches 25 mm further to the left, and lets you resume with the knob.',
   list: [['Save the old settings', 'Send `M503` to the printer and keep the reply. If it says `Z800`, do not use the ready-made file. Build it from the zip next to it.'],
@@ -87,14 +92,14 @@ export const PAGES = [
     {src: 'base_clips', box: [103.4, 40, 28.4, 36], az: 0, el: 0, explode: 0, only: ['bed', 'glass', 'base', 'clip2'], clip: [0, -1, 0, -75], box_: 1, box3: [[232, 75, -2], 15], inset: 1}],
   need: [], warn: 'Always push the plate against the same stop at the back. Then your calibration stays right.'},
 
-{id: 'modules', for: 'a5', part: 'Bed', title: 'Drop the card holder and palette in', text: 'The large one goes at the back and the narrow one at the front. The magnets pull them into place.',
-  views: [{src: 'modules', box: [0, 0, 100, 100], az: 30, el: 34, labels: [{at: [232, 200, 45], t: '02', d: [60, -30]}, {at: 'palette', t: '04b', d: [0, 0]}]}], need: [], note: 'You only need the palette (04b) for a brush.'},
+{id: 'modules', for: 'a5', part: 'Bed', title: W => W.brush ? 'Drop the card holder and palette in' : 'Drop the card holder in', text: W => W.brush ? 'The large one goes at the back and the narrow one at the front. The magnets pull them into place.' : 'It goes at the back. The magnets pull it into place.',
+  views: [{src: 'modules', hide: NOPAL, box: [0, 0, 100, 100], az: 30, el: 34, labels: [{at: [232, 200, 45], t: '02', d: [60, -30]}, {at: 'palette', t: '04b', d: [0, 0], for: 'brush'}]}], need: []},
 
-{id: 'card', for: 'a5', part: 'Bed', title: 'Lay the card in and close the frame', text: 'The card lies landscape in its pocket. The frame goes on top with its tab at the back. A sticker and a small frame go on the palette, and each colour gets its own cell.',
-  views: [{src: 'card', box: [0, 0, 100, 100], az: 30, el: 34, labels: [{at: [231, 200, 70], t: '03', d: [50, -40]}, {at: [222, 170, 33], t: 'A5 card', d: [90, 30], q: 1}, {at: [231, 0, 72], t: '04c', d: [60, 10]}, {at: [40, 5, 33], t: 'sticker', d: [-40, 130], q: 1}]}],
-  need: [], note: 'Print the sticker from templates/<wbr>palette_stickers<wbr>_A4.pdf at 100 %. You only need the sticker and 04c for a brush.'},
+{id: 'card', for: 'a5', part: 'Bed', title: 'Lay the card in and close the frame', text: W => 'The card lies landscape in its pocket. The frame goes on top with its tab at the back.' + (W.brush ? (W.tools > 1 ? ' For a brush, a' : ' A') + ' sticker and a small frame go on the palette, and each colour gets its own cell.' : ''),
+  views: [{src: 'card', hide: NOPAL, box: [0, 0, 100, 100], az: 30, el: 34, labels: [{at: [231, 200, 70], t: '03', d: [50, -40]}, {at: [222, 170, 33], t: 'A5 card', d: [90, 30], q: 1}, {at: [231, 0, 72], t: '04c', d: [60, 10], for: 'brush'}, {at: [40, 5, 33], t: 'sticker', d: [-40, 130], q: 1, for: 'brush'}]}],
+  need: [], note: [['brush', 'Print the sticker from templates/<wbr>palette_stickers<wbr>_A4.pdf at 100 %.']]},
 
-{id: 'a4', for: 'a4', part: 'Bed', title: 'Or put the A4 plate on', text: 'Two holders take the place of the base plate, and the four clips hold them. The acrylic plate lies between them. Magnets on top hold the paper down.',
+{id: 'a4', for: 'a4', part: 'Bed', title: W => W.a5 ? 'Or put the A4 plate on' : 'Put the A4 plate on', text: W => (W.a5 ? 'Two holders take the place of the base plate, and the four clips hold them.' : 'Lay the two holders on the glass, and push two clips per side over them.') + ' The acrylic plate lies between them. Magnets on top hold the paper down.',
   views: [{src: 'a4', box: [0, 0, 100, 100], az: 28, el: 32, pad: 1.16, arrowAt: .5, labels: [{at: [-34, 3, 45], t: '25d', d: [-30, 70]}, {at: [268, 3, 45], t: '25d', d: [60, 60]}, {at: [266, 60, 60], t: '6 mm acrylic, A4', d: [120, -20], q: 1}, {at: [266, 180, 87], t: 'paper', d: [90, 0], q: 1}]}],
   need: [['magbar', 28]], note: 'Glue 14 magnets into the slots, all the same way up. Test the other 14 and mark the side that attracts. Then choose the A4 setup in the Settings tab.'},
 
@@ -115,7 +120,7 @@ export const PAGES = [
 {id: 'spring-frame', for: 'spring', part: 'Upgrades', title: 'Spring pen: the frame', text: 'Push the four nuts in from the sides and start the four screws, but leave the holes for the pins open. Glue magnets into two of the four pockets, diagonally.',
   views: [{src: 'swap_frame', box: [0, 0, 62, 100], az: 34, el: 22, tint: {fr19: NEWC()}, hide: ['cm'], labels: [{at: [20, -16, 60], t: '19e', d: [60, -90]}]},
     {src: 'swap_frame', box: [62, 12, 38, 76], az: 205, el: 14, only: ['fr19', 'cm'], tint: {fr19: NEWC()}, inset: 1, arrows: false}],
-  need: [['m3x8', 4], ['nut3', 4], ['mag12', 2], ['key', '2.5']], note: 'With all four magnets the pen would hold on too tightly, and the station could not pull it off.'},
+  need: [['m3x8', 4], ['nut3', 4], ['mag12', 2], ['key', '2.5']], note: [['', 'Before you glue a magnet, let it snap onto its place on the dock. Then it attracts.'], ['', 'Use only two. With four, the station could not pull the pen off.']]},
 
 {id: 'spring-join', for: 'spring', part: 'Upgrades', title: 'Spring pen: put it together', text: 'Stand the springs in the carriage and slide it in from the front. Drop the pins through and tighten their four screws. Then slide the pen in and tighten its two screws.',
   views: [{src: 'swap_join', box: [0, 0, 100, 100], az: 34, el: 20, far_: {penswap: .72, pin: .8, carr18: 1.2}, tint: {penswap: '#3b6fd6'}, hide: ['cm', 's_pen'], guideFor: ['carr18', 'pin'], lines: [[[22, -28, 175], [22, -28, 130]]], labels: [{at: [18, -100, 24], t: '18d', d: [60, 20]}, {at: [22, -16, 60], t: '19e', d: [70, 0]}, {at: 'spring0', t: 'springs', d: [-90, -60], q: 1}, {at: 'pin0', t: 'pins', d: [-90, -30], q: 1}]},
@@ -127,23 +132,26 @@ export const PAGES = [
     {src: 'station', box: [103.4, 66, 28.4, 34], az: -90, el: 0, explode: 0, plain: true, tint: {ext: '#a4abb6', station: NEWC(), m5: '#8f98a6'}, clip: [-1, 0, 0, -98], noclip: ['m5'], box3: [[98, -66, 10], 24], inset: 1, noguides: 1, only: ['ext', 'station', 'm5b1', 'm5n1']}],
   need: [['m5x20', 4], ['nut5', 4], ['key', '4']], note: 'The corner post closes the slot, so loosen the beam at one end to get the nuts in. Or use M5 drop-in T-nuts.'},
 
-{id: 'click', part: 'Pen or brush', title: 'Click the holder onto the dock', text: 'The two cones line it up and the magnets hold it. Every holder clicks on the same way, so you can swap tools by hand.',
-  views: [{src: 'click', box: [0, 0, 62, 100], az: 42, el: 18, hide: ['cm'], tint: {pen95: '#3b6fd6'}, lines: [[[24, -84, 2], [24, -34, 2]]], labels: [{at: [22, -13, 60], t: '06b', d: [60, -80]}, {at: [-20, -64, 56], t: '16', d: [-60, -70]}]},
-    {src: 'click_brush', box: [62, 10, 38, 80], az: 42, el: 18, explode: 0, plain: true, tint: {cart: NEWC(), plunger: NEWC()}, labels: [{at: [22, -16, 50], t: 'or the brush', d: [40, -110], q: 1}]}], need: [],
+{id: 'click', part: 'Pen or brush', title: 'Click the holder onto the dock', text: W => 'The two cones line it up and the magnets hold it. ' + (W.hand ? 'Every holder clicks on the same way, so you can swap tools by hand.' : 'Try it by hand first. Later the printer does it for you.'),
+  views: W => { const k = ['fixed', 'brush', 'spring'].filter(t => W[t]), w = 100 / k.length, V = {fixed: ['click', '16', [-20, -64, 56]], brush: ['click_brush', '07', [-14, -72, 56]], spring: ['click_spring', '19e', [-22, -64, 56]]};
+    return k.map((t, i) => ({src: V[t][0], cap: t, box: [i * w, 0, w - 1, 100], az: 42, el: 18, pad: 1.1, hide: ['cm'], tint: {pen95: '#3b6fd6', penswap: '#3b6fd6', carr18: '#ffe08a'}, lines: k.length < 3 ? [[[24, -84, 2], [24, -34, 2]]] : [], labels: [...(i ? [] : [{at: [22, -13, 60], t: '06b', d: [40, -80]}]), {at: V[t][2], t: V[t][1], d: [-30, -70]}]})); }, need: [],
   warn: 'Take the holder off again before you home the printer.'},
 
 {id: 'software', part: 'First drawing', kind: 'list', title: 'Connect the software', text: 'The control panel runs on your computer and talks to the printer through OctoPrint.',
   list: [['Connect the printer', 'Plug its USB cable into the computer that runs OctoPrint.'], ['Tell the panel where OctoPrint is', 'Make a file called `.secrets.env` with two lines: `OCTOPRINT_URL=…` and `OCTOPRINT_KEY=…`'],
     ['Start it', 'Run `python3 server.py` in the project folder.'], ['Open it', 'Go to `http://localhost:8765` in your browser.']], warn: 'Keep the .secrets.env file to yourself. It holds the key to your printer.'},
 
-{id: 'home', part: 'First drawing', title: 'Home the printer without a holder', text: 'To find its zero, the Ender 5 lifts the bed up towards the head and crushes a pen or brush that is still on it. Press Home all, wait until the bed drops, then click the holder on.',
-  views: [{src: 'home_bad', box: [0, 0, 49, 100], az: 24, el: 9, tint: {tool_pen95: '#3b6fd6', tool_pencart: '#f4b6b3'}, mark: 'no', lines: [[[117, -7, -75], [117, -7, -25]]], fit: ['base', 'tool', 'carr', 'bed', 'clip'], pad: 1.12, shift: [0, -60]},
-    {src: 'home_good', box: [51, 0, 49, 100], az: 24, el: 9, mark: 'yes', lines: [[[117, -7, -65], [117, -7, -15]]], fit: ['base', 'carr', 'dock', 'bed', 'clip'], pad: 1.12, shift: [0, -60], like: 0}], need: []},
+{id: 'home', part: 'First drawing', title: 'Home the printer without a holder', text: W => `To find its zero, the Ender 5 lifts the bed up towards the head and crushes a ${W.tools > 1 && W.brush ? 'pen or brush' : WORD(W)} that is still on it. Press Home all, wait until the bed drops, then click the holder on.`,
+  views: W => [{src: `home_bad_${SIZE(W)}_${TOOL(W)}`, box: [0, 0, 49, 100], az: 24, el: 9, tint: {...PENT, tool_pencart: '#f4b6b3', tool_cart: '#f4b6b3', tool_fr19: '#f4b6b3'}, mark: 'no', lines: [[[117, -7, -75], [117, -7, -25]]], fit: [...BEDFIT, 'tool', 'bed'], pad: 1.12, shift: [0, -60]},
+    {src: `home_good_${SIZE(W)}`, box: [51, 0, 49, 100], az: 24, el: 9, mark: 'yes', lines: [[[117, -7, -65], [117, -7, -15]]], fit: [...BEDFIT, 'dock', 'bed'], pad: 1.12, shift: [0, -60], like: 0}], need: []},
 
-{id: 'calibrate', part: 'First drawing', title: 'Tell it where the pen is', text: 'Choose A5 or A4 in the Settings tab. Move the pen until it just touches the card, 3 mm inside the back left corner of the frame. Then fill in the offset.',
-  views: [{src: 'calibrate', box: [0, 0, 60, 100], az: 24, el: 30, tint: {tool_pen95: '#3b6fd6'}, fit: ['base', 'tool', 'carr', 'clip']},
-    {src: 'calibrate', box: [64, 47, 67.8, 53], az: 24, el: 38, inset: 1, tint: {tool_pen95: '#3b6fd6'}, box3: [[24, 194, 9], 16], labels: [{at: [19.5, 199.9, 5.4], t: 'X 19.5  Y 199.9', d: [10, 105], q: 1}]}],
-  need: [], warn: 'On A4, use the middle of the sheet instead: X 117.5, Y 107.5, Z 17.1.', note: 'Offset = printer position (send M114) minus the position of that point: X 19.5, Y 199.9, Z 5. Afterwards, draw the outline from the Settings tab and check that it stays inside the frame.'},
+{id: 'calibrate', part: 'First drawing', title: W => `Tell it where the ${WORD(W)} is`, text: W => { const a5 = '3 mm inside the back left corner of the frame', a4 = 'in the middle of the sheet';
+    return `Choose ${W.sizes > 1 ? 'A5 or A4' : W.a5 ? 'A5' : 'A4'} in the Settings tab. Move the ${WORD(W)} until it just touches the paper, ${W.sizes > 1 ? a5 + ' for A5 and ' + a4 + ' for A4' : W.a5 ? a5 : a4}. Then fill in the offset.`; },
+  views: W => { const two = W.sizes > 1, t = TOOL(W), tint = {...PENT}, V = (z, y, h, p, r, lab) => [{src: `calibrate_${z}_${t}`, cap: z.slice(0, 2), box: [0, y, two ? 52 : 60, h], az: 24, el: 30, tint, fit: [...BEDFIT, 'tool']},
+      {src: `calibrate_${z}_${t}`, box: two ? [55, y, 45, h - 1] : [64, 47, W.need ? 36 : 67.8, 53], az: 24, el: 38, inset: 1, tint, box3: [p, r], labels: [{at: [p[0], p[1], z === 'a4' ? 17.2 : 5.4], t: lab, d: [10, two ? 70 : 105], q: 1}]}];
+    return [...(W.a5 ? V(W.brush ? 'a5p' : 'a5', 0, two ? 49 : 100, [19.5, 199.9, 9], 16, 'X 19.5  Y 199.9') : []), ...(W.a4 ? V('a4', two ? 51 : 0, two ? 49 : 100, [117.5, 107.5, 21], 16, 'X 117.5  Y 107.5') : [])]; },
+  need: [], note: [['', 'Offset = printer position (send M114) minus the position of that point:'], ['a5', 'X 19.5, Y 199.9, Z 5'], ['a4', 'X 117.5, Y 107.5, Z 17.1'], ['', 'Afterwards, draw the outline from the Settings tab and check that it stays on the paper.']],
+  warn: [['fixed', 'Get Z right to 0.1 mm. This holder does not give way.']]},
 
 {id: 'pressure', part: 'First drawing', kind: 'cols', title: 'Set the pressure', text: 'The pen-down depth in the Settings tab is how far the head goes on after the tip touches the paper. The right depth depends on your holder.',
   cols: [{for: 'fixed', name: 'Fixed pen', big: '0.2 to 0.5 mm', text: 'Nothing gives way, so every tenth of a millimetre counts. Calibrate the height precisely, and again each time you change the pen. The standard depth of 1 mm is too much.', view: {src: 'press_fixed', tint: {pen95: '#3b6fd6', pencart: NEWC()}}},
@@ -153,16 +161,22 @@ export const PAGES = [
 {id: 'load', for: 'auto', part: 'Upgrades', title: 'Line the station up and load it', text: 'Put a pen on the head and move it to X 81.25, Y 0. Slide the station until the pen drops into port 2, then tighten the bolts. Load the other ports by hand.',
   views: [{src: 'align', hide: ['head_carriage'], box: [0, 0, 100, 50], az: 150, el: 28, tint: {head_pen: '#3aa655', ext: '#a4abb6'}, fit: ['station', 'head'], labels: [{at: [81.25, 0, 63], t: 'X 81.25', d: [-130, -20], q: 1}]},
     {src: 'parked', box: [0, 50, 100, 50], az: 150, el: 28, tint: {...PENS, ext: '#a4abb6'}, fit: ['station', 't']}],
-  need: [], warn: 'The parked pens hang over the front of the bed. On A4, set the printable area to Y 40 or more. Take the pens out before you paint with a brush.', note: 'Then set every port in the Tools tab. It must be right to 0.25 mm. TOOL_POSITIONS.md shows how.'},
+  need: [], warn: [['a4', 'The parked pens hang over the front of the sheet. Set the printable area to Y 40 or more.'], ['brush', 'Take the parked pens out before you paint.']], note: 'Then set every port in the Tools tab. It must be right to 0.25 mm. TOOL_POSITIONS.md shows how.'},
 
-{id: 'draw', part: 'First drawing', title: 'Draw your first card', text: 'Choose a design, press Save & generate, and then Draw.',
-  views: [{src: 'draw', box: [0, 0, 100, 100], az: 24, el: 33, tint: {tool_pen95: '#1d4ed8', tool_pencart: NEWC(), dock: NEWC()}, fit: ['base', 'clip', 'tool', 'carr']}], need: [], note: 'For several cards, add each design to the queue. Lay in a new card and click the knob on the printer to go on.'},
+{id: 'draw', part: 'First drawing', title: W => 'Draw your first ' + (W.a5 ? 'card' : 'sheet'), text: 'Choose a design, press Save & generate, and then Draw.',
+  views: W => [{src: `draw_${SIZE(W)}_${TOOL(W) === 'spring' && !W.hand ? 'auto' : TOOL(W)}`, box: [0, 0, 100, 100], az: 24, el: 33, tint: {tool_pen95: '#1d4ed8', tool_penswap: '#1d4ed8', t0_penswap: '#2b2d33', t2_penswap: '#3aa655', t3_penswap: '#d64545', tool_pencart: NEWC(), tool_cart: NEWC(), tool_fr19: NEWC(), dock: NEWC()}, fit: [...BEDFIT, 'tool']}],
+  need: [], note: [['brush', 'Fill the palette with paint and use the Brush tree tab.'], ['hand', 'With several colours, the printer waits at each change. Click the next pen on, then click the knob.'], ['auto', 'With several colours, the printer takes each pen from its own port.'], ['', 'For several drawings, add them to the queue. Lay in new paper and click the knob to go on.']]},
 ];
 function NEWC() { return '#ffc933'; }
-export const TAG = {a5: 'A5', a4: 'A4', fixed: 'Fixed pen', brush: 'Brush', spring: 'Spring pen', auto: 'Pen station'};
+export const TAG = {'': 'Everyone', a5: 'A5', a4: 'A4', fixed: 'Fixed pen', brush: 'Brush', spring: 'Spring pen', auto: 'Pen station', hand: 'By hand'};
 let n = 0; for (const p of PAGES) if (p.part) p.n = ++n;
 export const stepNo = id => PAGES.find(p => p.id === id).n;
-for (const p of PAGES) for (const k of ['text', 'note', 'warn']) if (p[k]) p[k] = p[k].replace(/\{([\w-]+)\}/g, (_, id) => stepNo(id));
+// W says what is shown: {a5, a4, fixed, brush, spring, hand, auto: true or false, tools, sizes: how many, print}. A field may be a function of W; anything with `for` belongs to that choice.
+export const forW = (f, W) => !f?.length || [].concat(f).some(k => W[k]);
+export function resolve(x, W) { if (typeof x === 'function') return resolve(x(W), W); if (typeof x === 'string') return x.replace(/\{([\w-]+)\}/g, (_, id) => stepNo(id));
+  if (Array.isArray(x)) return x.map(y => resolve(y, W)); return x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, resolve(v, W)])) : x; }
+// the name of a choice, if the page also shows the other ones
+export const tagOf = (f, W) => { const k = [].concat(f || []).filter(k => W[k]); if (!k.length) return ''; const many = k.some(q => ['a5', 'a4'].includes(q) ? W.sizes > 1 : ['fixed', 'brush', 'spring'].includes(q) ? W.tools > 1 : W.hand && W.auto); return many ? k.map(q => TAG[q]).join(', ') : ''; };
 // [6, 7, 8, 12] -> '6 to 8 and 12'
 export function ranges(ids) { const a = ids.map(stepNo).sort((x, y) => x - y), o = []; for (const x of a) { const l = o[o.length - 1]; if (l && l[1] === x - 1) l[1] = x; else o.push([x, x]); }
   const t = o.map(([x, y]) => x === y ? '' + x : y === x + 1 ? x + ', ' + y : x + ' to ' + y); return t.length > 1 ? t.slice(0, -1).join(', ') + ' and ' + t[t.length - 1] : t[0]; }

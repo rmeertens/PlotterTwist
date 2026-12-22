@@ -112,6 +112,8 @@ s.has(one("palette", "04b")).add(PAL[1:4], [(0, 0, -16)], "pb").add(PAL[4:], [(0
 s.add([PALF[0]], [(0, 0, 50)]).add(PALF[1:], [(0, 0, -14)], "pf", "palframe"); s.free = True
 s = step("magnets_head", "Magnets: dock and cartridge")
 s.has(one("dock", "06b")).add(DOCK[1:], [(0, -22, 0)], "dm").add([one("cart", "07")], [(0, -60, 0)]).add(CARTMAG, [(0, 22, 0)], "cm", "cart"); s.free = True
+s = step("magnets_head16", "Magnets: dock and pen holder")
+s.has(one("dock", "06b")).add(DOCK[1:], [(0, -22, 0)], "dm").add([one("pencart", "16")], [(0, -60, 0)]).add(CARTMAG, [(0, 22, 0)], "cm", "pencart"); s.free = True
 
 # =============== printer
 s = step("hotend_off", "Take the hotend off")
@@ -199,16 +201,20 @@ for n in range(4):
     s.add(tool_at(n, 0), [(e, 46, 0), (e, 0, 0), (0, 0, 0)], f"t{n}_")
 s.drop = 1.0                               # in the seat the tool sinks 1.15 mm; checked at 1.0 (free) in build.py
 
+s = step("click_spring", "Click it on (spring pen)")
+s.has(*CARR, *DOCK, *DOCK_SCREWS).add(SW_ALL, [(0, -48, 0)], "fr19")
 
 # =============== scenes that are only drawn (the printer itself is schematic: not measured)
 SCENES = {}
+A4_UP = 17.1 - 5.36                        # the A4 sheet lies higher than the card
 Z_DRAW = 5.36 + 41                         # holder height above the glass when the tip touches the card
 
 
-def printer(px=None, py=None, bed=0.0, tool=None, parked=(), dock=True, card=("card",), station=True, paint=True, rig=True):
-    """px, py: where the tip is on the bed (fixture mm); bed: how far the bed is lowered; parked: ports with a pen."""
-    H = tr(px, py - AY, Z_DRAW); zt = Z_DRAW + 4.1; it = []
-    F = tr(FX, FY, Z_DRAW)
+def printer(px=None, py=None, bed=0.0, tool=None, parked=(), dock=True, card=("card",), station=True, paint=True, rig=True, size="a5p"):
+    """px, py: where the tip is on the bed (fixture mm); bed: how far the bed is lowered; parked: ports with a pen;
+    size: a5 (card only), a5p (card and palette) or a4."""
+    Z = Z_DRAW + (A4_UP if size == "a4" else 0); H = tr(px, py - AY, Z); zt = Z_DRAW + 4.1; it = []
+    F = tr(FX, FY, Z)
     if rig:
         yb = F[1, 3] - 70.5 + 390; y0 = F[1, 3] - 70.5; x0 = -77.5; x1 = 312.5
         for i, (x, y) in enumerate(((x0, y0), (x1, y0), (x0, yb), (x1, yb))): it.append((f"rig_post{i}", "post", tr(x, y, zt + 10 - 520)))
@@ -220,12 +226,13 @@ def printer(px=None, py=None, bed=0.0, tool=None, parked=(), dock=True, card=("c
         gy = H[1, 3] + 22.5; gz = Z_DRAW + 33.9
         it += [("rig_gantry", "ext390", tr(-77.5, gy, gz)), ("rig_yc0", "ycar", tr(x0, gy, zt + 10)), ("rig_yc1", "ycar", tr(x1, gy, zt + 10))]
     else:
-        it += [("rig_gantry", "ext390", tr(-77.5, H[1, 3] + 22.5, Z_DRAW + 33.9))]
+        it += [("rig_gantry", "ext390", tr(-77.5, H[1, 3] + 22.5, Z + 33.9))]
     it += [(f"rig_w{i}", "wheel", H @ tr(x, 2.6, z) @ rot([1, 0, 0], -90)) for i, (x, z) in enumerate(((3.5, 51.5), (-36.5, 51.5), (-15.6, 16.1)))]
     it += moved(CARR + (DOCK + DOCK_SCREWS if dock else []), H) + moved(tool or [], H, "tool_")
     B = tr(0, 0, -bed)
-    it += moved(BED + BASE[:1] + CLIPSET + CARDM[:1] + FRAME[:1] + PAL[:1] + PALF[:1] + [one(c) for c in card], B)
-    if paint: it += moved([one(f"paint{i}") for i in range(6)] + [one("sticker")], B)
+    if size == "a4": it += moved(BED + [one("hl", "25d"), ("hr", "25d", R25)] + CLIPSET + [one("acrylic"), one("a4")] + bars("tl", 17.1, I) + bars("tr", 17.1, R25), B) + moved([one(c) for c in card if c != "card"], tr(0, 0, A4_UP - bed))
+    else: it += moved(BED + BASE[:1] + CLIPSET + CARDM[:1] + FRAME[:1] + (PAL[:1] + PALF[:1] if size == "a5p" else []) + [one(c) for c in card], B)
+    if paint and size == "a5p": it += moved([one(f"paint{i}") for i in range(6)] + [one("sticker")], B)
     if station:
         it += moved(ST + STB, F)
         for n in parked: it += moved(tool_at(n, -1.0), F)
@@ -234,10 +241,15 @@ def printer(px=None, py=None, bed=0.0, tool=None, parked=(), dock=True, card=("c
 
 PENTOOL = PEN16 + PC_NUT + PC_SCR + PEN
 SCENES["cover"] = printer(117.5 + 50, 150, tool=SW_ALL, parked=(0, 2, 3), card=("card", "ink"))
-SCENES["home_bad"] = printer(117.5, 120, bed=-Z_DRAW + 47, tool=PENTOOL, station=False, rig=False, paint=False)
-SCENES["home_good"] = printer(117.5, 120, bed=-14, station=False, rig=False, paint=False)
-SCENES["calibrate"] = printer(19.5, 199.9, tool=PENTOOL, station=False, rig=False, paint=False)
-SCENES["draw"] = printer(*twist_at(.8), tool=PENTOOL, station=False, rig=False, card=("card", "ink_part"))
+TOOLS = dict(fixed=PENTOOL, brush=CART + PLUNGER + PL_NUTS + PL_SCR + BRUSH, spring=SW_ALL)
+for z in ("a5", "a5p", "a4"):                     # one picture for each setup: bed _ tool
+    SCENES[f"home_good_{z}"] = printer(117.5, 120, bed=-14, station=False, rig=False, paint=False, size=z)
+    for t, T in TOOLS.items():
+        if t == "brush" and z != "a5p": continue  # a brush needs the palette
+        SCENES[f"home_bad_{z}_{t}"] = printer(117.5, 120, bed=.64, tool=T, station=False, rig=False, paint=False, size=z)
+        SCENES[f"calibrate_{z}_{t}"] = printer(*((117.5, 107.5) if z == "a4" else (19.5, 199.9)), tool=T, station=False, rig=False, paint=False, size=z)
+        SCENES[f"draw_{z}_{t}"] = printer(*twist_at(.8), tool=T, station=False, rig=False, card=("card", "ink_part"), size=z)
+    SCENES[f"draw_{z}_auto"] = printer(*twist_at(.8), tool=SW_ALL, parked=(0, 2, 3), rig=False, card=("card", "ink_part"), size=z)
 SCENES["align"] = moved(CARR + DOCK + DOCK_SCREWS + SW_ALL, tr(PORTS[1], 0, 0), "head_") + EXT + ST + STB
 SCENES["parked"] = EXT + ST + STB + tool_at(0) + tool_at(1) + tool_at(2) + tool_at(3)
 PAD = [("pad", "pad", I)]

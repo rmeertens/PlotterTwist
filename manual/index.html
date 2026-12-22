@@ -27,11 +27,13 @@ aside p{overflow-wrap:anywhere}
 .row{display:flex;flex-wrap:wrap;gap:8px 30px}.row .cell{width:158px}.row .cell canvas{height:74px}
 .groups{display:grid;grid-template-columns:repeat(12,1fr);gap:20px 30px}
 .tag{display:inline-block;font-size:.5em;letter-spacing:0;line-height:1;padding:.38em .7em;border-radius:99px;background:var(--new);vertical-align:.28em;margin-left:.5em;white-space:nowrap}
+.tag.all{background:#fff;box-shadow:inset 0 0 0 2px var(--ink)}.tag.s{font-size:17px;font-style:normal;font-weight:600;margin:0 .4em .2em 0;vertical-align:.1em}.need .tag.s{margin-top:4px}.tag.cap.top{bottom:auto;top:12%}.tag.cap{position:absolute;left:0;bottom:0;margin:0;font-size:24px;font-weight:600;pointer-events:none}
+#setup{display:flex;gap:10px;align-items:center;padding:8px 28px;background:#fff3cc;font-size:16px}#setup button{font:inherit;font-weight:600;background:none;border:0;padding:4px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;color:inherit}body.live .tag.cap{font-size:16px}body.live .tag.s{font-size:13px}
 .ask{display:grid;grid-template-columns:250px repeat(2,minmax(0,1fr));gap:0 24px;border-top:2px solid var(--ink);padding-top:14px}.ask h3{margin:0;font-size:28px;line-height:1.15}.ask .q p{margin-top:8px;font-size:20px;color:var(--soft)}
 .opt{display:grid;grid-template-columns:210px minmax(0,1fr);gap:18px;align-items:center;text-align:left;font:inherit;color:inherit;background:none;border:0;padding:0;font-size:20px;line-height:1.3}.opt .pic{height:204px}.opt canvas{width:100%;height:100%;display:block}.opt b{display:block;font-size:28px;line-height:1.15;margin-bottom:4px}.opt span{display:block}.opt .f{color:var(--soft);margin-top:4px}
 .ask.n3{grid-template-columns:250px repeat(3,minmax(0,1fr))}.n3 .opt{grid-template-columns:104px minmax(0,1fr);gap:12px}
 .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}.col .pic{position:relative;height:500px;margin-bottom:14px}.col canvas{width:100%;height:100%;display:block}.col svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.col h3{margin:0;font-size:28px;border-top:2px solid var(--ink);padding-top:12px}.col b{font-size:36px;line-height:1.3}.col p{font-size:22px;line-height:1.34}
-.shop{display:grid;grid-template-columns:70px 290px 230px minmax(0,1fr) minmax(0,1fr);font-size:20px;line-height:1.25}.shop>*{border-top:1px solid #c9cdd5;padding:7px 14px 7px 0;min-height:66px}.shop .h{border:0;min-height:0}.shop .w{font-weight:600}.shop small{display:block;font-size:16px;font-weight:400;color:#5a6070}.shop a{color:inherit;text-underline-offset:3px}.shop .cell canvas,.shop .cell svg{width:54px;height:50px}
+.shop{display:grid;grid-template-columns:70px 290px 350px minmax(0,1fr) minmax(0,1fr);font-size:20px;line-height:1.25}.shop>*{border-top:1px solid #c9cdd5;padding:7px 14px 7px 0;min-height:66px}.shop .h{border:0;min-height:0}.shop .w{font-weight:600}.shop small{display:block;font-size:16px;font-weight:400;color:#5a6070}.shop a{color:inherit;text-underline-offset:3px}.shop .cell canvas,.shop .cell svg{width:54px;height:50px}
 .list{list-style:none;padding:0;display:grid;gap:26px;counter-reset:l;max-width:1040px}.list li{border-top:2px solid var(--ink);padding-top:16px;font-size:27px}.list b{display:block;font-size:31px;margin-bottom:4px}
 .k-cover{display:block;padding:0}.k-cover .head{position:absolute;left:56px;top:48px;z-index:1;display:block;max-width:640px}.k-cover h2{font-size:112px;line-height:.95;letter-spacing:-.035em}.k-cover p{font-size:32px;max-width:15em;line-height:1.25;margin-top:18px}.k-cover .stage{position:absolute;inset:0}
 /* the printed pages and pictures: A4 landscape */
@@ -58,7 +60,7 @@ body.live .list li{font-size:21px}body.live .list b{font-size:23px}
 </style></head><body>
 <main id="m"><p style="padding:40px">Loading the 3D model…</p></main>
 <script type="module">
-import {load, View} from './draw.js'; import {PAGES, SHOP, FILES, hwName, TAG, stepNo, ranges} from './pages.js';
+import {load, View} from './draw.js'; import {PAGES, SHOP, FILES, hwName, TAG, stepNo, ranges, resolve, forW, tagOf} from './pages.js';
 const Q = new URLSearchParams(location.search), print = Q.has('print'), M = document.getElementById('m'), $ = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; };
 const code = s => s.replace(/`([^`]+)`/g, '<code>$1</code>'); let views = [];
 // the choices: nothing picked in a row means everything in that row
@@ -66,14 +68,17 @@ const sel = new Set(), any = (...k) => k.some(x => sel.has(x));
 const tool = k => !any('fixed', 'brush', 'spring') || sel.has(k);
 const wanted = f => !f || { a5: !any('a5', 'a4') || sel.has('a5'), a4: !any('a5', 'a4') || sel.has('a4'), brush: sel.has('brush') || !any('fixed', 'brush', 'spring') && (!any('a5', 'a4') || sel.has('a5')),
   fixed: tool('fixed'), spring: tool('spring'), auto: tool('spring') && (!any('hand', 'auto') || sel.has('auto')) }[f];
+const world = () => { const W = {print, need: true, hand: print || !any('hand', 'auto') || sel.has('hand')}; for (const k of ['a5', 'a4', 'fixed', 'brush', 'spring', 'auto']) W[k] = print || !!wanted(k); W.tools = W.fixed + W.brush + W.spring; W.sizes = W.a5 + W.a4; return W; };
+const small = (f, W) => { const t = tagOf(f, W); return t ? `<em class="tag s">${t}</em>` : ''; }; // which choice this line belongs to
+const lines = (x, c, W) => (Array.isArray(x) ? x : x ? [['', x]] : []).filter(([f]) => forW(f, W)).map(([f, t]) => $('p', c, small(f, W) + t));
 let pick = () => {};
 const model = await load(); document.body.className = print ? 'print' : 'live';
 
 function view(box, o, small) {
-  const c = $('canvas'); box.append(c); const {box: b, labels = [], box3, ...opt} = o; delete opt.box_;
+  const c = $('canvas'); box.append(c); const {box: b, labels: L = [], box3, cap, ...opt} = o, W = world(), labels = L.filter(l => forW(l.for, W)); delete opt.box_;
   const v = new View(c, {...opt, ...(box3 ? {box: box3} : {})}); if (v.box) { v.box = box3; v.frame(); } views.push(v); if (small) return v;
   const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'); box.append(svg);
-  const chips = labels.map(l => { const e = $('div', 'chip' + (l.q ? ' q' : '') + (l.bare ? ' bare' : ''), l.t); box.append(e); return e; });
+  const chips = labels.map(l => { const e = $('div', 'chip' + (l.q ? ' q' : '') + (l.bare ? ' bare' : ''), l.t + (tagOf(l.for, W) ? ` (${tagOf(l.for, W).toLowerCase()})` : '')); box.append(e); return e; }); if (cap && tagOf(cap, W)) box.append($('div', 'tag cap' + (o.capTop ? ' top' : ''), tagOf(cap, W)));
   if (o.mark) { const m = $('div', 'mark'); m.innerHTML = o.mark === 'no' ? '<svg viewBox="0 0 40 40"><path d="M7 7L33 33M33 7L7 33" stroke="#c62828" stroke-width="7" stroke-linecap="round"/></svg>' : '<svg viewBox="0 0 40 40"><path d="M5 22L16 33L35 8" fill="none" stroke="#2e7d32" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>'; m.setAttribute('role', 'img'); m.setAttribute('aria-label', o.mark === 'no' ? 'Wrong' : 'Right'); box.append(m); }
   v.onrender = () => { svg.replaceChildren(); const w = c.clientWidth, s = box.parentElement.clientWidth / 1050, moved = v.moved || v.t !== (o.explode ?? 1);
     labels.forEach((l, i) => { const e = chips[i], hid = moved && Array.isArray(l.at); e.style.display = hid ? 'none' : ''; if (hid) return; const [x, y] = v.project(l.at), X = x + l.d[0] * s, Y = y + l.d[1] * s; e.style.left = X + 'px'; e.style.top = Y + 'px';
@@ -85,8 +90,9 @@ const HWV = {mag6: {el: 40}, mag12: {el: 40}, magbar: {el: 40}, pin0: {az: 0, el
 const SCALE = {mag6: 13, mag12: 17, magbar: 30, pin0: 52, bearing0: 14, coil0: 20, m3x10: 16, m3x8: 16, g3x5: 14, g3x8: 14, nut3: 13, nut5: 15, m5x20: 28};
 function hw(box, k) { const v = thumb(box, 'hw_' + k, HWV[k]); const r = SCALE[k] / 2; v.half.set(r, r, r); return v; }
 
-function build(p) {
-  const e = $('section', 'page k-' + (p.kind || 'step')); e.id = p.id; const h = $('div', 'head' + (p.n ? '' : ' plain')); if (p.n) h.append($('div', 'num', p.n)); const t = $('div'); t.append($('h2', '', p.title + (p.for ? ` <span class="tag">${TAG[p.for]}</span>` : '')), $('p', '', !print && p.live || p.text)); h.append(t); e.append(h);
+function build(p0) {
+  const W = world(), p = resolve(p0, W);
+  const e = $('section', 'page k-' + (p.kind || 'step')); e.id = p.id; const h = $('div', 'head' + (p.n ? '' : ' plain')); if (p.n) h.append($('div', 'num', p.n)); const t = $('div'); t.append($('h2', '', p.title + (p.n ? ` <span class="tag${p.for ? '' : ' all'}">${TAG[p.for || '']}</span>` : '')), $('p', '', !print && p.live || p.text)); h.append(t); e.append(h);
   const todo = [];
   if (p.kind === 'grid' || p.kind === 'prints') { const b = $('div', 'body'); e.append(b); const cell = ([k, q, s], prints) => { const c = $('div', 'cell'); todo.push(() => { if (prints) { const v = thumb(c, 'print_' + k, {az: 32, el: 36, tint: {part: '#ffc933'}}); } else hw(c, k); c.append($('b', '', q + '×' + (prints ? ' &nbsp;' + k : '')), $('span', '', prints ? (s || '') : hwName(k) + (s ? '<br>' + s : ''))); if (prints) c.append($('span', 'f', FILES[k].replaceAll('_', '_<wbr>'))); }); return c; };
     const gs = $('div', 'groups'); gs.style.gridTemplateColumns = `repeat(${p.cols},minmax(0,1fr))`; b.append(gs);
@@ -96,7 +102,7 @@ function build(p) {
     for (const h of ['', 'Part', 'You need', 'Amazon UK', 'Amazon US']) t.append($('b', 'h', h));
     const link = o => `<a href="${o.url}" target="_blank" rel="noopener">${o.name}</a>${o.note ? `<small>${o.note}</small>` : ''}`;
     for (const r of SHOP.filter(r => !r.for.length || r.for.some(wanted))) { const c = $('div', 'cell'); if (r.icon) todo.push(() => hw(c, r.icon));
-      t.append(c, $('div', 'w', `${r.what}<small>${r.for.length ? r.for.map(f => TAG[f]).join(', ') : 'Everyone'}</small>`), $('div', '', r.need), $('div', 'uk', link(r.uk)), $('div', 'us', link(r.us))); }
+      t.append(c, $('div', 'w', `${r.what}<small>${r.for.length ? r.for.map(f => TAG[f]).join(', ') : 'Everyone'}</small>`), $('div', '', Array.isArray(r.need) ? r.need.filter(([f]) => forW(f, W)).map(x => x[1]).join(', ') : r.need), $('div', 'uk', link(r.uk)), $('div', 'us', link(r.us))); }
     b.append($('p', 'foot', p.foot)); }
   else if (p.kind === 'choose') { const b = $('div', 'body'); e.append(b);
     for (const r of p.rows) { const w = $('div', 'ask n' + r.opts.length); b.append(w); w.append($('div', 'q', `<h3>${r.q}</h3><p>${r.note}</p>`));
@@ -108,11 +114,11 @@ function build(p) {
     for (const c of p.cols.filter(c => wanted(c.for))) { const d = $('div', 'col'), pic = $('div', 'pic'); d.append(pic, $('h3', '', c.name), $('b', '', c.big), $('p', '', c.text)); g.append(d);
       todo.push(() => { const v = view(pic, {az: 36, el: 14, pad: 1.08, explode: 0, plain: true, ...c.view}); v.big = true; }); } }
   else if (p.kind === 'list') { const b = $('div', 'body'); const l = $('ol', 'list'); p.list.forEach(([a, c]) => l.append($('li', '', `<b>${a}</b>${code(c)}`))); b.append(l); if (p.warn) b.append($('p', 'warn', p.warn)); e.append(b); }
-  else { const s = $('div', 'stage'); e.append(s); const wide = p.kind !== 'cover' && !(p.need?.length || p.warn || p.note); if (wide) s.style.gridColumn = '1/-1';
+  else { const s = $('div', 'stage'); e.append(s); const warn = lines(p.warn, 'warn', W), note = lines(p.note, 'note', W), need = (p.need || []).filter(r => forW(r[2], W)), wide = p.kind !== 'cover' && !(need.length || warn.length || note.length); if (wide) s.style.gridColumn = '1/-1';
     todo.push(() => { const vs = p.views.map(o => { const b = $('div', 'view' + (o.inset ? ' inset' : '') + (o.box[0] + o.box[2] > 101 ? ' side' : '')); const [x, y, w, h] = o.box; Object.assign(b.style, {left: x + '%', top: y + '%', width: w + '%', height: h + '%'}); s.append(b); const v = view(b, o); v.big = !o.inset; return v; });
       p.views.forEach((o, i) => { if (o.like != null) { vs[i].half = vs[o.like].half.clone(); } }); });
-    if (p.kind !== 'cover' && !wide) { const a = $('aside'); e.append(a); if (p.need?.length) { const n = $('div', 'need'); a.append(n); p.need.forEach(([k, q]) => { const r = $('div', 'r'); n.append(r); if (k === 'key') r.append($('div', '', '<svg viewBox="0 0 92 80" fill="none" stroke="#17181c" stroke-width="7" stroke-linejoin="round"><path d="M22 12V60a8 8 0 0 0 8 8H78"/></svg>'), $('div', '', `<b>${q} mm</b><span>hex key</span>`)); else { const c = $('div'); r.append(c, $('div', '', `<b>${q}×</b><span>${hwName(k)}</span>`)); todo.push(() => hw(c, k)); } }); }
-      if (p.warn) a.append($('p', 'warn', p.warn)); if (p.note) a.append($('p', 'note', p.note)); } }
+    if (p.kind !== 'cover' && !wide) { const a = $('aside'); e.append(a); if (need.length) { const n = $('div', 'need'); a.append(n); need.forEach(([k, q, f, s]) => { const r = $('div', 'r'); n.append(r); if (k === 'key') r.append($('div', '', '<svg viewBox="0 0 92 80" fill="none" stroke="#17181c" stroke-width="7" stroke-linejoin="round"><path d="M22 12V60a8 8 0 0 0 8 8H78"/></svg>'), $('div', '', `<b>${q} mm</b><span>hex key</span>`)); else { const c = $('div'); r.append(c, $('div', '', `<b>${q}×</b><span>${hwName(k)}${s ? '<br>' + s : ''}</span>${small(f, W)}`)); todo.push(() => hw(c, k)); } }); }
+      a.append(...warn, ...note); } }
   return [e, () => todo.forEach(f => f())];
 }
 if (print) {
@@ -121,19 +127,24 @@ if (print) {
 } else {
   const nav = $('nav'); nav.innerHTML = '<button id="b">Back</button><select id="s" aria-label="Go to a step"></select><label><span>Apart</span><input id="x" type="range" min="0" max="100" value="0" aria-label="Move the parts together"><span>Together</span></label><button id="n">Next</button>'; document.body.append(nav);
   const S = nav.querySelector('#s'), X = nav.querySelector('#x'), B = nav.querySelector('#b'), N = nav.querySelector('#n'); let i = 0;
-  const list = () => S.replaceChildren(...PAGES.flatMap((p, k) => wanted(p.for) ? [new Option((p.n ? p.n + '. ' : '') + p.title, k)] : [])); list();
+  const list = () => S.replaceChildren(...PAGES.flatMap((p, k) => wanted(p.for) ? [new Option((p.n ? p.n + '. ' : '') + resolve(p.title, world()), k)] : [])); list();
+  const bar = $('div'); bar.id = 'setup'; document.body.prepend(bar); // the choices also stand in the address, so a link or a reload keeps them
+  const setup = () => { bar.innerHTML = `<span>${sel.size ? 'Your setup: ' + ['a5', 'a4', 'fixed', 'brush', 'spring', 'hand', 'auto'].filter(k => sel.has(k)).map(k => k === 'hand' ? 'by hand' : TAG[k]).join(', ') : 'You see every setup'}</span><button>${sel.size ? 'Change' : 'Choose yours'}</button>`; bar.lastChild.onclick = () => show(PAGES.findIndex(p => p.id === 'choose')); };
+  const read = () => { let [id, c = ''] = location.hash.slice(1).split(';'); if (id.startsWith('setup=')) [id, c] = ['hardware', id.slice(6)]; // #setup=a5,fixed or #dock;a5,fixed
+     sel.clear(); c.split(',').forEach(k => ['a5', 'a4', 'fixed', 'brush', 'spring', 'hand', 'auto'].includes(k) && sel.add(k)); if (sel.has('auto') && any('fixed', 'brush')) sel.add('spring'); if (sel.has('brush') && sel.has('a4')) sel.add('a5');
+    list(); setup(); let k = Math.max(0, PAGES.findIndex(p => p.id === id)); while (PAGES[k] && !wanted(PAGES[k].for)) k++; show(k); }; addEventListener('hashchange', read);
   const next = d => { let k = i + d; while (PAGES[k] && !wanted(PAGES[k].for)) k += d; return PAGES[k] ? k : i; };
   pick = k => { sel.has(k) ? sel.delete(k) : sel.add(k); if (k === 'brush' && sel.has(k) && sel.has('a4')) sel.add('a5'); // a brush needs the A5 bed
     if (k === 'auto' && sel.has(k) && any('fixed', 'brush')) sel.add('spring'); if (k === 'spring' && !sel.has(k)) sel.delete('auto'); // the station needs spring pens
     if (k === 'a5' && !sel.has(k) && sel.has('a4')) sel.delete('brush'); if (k === 'a4' && sel.has('brush')) sel.add('a5');
-    list(); const y = scrollY; show(i); scrollTo(0, y); [...M.querySelectorAll('.opt')][['a5', 'a4', 'fixed', 'brush', 'spring', 'hand', 'auto'].indexOf(k)].focus({preventScroll: true}); };
+    list(); setup(); const y = scrollY; show(i); scrollTo(0, y); [...M.querySelectorAll('.opt')][['a5', 'a4', 'fixed', 'brush', 'spring', 'hand', 'auto'].indexOf(k)].focus({preventScroll: true}); };
   let raf; const draw = (fast) => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { views.forEach(v => v.render(fast ? 1 : 2)); }); };
   const show = k => { i = Math.max(0, Math.min(PAGES.length - 1, k)); views = []; const p = PAGES[i], [e, go] = build(p); M.replaceChildren(e); go(); draw(); S.value = i; B.disabled = !i; N.disabled = next(1) === i; X.value = 0;
-    X.parentElement.style.visibility = views.some(v => v.big && v.items.some(m => m.add_)) ? '' : 'hidden'; history.replaceState(null, '', '#' + p.id); scrollTo(0, 0); document.title = (p.n ? p.n + '. ' : '') + p.title + ' | PlotterTwist';
+    X.parentElement.style.visibility = views.some(v => v.big && v.items.some(m => m.add_)) ? '' : 'hidden'; history.replaceState(null, '', '#' + p.id + (sel.size ? ';' + [...sel].join(',') : '')); bar.hidden = p.id === 'choose' || p.id === 'cover'; scrollTo(0, 0); document.title = (p.n ? p.n + '. ' : '') + resolve(p.title, world()) + ' | PlotterTwist';
     views.filter(v => v.big !== undefined).forEach(v => { let d; const c = v.canvas; c.addEventListener('pointerdown', q => { d = [q.clientX, q.clientY, v.az, v.el]; c.setPointerCapture(q.pointerId); }); c.addEventListener('pointermove', q => { if (!d) return; v.az = d[2] - (q.clientX - d[0]) * .4; v.el = Math.max(-89, Math.min(89, d[3] + (q.clientY - d[1]) * .3)); v.moved = true; draw(true); }); c.addEventListener('pointerup', () => { d = null; draw(); }); c.addEventListener('pointercancel', () => { d = null; }); }); };
   B.onclick = () => show(next(-1)); N.onclick = () => show(next(1)); S.onchange = () => show(+S.value);
   X.oninput = () => { views.forEach(v => { if (v.big && v.items.some(m => m.add_)) { v.sequence = true; v.pose(1 - X.value / 100); } }); draw(true); }; X.onchange = () => draw();
   addEventListener('keydown', q => { if (q.target.matches('input,select')) return; if (q.key === 'ArrowRight') show(next(1)); if (q.key === 'ArrowLeft') show(next(-1)); }); addEventListener('resize', () => draw());
-  show(Math.max(0, PAGES.findIndex(p => '#' + p.id === location.hash))); window.done = true; window.app = {show, views: () => views};
+  read(); window.done = true; window.app = {show, PAGES, views: () => views};
 }
 </script></body></html>

@@ -481,6 +481,76 @@
   },
   {
    "ok": true,
+   "step": "magnets_head16",
+   "check": "4 magnets in #06b fits",
+   "overlap_mm3": 0,
+   "where": ""
+  },
+  {
+   "ok": true,
+   "step": "magnets_head16",
+   "check": "4 magnets in #06b can get there",
+   "overlap_mm3": 0,
+   "where": "",
+   "at": null
+  },
+  {
+   "ok": true,
+   "step": "magnets_head16",
+   "check": "dm0 sits in a pocket"
+  },
+  {
+   "ok": true,
+   "step": "magnets_head16",
+   "check": "dm1 sits in a pocket"
+  },
+  {
+   "ok": true,
+   "step": "magnets_head16",
+   "check": "dm2 sits in a pocket"
+  },
+  {
+   "ok": true,
+   "step": "magnets_head16",
+   "check": "dm3 sits in a pocket"
+  },
+  {
+   "ok": true,
+   "step": "magnets_head16",
+   "check": "4 magnets in #16 fits",
+   "overlap_mm3": 0,
+   "where": ""
+  },
+  {
+   "ok": true,
+   "step": "magnets_head16",
+   "check": "4 magnets in #16 can get there",
+   "overlap_mm3": 0,
+   "where": "",
+   "at": null
+  },
+  {
+   "ok": true,
+   "step": "magnets_head16",
+   "check": "cm0 sits in a pocket"
+  },
+  {
+   "ok": true,
+   "step": "magnets_head16",
+   "check": "cm1 sits in a pocket"
+  },
+  {
+   "ok": true,
+   "step": "magnets_head16",
+   "check": "cm2 sits in a pocket"
+  },
+  {
+   "ok": true,
+   "step": "magnets_head16",
+   "check": "cm3 sits in a pocket"
+  },
+  {
+   "ok": true,
    "step": "dock",
    "check": "dock fits",
    "overlap_mm3": 0,
@@ -1421,6 +1491,21 @@
    "ok": true,
    "step": "park",
    "check": "t3_ can get there",
+   "overlap_mm3": 0,
+   "where": "",
+   "at": null
+  },
+  {
+   "ok": true,
+   "step": "click_spring",
+   "check": "fr19 fits",
+   "overlap_mm3": 0,
+   "where": ""
+  },
+  {
+   "ok": true,
+   "step": "click_spring",
+   "check": "fr19 can get there",
    "overlap_mm3": 0,
    "where": "",
    "at": null

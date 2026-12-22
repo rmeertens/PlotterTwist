@@ -32,6 +32,6 @@ with sync_playwright() as p:
     for w in pg.evaluate("""() => [...document.querySelectorAll('.page')].flatMap(p => { const r = p.getBoundingClientRect(), o = [];
         if (p.scrollHeight > p.clientHeight + 1 || p.scrollWidth > p.clientWidth + 1) o.push(p.id + ': content is cut off');
         p.querySelectorAll('.chip,aside>*,.body>*').forEach(c => { const q = c.getBoundingClientRect(); if (q.left < r.left + 4 || q.right > r.right - 4 || q.top < r.top || q.bottom > r.bottom - 4) o.push(p.id + ': outside the page: ' + c.textContent.slice(0, 40)); }); return o; })"""): print("LAYOUT", w)
-    if not only: open(os.path.join(HERE, "shopping.json"), "w").write(pg.evaluate("async () => JSON.stringify((await import('./pages.js')).SHOP, null, 1)") + "\n")
+    if not only: open(os.path.join(HERE, "shopping.json"), "w").write(pg.evaluate("async () => JSON.stringify((await import('./pages.js')).SHOP.map(r => Array.isArray(r.need) ? {...r, need: r.need.map(x => x[1]).join(', '), needs: r.need.map(([f, text]) => ({for: f || null, text}))} : r), null, 1)") + "\n")
     if not only: one_file(); pg.pdf(path=os.path.join(out, "PlotterTwist_build_manual.pdf"), width="1480px", height="1046px", print_background=True, prefer_css_page_size=True)
     b.close()

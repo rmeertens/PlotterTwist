@@ -3,7 +3,7 @@
   "what": "Magnet 12 × 3 mm",
   "icon": "mag12",
   "for": [],
-  "need": "4, and 2 or 4 for each holder",
+  "need": "dock 4, fixed pen 4 each, brush 4, spring pen 2 each",
   "uk": {
    "name": "25 magnets, 12 × 3 mm",
    "url": "https://www.amazon.co.uk/dp/B0F89LXP53",
@@ -13,13 +13,31 @@
    "name": "Boom, 50 magnets, N42",
    "url": "https://www.amazon.com/dp/B075RCNTV6",
    "note": ""
-  }
+  },
+  "needs": [
+   {
+    "for": null,
+    "text": "dock 4"
+   },
+   {
+    "for": "fixed",
+    "text": "fixed pen 4 each"
+   },
+   {
+    "for": "brush",
+    "text": "brush 4"
+   },
+   {
+    "for": "spring",
+    "text": "spring pen 2 each"
+   }
+  ]
  },
  {
   "what": "M3 × 8, M3 × 10 and M3 nuts",
   "icon": "m3x10",
   "for": [],
-  "need": "3, and 3 or 8 for each pen",
+  "need": "dock 3, fixed pen 3 each, brush 2 nuts, spring pen 8 each",
   "uk": {
    "name": "M3 set, 520 pieces",
    "url": "https://www.amazon.co.uk/dp/B0DHCR94ZG",
@@ -29,7 +47,25 @@
    "name": "DOOARC M3/M4/M5 set, 1777 pieces",
    "url": "https://www.amazon.com/dp/B0HCLB898L",
    "note": ""
-  }
+  },
+  "needs": [
+   {
+    "for": null,
+    "text": "dock 3"
+   },
+   {
+    "for": "fixed",
+    "text": "fixed pen 3 each"
+   },
+   {
+    "for": "brush",
+    "text": "brush 2 nuts"
+   },
+   {
+    "for": "spring",
+    "text": "spring pen 8 each"
+   }
+  ]
  },
  {
   "what": "Magnet 6 × 2 mm",
@@ -37,7 +73,7 @@
   "for": [
    "a5"
   ],
-  "need": "33, or 44 with a brush",
+  "need": "bed 30, palette 14",
   "uk": {
    "name": "100 magnets, 6 × 2 mm",
    "url": "https://www.amazon.co.uk/dp/B0F4BZ447N",
@@ -47,7 +83,17 @@
    "name": "kkhouse, 100 magnets, N35",
    "url": "https://www.amazon.com/dp/B096RFNYD9",
    "note": ""
-  }
+  },
+  "needs": [
+   {
+    "for": null,
+    "text": "bed 30"
+   },
+   {
+    "for": "brush",
+    "text": "palette 14"
+   }
+  ]
  },
  {
   "what": "Magnet 25 × 8 × 2 mm",
