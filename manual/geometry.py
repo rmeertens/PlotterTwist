@@ -114,8 +114,8 @@ PRINTS = {   # key: (file, pose that takes the print orientation to the CAD fram
     "06b": ("06b_brush_dock_no_ledge", tr(0, 0, 31.75) @ LIE),
     "07": ("07_tool_cartridge", tr()), "08": ("08_plunger_7mm_tool", tr()),
     "16": ("16_pen_cartridge_9.5mm_direct", tr()), "16b": ("16b_pen_cartridge_5mm_direct", tr()),
-    "18d": ("18d_spring_pen_carriage_10mm_hole", tr(0, -30.831, 12)),
-    "19e": ("19e_spring_pen_swap_frame_2hooks", tr(0, -13.5, 28.75) @ LIE),
+    "18g": ("18g_spring_pen_carriage_long_side_screws", tr(0, -30.831, 12)),
+    "19f": ("19f_spring_pen_swap_frame_long_pins_one_piece", tr(0, -13.5, 36.25) @ LIE),
     "22d": ("22d_tool_station_4_ports_v6_whole", tr(110, -46, 29) @ LIE),
     "25d": ("25d_acrylic_a4_plate_holder_embedded_print_2x", tr()),
 }
@@ -190,16 +190,16 @@ def library():
     L = {}
     for k, (f, T) in PRINTS.items():
         t = stl(f); t.apply_transform(T); L[k] = (t, "print")
-    swap = step_solids(f"{ROOT}/fusion/spring_pen_swap_tool_2hooks.step")
+    swap = step_solids(f"{ROOT}/fusion/spring_pen_swap_tool_long_pins.step")
     short = {"Springs": "spring", "Pins 3": "pin", "LM3UU": "bearing", "Pen clamp screws": "s_pen", "Pen clamp nuts": "n_pen",
-             "Pin clamp screws": "s_pin", "Pin clamp nuts": "n_pin", "Bearing clamp screws": "s_bear", "Bearing clamp nuts": "n_bear"}
+             "Pin clamp screws": "s_pin", "Pin clamp nuts": "n_pin", "Bearing grub screws": "g_bear", "Bearing clamp nuts": "n_bear"}
     for n, sol in swap.items():
         for a, b in short.items():
             if n.startswith(a):
                 sol = sorted(sol, key=lambda q: (round(q[0][2]), q[0][0]))   # low to high, left to right
                 for i, (_, t) in enumerate(sol): L[f"{b}{i}"] = (t, "metal")
-    L["cad19e"] = (swap["Spring pen frame"][0][1], "cad")
-    L["cad18d"] = (swap["Spring pen carriage"][0][1], "cad")
+    L["cad19f"] = (swap["Spring pen frame"][0][1], "cad")
+    L["cad18g"] = (swap["Spring pen carriage"][0][1], "cad")
     row = step_solids(f"{ROOT}/fusion/tool_station_row_4_ports_v6.step")
     L["cad22d"] = (row["Station"][0][1], "cad")
     for i, (_, t) in enumerate(sorted(row["M5 x 20 bolts (reference)"], key=lambda q: q[0][0])): L[f"m5b{i}"] = (t, "metal")
@@ -222,6 +222,9 @@ def library():
         t.apply_transform(aim([0, -1, 0], ((x0 + x1) / 2, y0 + 3, (z0 + z1) / 2)) if k[0] == "s" else tr((x0 + x1) / 2, (y0 + y1) / 2, z1 - 5)); L[k] = (t, "metal")
     for i in (0, 1):
         c = L[f"spring{i}"][0].bounds.mean(0); L[f"coil{i}"] = (coil(2.3, .45, 17, 5.5).apply_translation((c[0], c[1], c[2] - 8.5)), "metal")
+    for i, side in enumerate((-1, 1, -1, 1)):                     # grub screws in the sides, with a hex socket
+        b = L[f"g_bear{i}"][0].bounds; c = b.mean(0); t = tm(grub(3, 5)); b2 = t.bounds; t.apply_translation(-b2.mean(0))
+        t.apply_transform(aim([side, 0, 0], c)); L[f"g_bear{i}"] = (t, "metal")
     P("m3x10", shcs(3, 10)); P("m3x8", shcs(3, 8)); P("g3x5", grub(3, 5)); P("g3x8", grub(3, 8)); P("nut3", nut(3)); P("nut5", nut(5)); P("m5x20", shcs(5, 20))
     # props
     P("card", box(12.5, 58.9, 5.0, 222.5, 206.9, 5.35), "paper")

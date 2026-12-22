@@ -108,7 +108,7 @@ function build(p0) {
     for (const h of ['', 'Part', 'You need', 'Amazon UK', 'Amazon US']) t.append($('b', 'h', h));
     const link = o => `<a href="${o.url}" target="_blank" rel="noopener">${o.name}</a>${o.note ? `<small>${o.note}</small>` : ''}`;
     for (const r of SHOP.filter(r => !r.for.length || r.for.some(wanted))) { const c = $('div', 'cell'); if (r.icon) todo.push(() => hw(c, r.icon));
-      t.append(c, $('div', 'w', `${r.what}<small>${r.for.length ? r.for.map(f => TAG[f]).join(', ') : 'Everyone'}</small>`), $('div', '', Array.isArray(r.need) ? r.need.filter(([f]) => forW(f, W)).map(x => x[1]).join(', ') : r.need), $('div', 'uk', link(r.uk)), $('div', 'us', link(r.us))); }
+      t.append(c, $('div', 'w', `${r.what}<small>${r.for.length ? r.for.filter(wanted).map(f => TAG[f]).join(', ') : 'Everyone'}</small>`), $('div', '', Array.isArray(r.need) ? r.need.filter(([f]) => forW(f, W)).map(x => x[1]).join(', ') : r.need), $('div', 'uk', link(r.uk)), $('div', 'us', link(r.us))); }
     b.append($('p', 'foot', p.foot)); }
   else if (p.kind === 'choose') { const b = $('div', 'body'); e.append(b);
     for (const r of p.rows) { const w = $('div', 'ask n' + r.opts.length); b.append(w); w.append($('div', 'q', `<h3>${r.q}</h3><p>${r.note}</p>`));

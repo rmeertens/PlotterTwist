@@ -68,7 +68,7 @@ def sweep(st, items, path, present, name):
 
 
 t0 = time.time()
-for k in ("01", "02", "03", "04b", "04c", "05", "06b", "16", "18d", "19e", "22d", "25d"):
+for k in ("01", "02", "03", "04b", "04c", "05", "06b", "16", "18g", "19f", "22d", "25d"):
     # same shape within 0.1 mm: allow a 0.1 mm skin
     a, b = BASE[k], BASE["cad" + k]; d = (a - b).volume() + (b - a).volume()
     report(d < 0.1 * a.surface_area(), "files", f"print file #{k} is the same part as in the CAD", differs_mm3=round(d, 1), of_mm3=round(a.volume()))
@@ -162,7 +162,7 @@ def smallest(k):
     import shapely.geometry as sg, shapely.affinity as sa
     h = sg.MultiPoint(g.stl(g.PRINTS[k][0]).vertices[:, :2]).convex_hull
     return min(max(b[2] - b[0], b[3] - b[1]) for b in (sa.rotate(h, a, origin=(0, 0)).bounds for a in range(0, 180)))
-for k in ("01a", "01b", "01c", "01d", "02a", "02b", "03a", "03b", "04", "04b", "04c", "05", "06b", "07", "08", "16", "18d", "19e", "25d"): report(smallest(k) <= 220, "one printer", f"{k} fits on the Ender 5's own 220 mm bed", size_mm=round(smallest(k), 1))
+for k in ("01a", "01b", "01c", "01d", "02a", "02b", "03a", "03b", "04", "04b", "04c", "05", "06b", "07", "08", "16", "18g", "19f", "25d"): report(smallest(k) <= 220, "one printer", f"{k} fits on the Ender 5's own 220 mm bed", size_mm=round(smallest(k), 1))
 for k in ("01", "02", "03"): report(220 < smallest(k) <= 250, "one printer", f"{k} needs a bigger bed than the Ender 5's (the manual says so)", size_mm=round(smallest(k), 1))
 
 # does the checker see a mistake? each of these is wrong on purpose and has to be caught

@@ -59,16 +59,16 @@
   {
    "ok": true,
    "step": "files",
-   "check": "print file #18d is the same part as in the CAD",
-   "differs_mm3": 9.1,
-   "of_mm3": 13622
+   "check": "print file #18g is the same part as in the CAD",
+   "differs_mm3": 12.5,
+   "of_mm3": 24956
   },
   {
    "ok": true,
    "step": "files",
-   "check": "print file #19e is the same part as in the CAD",
-   "differs_mm3": 367.3,
-   "of_mm3": 31694
+   "check": "print file #19f is the same part as in the CAD",
+   "differs_mm3": 536.3,
+   "of_mm3": 41847
   },
   {
    "ok": true,
@@ -1650,14 +1650,14 @@
   {
    "ok": true,
    "step": "swap_carriage",
-   "check": "n_pen fits",
+   "check": "n_pen0 fits",
    "overlap_mm3": 0,
    "where": ""
   },
   {
    "ok": true,
    "step": "swap_carriage",
-   "check": "n_pen can get there",
+   "check": "n_pen0 can get there",
    "overlap_mm3": 0,
    "where": "",
    "at": null
@@ -1665,14 +1665,14 @@
   {
    "ok": true,
    "step": "swap_carriage",
-   "check": "n_bear0 fits",
+   "check": "n_pen1 fits",
    "overlap_mm3": 0,
    "where": ""
   },
   {
    "ok": true,
    "step": "swap_carriage",
-   "check": "n_bear0 can get there",
+   "check": "n_pen1 can get there",
    "overlap_mm3": 0,
    "where": "",
    "at": null
@@ -1680,14 +1680,14 @@
   {
    "ok": true,
    "step": "swap_carriage",
-   "check": "n_bear1 fits",
+   "check": "n_bear fits",
    "overlap_mm3": 0,
    "where": ""
   },
   {
    "ok": true,
    "step": "swap_carriage",
-   "check": "n_bear1 can get there",
+   "check": "n_bear can get there",
    "overlap_mm3": 0,
    "where": "",
    "at": null
@@ -1695,14 +1695,14 @@
   {
    "ok": true,
    "step": "swap_carriage",
-   "check": "bearing fits",
+   "check": "bearing2 fits",
    "overlap_mm3": 0,
    "where": ""
   },
   {
    "ok": true,
    "step": "swap_carriage",
-   "check": "bearing can get there",
+   "check": "bearing2 can get there",
    "overlap_mm3": 0,
    "where": "",
    "at": null
@@ -1710,32 +1710,78 @@
   {
    "ok": true,
    "step": "swap_carriage",
-   "check": "s_bear fits",
-   "overlap_mm3": 0.01,
-   "where": "s_bear0 in n_bear0"
+   "check": "bearing0 fits",
+   "overlap_mm3": 0,
+   "where": ""
   },
   {
    "ok": true,
    "step": "swap_carriage",
-   "check": "s_bear can get there",
-   "overlap_mm3": 0.01,
-   "where": "s_bear0 in n_bear0",
+   "check": "bearing0 can get there",
+   "overlap_mm3": 0,
+   "where": "",
+   "at": null
+  },
+  {
+   "ok": true,
+   "step": "swap_carriage",
+   "check": "g_bear0 fits",
+   "overlap_mm3": 0.0,
+   "where": "g_bear2 in n_bear2"
+  },
+  {
+   "ok": true,
+   "step": "swap_carriage",
+   "check": "g_bear0 can get there",
+   "overlap_mm3": 0.0,
+   "where": "g_bear2 in n_bear2",
    "at": [
-    0.0,
     -1.5,
+    0.0,
     0.0
    ]
   },
   {
    "ok": true,
    "step": "swap_carriage",
-   "check": "hex key reaches s_bear0",
+   "check": "g_bear1 fits",
+   "overlap_mm3": 0.0,
+   "where": "g_bear3 in n_bear3"
+  },
+  {
+   "ok": true,
+   "step": "swap_carriage",
+   "check": "g_bear1 can get there",
+   "overlap_mm3": 0.0,
+   "where": "g_bear3 in n_bear3",
+   "at": [
+    1.5,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "ok": true,
+   "step": "swap_carriage",
+   "check": "hex key reaches g_bear0",
    "blocked_by": ""
   },
   {
    "ok": true,
    "step": "swap_carriage",
-   "check": "hex key reaches s_bear1",
+   "check": "hex key reaches g_bear1",
+   "blocked_by": ""
+  },
+  {
+   "ok": true,
+   "step": "swap_carriage",
+   "check": "hex key reaches g_bear2",
+   "blocked_by": ""
+  },
+  {
+   "ok": true,
+   "step": "swap_carriage",
+   "check": "hex key reaches g_bear3",
    "blocked_by": ""
   },
   {
@@ -1788,7 +1834,7 @@
    "step": "swap_frame",
    "check": "s_pin fits",
    "overlap_mm3": 0.0,
-   "where": "s_pin3 in n_pin3"
+   "where": "s_pin2 in n_pin2"
   },
   {
    "ok": true,
@@ -2314,14 +2360,14 @@
   {
    "ok": true,
    "step": "one printer",
-   "check": "18d fits on the Ender 5's own 220 mm bed",
-   "size_mm": 36.0
+   "check": "18g fits on the Ender 5's own 220 mm bed",
+   "size_mm": 43.0
   },
   {
    "ok": true,
    "step": "one printer",
-   "check": "19e fits on the Ender 5's own 220 mm bed",
-   "size_mm": 66.5
+   "check": "19f fits on the Ender 5's own 220 mm bed",
+   "size_mm": 81.5
   },
   {
    "ok": true,
@@ -2375,7 +2421,7 @@
    "ok": true,
    "step": "self-test",
    "check": "wrong on purpose, must collide: tool in port 1 without the slide",
-   "overlap_mm3": 1723.6
+   "overlap_mm3": 2681.9
   },
   {
    "ok": true,
@@ -2387,13 +2433,13 @@
    "ok": true,
    "step": "self-test",
    "check": "wrong on purpose, must collide: automatic pen drawing at Y 25 with the pens parked",
-   "overlap_mm3": 1547.6
+   "overlap_mm3": 2346.9
   },
   {
    "ok": true,
    "step": "self-test",
    "check": "wrong on purpose, must collide: brush in the palette with the pens parked",
-   "overlap_mm3": 2491.5
+   "overlap_mm3": 2557.2
   }
  ],
  "failed": 0

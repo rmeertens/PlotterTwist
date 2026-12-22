@@ -3,25 +3,25 @@
 const PENS = {t0_pen: '#3b6fd6', t1_pen: '#3aa655', t2_pen: '#d6453b', t3_pen: '#33363d'};
 const RIG = {rig_: '#a4abb6'};
 export const FILES = {'01s': '01s_base_plate_split_…', '02s': '02s_card_module_split_…', '03s': '03s_hold_down_frame_split_…', '01': '01_base_plate', '02': '02_card_module', '03': '03_hold_down_frame', '04': '04_paint_module_5_jars', '04b': '04b_palette_module', '04c': '04c_palette_frame', '05': '05_bed_clip_print_4x',
-  '06b': '06b_brush_dock_no_ledge', '07': '07_tool_cartridge', '08': '08_plunger_7mm_tool', '16': '16_pen_cartridge_9.5mm_direct', '18d': '18d_spring_pen_carriage_10mm_hole',
-  '19e': '19e_spring_pen_swap_frame_2hooks', '22d': '22d_tool_station_4_ports_v6_whole', '25d': '25d_acrylic_a4_plate_holder_embedded_print_2x',
+  '06b': '06b_brush_dock_no_ledge', '07': '07_tool_cartridge', '08': '08_plunger_7mm_tool', '16': '16_pen_cartridge_9.5mm_direct', '18g': '18g_spring_pen_carriage_long_side_screws',
+  '19f': '19f_spring_pen_swap_frame_long_pins_one_piece', '22d': '22d_tool_station_4_ports_v6_whole', '25d': '25d_acrylic_a4_plate_holder_embedded_print_2x',
   '22d half': '22d_tool_station_4_ports_v6_left_ports_1_2 and 22d_tool_station_4_ports_v6_right_ports_3_4'};
 const HW = {jar: 'mini jam jar', mag6: 'magnet 6 × 2', mag12: 'magnet 12 × 3', magbar: 'magnet 25 × 8 × 2', m3x10: 'M3 × 10', m3x8: 'M3 × 8', g3x5: 'M3 × 5 set screw', g3x8: 'M3 × 8 set screw', nut3: 'M3 nut',
-  nut5: 'M5 nut', m5x20: 'M5 × 20', pin0: 'steel pin 3 × 50', bearing0: 'LM3UU bearing', coil0: 'spring 5.5 × 17.5'};
+  nut5: 'M5 nut', m5x20: 'M5 × 20', pin0: 'steel pin 3 × 70', bearing0: 'LM3UU bearing', coil0: 'spring 5.5 × 17.5'};
 export const hwName = k => HW[k].replaceAll(' × ', '\u00a0×\u00a0'); // sizes stay on one line
 
 // Where to buy: [name, link id or address, note]. An id is an Amazon product; render.py also writes this list to shopping.json.
 const uk = (name, id, note = '') => ({name, url: id.startsWith('http') ? id : 'https://www.amazon.co.uk/dp/' + id, note}), us = (name, id, note = '') => ({name, url: id.startsWith('http') ? id : 'https://www.amazon.com/dp/' + id, note});
 export const SHOP = [
   {what: 'Magnet 12 × 3 mm', icon: 'mag12', for: [], need: [['', 'dock 4'], ['fixed', 'fixed pen 4 each'], ['brush', 'brush 4'], ['spring', 'spring pen 2 each']], uk: uk('25 magnets, 12 × 3 mm', 'B0F89LXP53'), us: us('Boom, 50 magnets, N42', 'B075RCNTV6')},
-  {what: 'M3 × 8, M3 × 10 and M3 nuts', icon: 'm3x10', for: [], need: [['', 'dock 3'], ['fixed', 'fixed pen 3 each'], ['brush', 'brush 2 nuts'], ['spring', 'spring pen 8 each']], uk: uk('M3 set, 520 pieces', 'B0DHCR94ZG'), us: us('DOOARC M3/M4/M5 set, 1777 pieces', 'B0HCLB898L')},
+  {what: 'M3 × 8, M3 × 10 and M3 nuts', icon: 'm3x10', for: [], need: [['', 'dock 3'], ['fixed', 'fixed pen 3 each'], ['brush', 'brush 2 nuts'], ['spring', 'spring pen 6 screws and 10 nuts each']], uk: uk('M3 set, 520 pieces', 'B0DHCR94ZG'), us: us('DOOARC M3/M4/M5 set, 1777 pieces', 'B0HCLB898L')},
   {what: 'Magnet 6 × 2 mm', icon: 'mag6', for: ['a5'], need: [['', 'bed 30'], ['pal', 'palette 14'], ['jars', 'jar tray 6']], uk: uk('100 magnets, 6 × 2 mm', 'B0F4BZ447N'), us: us('kkhouse, 100 magnets, N35', 'B096RFNYD9')},
   {what: 'Magnet 25 × 8 × 2 mm', icon: 'magbar', for: ['a4'], need: '28', uk: uk('Spider Magnetics, 5 magnets, N52', 'B00WGA4U08', 'buy 6 packs'), us: us('A-Rating, 10 magnets, N52', 'https://a-rating.com/product/neodymium-block-magnets-25-mm-long-8-mm-wide/', 'not on Amazon; buy 3 packs')},
   {what: 'Acrylic A4, 6 mm thick', icon: null, for: ['a4'], need: '1', uk: uk('CrestGlass, 297 × 210 × 6 mm', 'B00LHV83QE'), us: us('Yana, 6 mm, cut to size', 'B0F1DWRZCR', 'order 297 × 210 mm')},
-  {what: 'M3 set screws, 5 and 8 mm', icon: 'g3x8', for: ['brush'], need: '1 of each', uk: uk('M3 set screws, 20 per size', 'B08G8KX5WT', 'choose M3x5 and M3x8, CupPoint'), us: us('M3 set screw set, 200 pieces', 'B07STW1PND')},
+  {what: 'M3 set screws, 5 and 8 mm', icon: 'g3x8', for: ['brush', 'spring'], need: [['brush', 'brush 1 of each'], ['spring', 'spring pen 4 of 5 mm each']], uk: uk('M3 set screws, 20 per size', 'B08G8KX5WT', 'choose M3x5 and M3x8, CupPoint'), us: us('M3 set screw set, 200 pieces', 'B07STW1PND')},
   {what: 'Mini jam jar, 34 mm wide at the bottom', icon: 'jar', for: ['jars'], need: '5', uk: uk('Bonne Maman 30 g, 15 jars', 'https://www.rattonpantry.co.uk/products/bonne-maman-strawberry-conserve-30g-mini-jams-6-12-24-pack', 'not found on Amazon'), us: us('Bonne Maman 1 oz, 15 jars', 'https://www.walmart.com/ip/Bonne-Maman-Mini-Preserves-Strawberry-1oz-Case-of-15/1631339048', 'not found on Amazon')},
-  {what: 'Steel pin 3 × 50 mm', icon: 'pin0', for: ['spring'], need: '2 for each pen', uk: uk('TA-VIGOR, 10 pins', 'B0DLFZSZFJ', 'used in the original'), us: us('uxcell, 10 pins', 'B07MDFSJJ1')},
-  {what: 'LM3UU bearing', icon: 'bearing0', for: ['spring'], need: '2 for each pen', uk: uk('sourcing map, 6 bearings', 'B0DNSRWY3F', 'used in the original'), us: us('uxcell, 6 bearings', 'B0D9N8XCP8')},
+  {what: 'Steel pin 3 × 70 mm', icon: 'pin0', for: ['spring'], need: '2 for each pen', uk: uk('Rod set, 100 mm long', 'B0DPKGXDH1', 'cut the 3 mm rods to 70 mm'), us: us('Metal shafts, 5 pieces', 'B0CNCJRZKX', 'choose 3 mm and 70 mm')},
+  {what: 'LM3UU bearing', icon: 'bearing0', for: ['spring'], need: '4 for each pen', uk: uk('sourcing map, 6 bearings', 'B0DNSRWY3F', 'used in the original'), us: us('uxcell, 6 bearings', 'B0D9N8XCP8')},
   {what: 'Spring 5.5 × 17.5 mm', icon: 'coil0', for: ['spring'], need: '2 for each pen', uk: uk('Hilka spring set, 200 pieces', 'B00IJYC1DI', 'use the 5.6 × 17.5 size'), us: us('WMYCONGCONG spring set, 200 pieces', 'B0B9B925KD', 'use the 7/32″ × 11/16″ size')},
   {what: 'M5 × 20 screw', icon: 'm5x20', for: ['auto'], need: '4', uk: uk('A2 steel, 5 screws', 'B08KHMN2GL'), us: us('Glarks M3/M4/M5 set, 510 pieces', 'B08HHZHXTP', 'has the nuts too')},
   {what: 'M5 nut', icon: 'nut5', for: ['auto'], need: '4', uk: uk('A2 steel, 20 nuts', 'B0080VPFGA'), us: us('In the Glarks set', 'B08HHZHXTP')}];
@@ -39,7 +39,7 @@ export const PAGES = [
       {k: 'a5', name: 'A5 card', text: 'A frame holds the card down. For pens and brushes.', print: '01, 02, 03, 05', steps: ['magnets-bed', 'base', 'modules', 'card'], view: {src: 'card', az: 30, el: 34, explode: 0, tint: {base: NEWC(), cardmod: NEWC(), frame: NEWC(), palette: NEWC(), palframe: NEWC(), clip: NEWC()}}},
       {k: 'a4', name: 'A4 sheet', text: 'Magnets hold the paper on an acrylic plate. For pens only.', print: '25d, 05', steps: ['a4'], view: {src: 'a4', az: 30, el: 34, explode: 0, tint: {hl: NEWC(), hr: NEWC(), clip: NEWC()}}}]},
     {q: 'What do you draw with?', note: 'Start with one spring pen. All three click onto the same dock.', opts: [
-      {k: 'spring', name: 'Spring pen', text: 'For 10 mm pens. Springs press it down, and you tune the pressure.', print: '18d, 19e for each pen', steps: ['spring-carriage', 'spring-frame', 'spring-join'], view: {src: 'swap_join', az: 34, el: 16, explode: 0, tint: {penswap: '#3b6fd6', fr19: NEWC(), carr18: '#ffe08a'}}},
+      {k: 'spring', name: 'Spring pen', text: 'For pens of 9, 9.5 or 10 mm. Springs press it down, and you tune the pressure.', print: '18g, 19f for each pen', steps: ['spring-carriage', 'spring-frame', 'spring-join'], view: {src: 'swap_join', az: 34, el: 16, explode: 0, tint: {penswap: '#3b6fd6', fr19: NEWC(), carr18: '#ffe08a'}}},
       {k: 'fixed', name: 'Fixed pen', text: 'The least to build. Nothing gives way, so you must calibrate the height precisely.', print: '16 for each pen', steps: ['pen'], view: {src: 'pen_cart', az: 38, el: 14, explode: 0, tint: {pen95: '#3b6fd6', pencart: NEWC()}}},
       {k: 'brush', name: 'Brush', text: 'Gravity presses it down. For A5 only.', print: '07, 08', steps: ['brush'], view: {src: 'click_brush', az: 38, el: 14, explode: 0, only: ['cart', 'plunger', 'brush'], tint: {cart: NEWC(), plunger: NEWC()}}}]},
     {q: 'Where is the paint?', note: 'Only for a brush. Both trays are optional.', opts: [
@@ -61,8 +61,8 @@ export const PAGES = [
     {head: 'Fixed pen, for each pen', for: 'fixed', span: 5, cells: [['mag12', 4], ['m3x10', 3], ['nut3', 3]]},
     {head: 'Brush', for: 'brush', span: 6, cells: [['mag12', 4], ['g3x8', 1], ['g3x5', 1], ['nut3', 2]]}, {head: 'Palette', for: 'pal', span: 2, cells: [['mag6', 14]]},
     {head: 'Jam jars', for: 'jars', span: 3, cells: [['jar', 5], ['mag6', W => W.pal && !W.print ? 3 : 6]]}, {head: 'Pen station', for: 'auto', span: 3, cells: [['m5x20', 4], ['nut5', 4]]},
-    {head: 'Spring pen, for each pen', for: 'spring', span: 14, cells: [['pin0', 2], ['bearing0', 2], ['coil0', 2], ['m3x10', 4], ['m3x8', 4], ['nut3', 8], ['mag12', 2]]}],
-  foot: W => ['You also need a 2.5 mm hex key and superglue.', W.brush && 'The brush needs a 1.5 mm hex key.', W.auto && 'The pen station needs a 4 mm hex key.', W.a4 && 'A4 needs a 6 mm acrylic plate of 297 × 210 mm.'].filter(Boolean).join(' ')},
+    {head: 'Spring pen, for each pen', for: 'spring', span: 14, cells: [['pin0', 2], ['bearing0', 4], ['coil0', 2], ['m3x10', 2], ['m3x8', 4], ['g3x5', 4], ['nut3', 10], ['mag12', 2]]}],
+  foot: W => ['You also need a 2.5 mm hex key and superglue.', (W.brush || W.spring) && `The ${W.brush && W.spring ? 'brush and the spring pen need' : W.brush ? 'brush needs' : 'spring pen needs'} a 1.5 mm hex key.`, W.auto && 'The pen station needs a 4 mm hex key.', W.a4 && 'A4 needs a 6 mm acrylic plate of 297 × 210 mm.'].filter(Boolean).join(' ')},
 
 {id: 'shop', kind: 'shop', title: 'Where to buy', text: 'Suggestions on Amazon in the UK and the US. Any product of the same size works.',
   foot: 'Found on 22 December 2026. Only the size and the pack were compared, from the search results. Check both, and the price, before you order.'},
@@ -70,7 +70,7 @@ export const PAGES = [
 {id: 'print', kind: 'prints', title: 'What to print', text: 'Every part is shown the way it lies on the print bed. None of them needs supports.', cols: 12,
   more: [{head: 'Everyone', span: 4, cells: [['05', 4, 'on its side, PETG'], ['06b', 1, 'on its back']]}, {head: 'A5, in one piece', for: 'whole', span: 6, cells: [['01', 1, 'skirt off'], ['02', 1], ['03', 1, 'turn it over']]}, {head: 'A4', for: 'a4', span: 2, cells: [['25d', 2]]},
     {head: 'Fixed pen', for: 'fixed', span: 2, cells: [['16', 1, 'for each pen']]}, {head: 'Brush', for: 'brush', span: 4, cells: [['07', 1], ['08', 1, 'collar down']]}, {head: 'Palette', for: 'pal', span: 4, cells: [['04b', 1, DIAG], ['04c', 1, DIAG]]}, {head: 'Jam jars', for: 'jars', span: 2, cells: [['04', 1, W => ['PETG', DIAG(W)].filter(Boolean).join(', ')]]},
-    {head: 'Spring pen', for: 'spring', span: 4, cells: [['18d', 1, 'for each pen'], ['19e', 1, 'for each pen']]}, {head: 'Pen station', for: 'auto', span: 2, cells: [W => ONE(W) ? ['22d half', 1, 'both halves'] : ['22d', 1]]},
+    {head: 'Spring pen', for: 'spring', span: 4, cells: [['18g', 1, 'for each pen'], ['19f', 1, 'for each pen']]}, {head: 'Pen station', for: 'auto', span: 2, cells: [W => ONE(W) ? ['22d half', 1, 'both halves'] : ['22d', 1]]},
     {head: 'A5, split', for: 'split', span: 6, cells: [['01s', 1, '4 pieces'], ['02s', 1, '2 pieces'], ['03s', 1, '2 pieces']]}],
   foot: W => [['', '0.2 mm layers, at least 4 walls, 15 to 20 % infill. Start with one clip and the dock, and check that they fit your printer.'],
     ['two', 'You do not need a second printer, but we recommend one: a Prusa CORE One+. Every part fits on its 250 × 220 mm bed.'],
@@ -139,17 +139,17 @@ export const PAGES = [
     {src: 'brush_cart', box: [58, 0, 42, 100], az: 35, el: 16, hide: ['cm'], far_: {plunger: .8}, guideFor: ['zz'], lines: [[[18, -28, 195], [18, -28, 150]]], labels: [{at: [20, -14, 54], t: '07', d: [50, -60]}]}],
   need: [['nut3', 2], ['g3x8', 1], ['g3x5', 1], ['key', '1.5']], note: 'The brush must stick out at least 45 mm below the holder. The plunger moves up and down freely, so only its own weight presses on the card. Its width is on the collar.'},
 
-{id: 'spring-carriage', for: 'spring', part: 'Upgrades', title: 'Spring pen: the carriage', text: 'Push the nuts into the side slots. Slide a bearing up into each hole from below and turn its screw until it just touches.',
-  views: [{src: 'swap_carriage', box: [0, 0, 100, 100], az: 32, el: 18, pad: 1.16, tint: {carr18: NEWC()}, labels: [{at: [18, -24, 41], t: '18d', d: [90, -70]}]}],
-  need: [['bearing0', 2], ['m3x10', 2], ['nut3', 4], ['key', '2.5']], warn: 'Do not tighten the bearing screws hard. A squeezed bearing jams.'},
+{id: 'spring-carriage', for: 'spring', part: 'Upgrades', title: 'Spring pen: the carriage', text: 'Push four nuts in from the front, one in from below and one in from the top. Slide two bearings up into each hole and turn their set screws in from the sides until they just touch.',
+  views: [{src: 'swap_carriage', box: [0, 0, 100, 100], az: 32, el: 18, pad: 1.16, tint: {carr18: NEWC()}, labels: [{at: [20, -24, 54], t: '18g', d: [90, -70]}]}],
+  need: [['bearing0', 4], ['g3x5', 4], ['nut3', 6], ['key', '1.5']], warn: 'Do not tighten the bearing screws hard. A squeezed bearing jams.', note: 'This one is for 10 mm pens. For 9 or 9.5 mm, print the 18g file with that size in its name.'},
 
 {id: 'spring-frame', for: 'spring', part: 'Upgrades', title: 'Spring pen: the frame', text: 'Push the four nuts in from the sides and start the four screws, but leave the holes for the pins open. Glue magnets into two of the four pockets, diagonally.',
-  views: [{src: 'swap_frame', box: [0, 0, 62, 100], az: 34, el: 22, tint: {fr19: NEWC()}, hide: ['cm'], labels: [{at: [20, -16, 60], t: '19e', d: [60, -90]}]},
+  views: [{src: 'swap_frame', box: [0, 0, 62, 100], az: 34, el: 22, tint: {fr19: NEWC()}, hide: ['cm'], labels: [{at: [20, -16, 75], t: '19f', d: [60, -90]}]},
     {src: 'swap_frame', box: [62, 12, 38, 76], az: 205, el: 14, only: ['fr19', 'cm'], tint: {fr19: NEWC()}, inset: 1, arrows: false}],
   need: [['m3x8', 4], ['nut3', 4], ['mag12', 2], ['key', '2.5']], note: [['', 'Before you glue a magnet, let it snap onto its place on the dock. Then it attracts.'], ['', 'Use only two. With four, the station could not pull the pen off.']]},
 
-{id: 'spring-join', for: 'spring', part: 'Upgrades', title: 'Spring pen: put it together', text: 'Stand the springs in the carriage and slide it in from the front. Drop the pins through and tighten their four screws. Then slide the pen in and tighten its two screws.',
-  views: [{src: 'swap_join', box: [0, 0, 100, 100], az: 34, el: 20, far_: {penswap: .72, pin: .8, carr18: 1.2}, tint: {penswap: '#3b6fd6'}, hide: ['cm', 's_pen'], guideFor: ['carr18', 'pin'], lines: [[[22, -28, 175], [22, -28, 130]]], labels: [{at: [18, -100, 24], t: '18d', d: [60, 20]}, {at: [22, -16, 60], t: '19e', d: [70, 0]}, {at: 'spring0', t: 'springs', d: [-90, -60], q: 1}, {at: 'pin0', t: 'pins', d: [-90, -30], q: 1}]},
+{id: 'spring-join', for: 'spring', part: 'Upgrades', title: 'Spring pen: put it together', text: 'Stand the springs in the carriage, press them down a little and slide it in from the side. Drop the pins through and tighten their four screws. Then slide the pen in and tighten its two screws.',
+  views: [{src: 'swap_join', box: [0, 0, 100, 100], az: 34, el: 20, far_: {penswap: .72, pin: .8, carr18: 1}, tint: {penswap: '#3b6fd6'}, hide: ['cm', 's_pen'], guideFor: ['carr18', 'pin'], lines: [[[22, -28, 205], [22, -28, 160]]], labels: [{at: [82, -30, 30], t: '18g', d: [50, 60]}, {at: [-22, -36, 72], t: '19f', d: [-90, 20]}, {at: 'spring1', t: 'springs', d: [100, -50], q: 1}, {at: 'pin0', t: 'pins', d: [-90, -30], q: 1}]},
     {src: 'swap_join', box: [103.4, 66, 28.4, 34], az: 34, el: 16, explode: 0, plain: true, tint: {penswap: '#3b6fd6', fr19: NEWC(), carr18: '#ffe08a'}, inset: 1}],
   need: [['pin0', 2], ['coil0', 2], ['m3x10', 2], ['key', '2.5']], note: 'The pen should spring back when you push the tip up.'},
 
@@ -159,7 +159,7 @@ export const PAGES = [
   need: [['m5x20', 4], ['nut5', 4], ['key', '4']], note: 'The corner post closes the slot, so loosen the beam at one end to get the nuts in. Or use M5 drop-in T-nuts.'},
 
 {id: 'click', part: 'Pen or brush', title: 'Click the holder onto the dock', text: W => 'The two cones line it up and the magnets hold it. ' + (W.hand ? 'Every holder clicks on the same way, so you can swap tools by hand.' : 'Try it by hand first. Later the printer does it for you.'),
-  views: W => { const k = ['spring', 'fixed', 'brush'].filter(t => W[t]), w = 100 / k.length, V = {fixed: ['click', '16', [-20, -64, 56]], brush: ['click_brush', '07', [-14, -72, 56]], spring: ['click_spring', '19e', [-22, -64, 56]]};
+  views: W => { const k = ['spring', 'fixed', 'brush'].filter(t => W[t]), w = 100 / k.length, V = {fixed: ['click', '16', [-20, -64, 56]], brush: ['click_brush', '07', [-14, -72, 56]], spring: ['click_spring', '19f', [-22, -64, 56]]};
     return k.map((t, i) => ({src: V[t][0], cap: t, box: [i * w, 0, w - 1, 100], az: 42, el: 18, pad: 1.1, hide: ['cm'], tint: {pen95: '#3b6fd6', penswap: '#3b6fd6', carr18: '#ffe08a'}, lines: k.length < 3 ? [[[24, -84, 2], [24, -34, 2]]] : [], labels: [...(i ? [] : [{at: [22, -13, 60], t: '06b', d: [40, -80]}]), {at: V[t][2], t: V[t][1], d: [-30, -70]}]})); }, need: [],
   warn: 'Take the holder off again before you home the printer.'},
 

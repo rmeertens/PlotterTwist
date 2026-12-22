@@ -81,11 +81,11 @@ PLUNGER = [one("plunger", "08")]
 PEN16 = [one("pencart", "16")] + CARTMAG
 PC_NUT = [("xn%d" % i, "nut3", tr(0, AY - 6.2 - 1.3, z) @ rot([1, 0, 0], 90)) for i, z in enumerate((24, 38, 52))]
 PC_SCR = [front_screw("xs%d" % i, "m3x10", 0, AY - 4.75 - 10, z) for i, z in enumerate((24, 38, 52))]
-CARRIAGE18 = [one("carr18", "18d")]
-FR19 = [one("fr19", "19e")]
+CARRIAGE18 = [one("carr18", "18g")]
+FR19 = [one("fr19", "19f")]
 SWMAG = magsF("cm", -13.5, (1, 3))         # 2 of the 4 pockets, diagonally
-SW_NUT_P, SW_NUT_B = [one("n_pen0"), one("n_pen1")], [one("n_bear0"), one("n_bear1")]
-SW_ALL = FR19 + SWMAG + CARRIAGE18 + [one(k + str(i)) for k, n in (("spring", 2), ("pin", 2), ("bearing", 2), ("s_pen", 2), ("n_pen", 2), ("s_pin", 4), ("n_pin", 4), ("s_bear", 2), ("n_bear", 2)) for i in range(n)] + SWPEN
+SW_NUT_P, SW_NUT_B = [one("n_pen0"), one("n_pen1")], [one("n_bear%d" % i) for i in range(4)]
+SW_ALL = FR19 + SWMAG + CARRIAGE18 + [one(k + str(i)) for k, n in (("spring", 2), ("pin", 2), ("bearing", 4), ("s_pen", 2), ("n_pen", 2), ("s_pin", 4), ("n_pin", 4), ("g_bear", 4), ("n_bear", 4)) for i in range(n)] + SWPEN
 PORTS, ENTR = (5.25, 81.25, 138.75, 214.75), (27.25, 59.25, 160.75, 192.75)
 EXT = [("ext", "ext370n", tr(110 - 7 - 185, -70.5, 4.1))]     # front top extrusion in the station frame (x = printer X)
 ST = [one("station", "22d")]
@@ -183,9 +183,10 @@ s2.has(*CARR, *DOCK, *DOCK_SCREWS).add(CART + PLUNGER + PL_NUTS + PL_SCR + BRUSH
 
 # =============== swap pens
 s = step("swap_carriage", "Spring pen: carriage")
-s.has(*CARRIAGE18).add(SW_NUT_P, [(32, 0, 0)], "n_pen").add([SW_NUT_B[0]], [(-20, 0, 0)]).add([SW_NUT_B[1]], [(20, 0, 0)])
-s.add([one("bearing0"), one("bearing1")], [(0, 0, -30)], "bearing").add([one("s_bear0"), one("s_bear1")], [(0, -26, 0)], "s_bear")
-for i, x in enumerate((-12.5, 12.5)): s.key("s_bear%d" % i, (x, -45.1, 26), (0, -1, 0), 1.45)
+s.has(*CARRIAGE18).add(SW_NUT_P[:1], [(0, 0, -30)], "n_pen0").add(SW_NUT_P[1:], [(0, 0, 40)], "n_pen1").add(SW_NUT_B, [(0, -24, 0)], "n_bear")
+s.add([one("bearing2"), one("bearing3")], [(0, 0, -62)], "bearing2").add([one("bearing0"), one("bearing1")], [(0, 0, -28)], "bearing0")   # the upper ones first
+s.add([one("g_bear0"), one("g_bear2")], [(-20, 0, 0)], "g_bear0").add([one("g_bear1"), one("g_bear3")], [(20, 0, 0)], "g_bear1")
+for i, (x, z) in enumerate(((-21.1, 17), (21.1, 17), (-21.1, 39), (21.1, 39))): s.key("g_bear%d" % i, (x, -28.5, z), (x, 0, 0), 0.8)
 s = step("swap_frame", "Spring pen: frame")
 s.has(*FR19).add(SWMAG, [(0, 25, 0)], "cm")
 s.add([one("n_pin0"), one("n_pin2")], [(-26, 0, 0)], "n_pin0").add([one("n_pin1"), one("n_pin3")], [(26, 0, 0)], "n_pin1")
@@ -194,13 +195,13 @@ PIN_STARTED = moved([one("s_pin%d" % i) for i in range(4)], BACK)
 s.add(PIN_STARTED, [(0, -34, 0)], "s_pin")
 s = step("swap_join", "Spring pen: put together")
 s.has(*FR19, *SWMAG, *[one("n_pin%d" % i) for i in range(4)], *PIN_STARTED)
-s.add(CARRIAGE18 + SW_NUT_P + SW_NUT_B + [one(k + str(i)) for k in ("bearing", "s_bear", "spring") for i in (0, 1)], [(0, -62, 0)], "carr18")
-s.add([one("pin0"), one("pin1")], [(0, 0, 66)], "pin")
+s.add(CARRIAGE18 + SW_NUT_P + SW_NUT_B + [one(k + str(i)) for k, n in (("bearing", 4), ("g_bear", 4), ("spring", 2)) for i in range(n)], [(62, 0, 0)], "carr18")   # in from the side
+s.add([one("pin0"), one("pin1")], [(0, 0, 84)], "pin")
 s.add([("t_" + i, k, T) for i, k, T in [one("s_pin%d" % j) for j in range(4)]], [(0, -3.2, 0)], "t_s_pin")
 s.replaces = {"t_s_pin%d" % i: "s_pin%d" % i for i in range(4)}
 s.add(SWPEN, [(0, 0, 145)], "penswap").add([one("s_pen0"), one("s_pen1")], [(0, -34, 0)], "s_pen")
-for i, (x, z) in enumerate(((-12.5, 8), (12.5, 8), (-12.5, 54), (12.5, 54))): s.key("t_s_pin%d" % i, (x, -41.1, z), (0, -1, 0), 1.45)
-for i, z in enumerate((16, 37)): s.key("s_pen%d" % i, (0, -44.5, z), (0, -1, 0), 1.45)
+for i, (x, z) in enumerate(((-12.5, 8), (12.5, 8), (-12.5, 70), (12.5, 70))): s.key("t_s_pin%d" % i, (x, -41.1, z), (0, -1, 0), 1.45)
+for i, z in enumerate((16, 39)): s.key("s_pen%d" % i, (0, -44.5, z), (0, -1, 0), 1.45)
 s = step("station", "Tool station")
 s.has(*EXT).add(STN, [(-250, 0, 0)], "m5n").add(ST, [(0, 0, 45)], "station").add(STB, [(0, 0, 78)], "m5b")
 for i, x in enumerate((-1.25, 98, 122, 221.25)): s.key("m5b%d" % i, (x, -70.5, 33.7), (0, 0, 1), 2.3)

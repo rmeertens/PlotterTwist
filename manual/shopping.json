@@ -37,7 +37,7 @@
   "what": "M3 × 8, M3 × 10 and M3 nuts",
   "icon": "m3x10",
   "for": [],
-  "need": "dock 3, fixed pen 3 each, brush 2 nuts, spring pen 8 each",
+  "need": "dock 3, fixed pen 3 each, brush 2 nuts, spring pen 6 screws and 10 nuts each",
   "uk": {
    "name": "M3 set, 520 pieces",
    "url": "https://www.amazon.co.uk/dp/B0DHCR94ZG",
@@ -63,7 +63,7 @@
    },
    {
     "for": "spring",
-    "text": "spring pen 8 each"
+    "text": "spring pen 6 screws and 10 nuts each"
    }
   ]
  },
@@ -139,9 +139,10 @@
   "what": "M3 set screws, 5 and 8 mm",
   "icon": "g3x8",
   "for": [
-   "brush"
+   "brush",
+   "spring"
   ],
-  "need": "1 of each",
+  "need": "brush 1 of each, spring pen 4 of 5 mm each",
   "uk": {
    "name": "M3 set screws, 20 per size",
    "url": "https://www.amazon.co.uk/dp/B08G8KX5WT",
@@ -151,7 +152,17 @@
    "name": "M3 set screw set, 200 pieces",
    "url": "https://www.amazon.com/dp/B07STW1PND",
    "note": ""
-  }
+  },
+  "needs": [
+   {
+    "for": "brush",
+    "text": "brush 1 of each"
+   },
+   {
+    "for": "spring",
+    "text": "spring pen 4 of 5 mm each"
+   }
+  ]
  },
  {
   "what": "Mini jam jar, 34 mm wide at the bottom",
@@ -172,21 +183,21 @@
   }
  },
  {
-  "what": "Steel pin 3 × 50 mm",
+  "what": "Steel pin 3 × 70 mm",
   "icon": "pin0",
   "for": [
    "spring"
   ],
   "need": "2 for each pen",
   "uk": {
-   "name": "TA-VIGOR, 10 pins",
-   "url": "https://www.amazon.co.uk/dp/B0DLFZSZFJ",
-   "note": "used in the original"
+   "name": "Rod set, 100 mm long",
+   "url": "https://www.amazon.co.uk/dp/B0DPKGXDH1",
+   "note": "cut the 3 mm rods to 70 mm"
   },
   "us": {
-   "name": "uxcell, 10 pins",
-   "url": "https://www.amazon.com/dp/B07MDFSJJ1",
-   "note": ""
+   "name": "Metal shafts, 5 pieces",
+   "url": "https://www.amazon.com/dp/B0CNCJRZKX",
+   "note": "choose 3 mm and 70 mm"
   }
  },
  {
@@ -195,7 +206,7 @@
   "for": [
    "spring"
   ],
-  "need": "2 for each pen",
+  "need": "4 for each pen",
   "uk": {
    "name": "sourcing map, 6 bearings",
    "url": "https://www.amazon.co.uk/dp/B0DNSRWY3F",
