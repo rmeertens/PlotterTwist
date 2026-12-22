@@ -32,133 +32,85 @@ the painting.
 
 ## 0. Build manual
 
-*A flat-pack style manual: one picture per step, few words. The details behind each step are in the sections
-further down (links at the end of each step). The pictures are made by
-[`images/manual/draw_manual.py`](images/manual/draw_manual.py): edit it and run `python3 draw_manual.py` to change them.*
+**[Download the PDF](images/manual/PlotterTwist_build_manual.pdf)**, or download the
+**[3D version](images/manual/PlotterTwist_build_manual_3D.html)** and open it in your browser: there you can turn every step and slide
+the parts together.
 
-<p align="center"><img src="images/manual/00_cover.svg" width="560" alt="PLOTTERTWIST: the painting machine"></p>
+New parts are yellow, parts that are already there are grey, and magnets are red. The number on a part is the number of its print file.
 
-<p align="center"><img src="images/manual/01_tools.svg" width="640" alt="You need: hex keys 1.3, 1.5, 2.5 and 4 mm, superglue, a 3D printer, a computer"></p>
+<p align="center"><img src="images/manual/00a_cover.png" width="820" alt="PlotterTwist: an old Ender 5 that draws and paints"></p>
 
-<p align="center"><img src="images/manual/02_parts.svg" width="640" alt="Printed parts"></p>
+<p align="center"><img src="images/manual/00b_hardware.png" width="820" alt="What to buy: magnets, screws, nuts, pins, bearings and springs"></p>
 
-| Part | Qty | | Part | Qty |
-|---|---|---|---|---|
-| `01_base_plate` | 1 | | `06b_brush_dock_no_ledge` | 1 |
-| `02_card_module` | 1 | | `07_tool_cartridge` | 1 per tool |
-| `03_hold_down_frame` | 1 | | `08*_plunger_*` (brush) / `10*_pen_plunger_*` (pen) | 1 per tool, matching its width |
-| `04b_palette_module` + `04c_palette_frame` (or `04_paint_module_5_jars`) | 1 | | *optional:* `19e_spring_pen_swap_frame_2hooks` + `18d_spring_pen_carriage_10mm_hole` | 1 per pen |
-| `05_bed_clip_print_4x` | **4** | | *optional:* `22d_tool_station_4_ports_v6_whole` | 1 |
+Every screw and nut per part: [section 3](#3-parts-to-print-and-hardware-to-buy).
 
-<p align="center"><img src="images/manual/03_hardware.svg" width="640" alt="Hardware"></p>
+<p align="center"><img src="images/manual/00c_print.png" width="820" alt="What to print: every part the way it lies on the print bed"></p>
 
-Magnets: **44 × (6 × 2 mm)** for the fixture and palette, **12 × 3 mm**: 4 in the dock + 4 per cartridge.
-Screws and nuts per part: [section 3](#3-parts-to-print-and-hardware-to-buy).
+Clips in PETG (PLA cracks). The base plate only just fits the CORE One+, so turn the skirt off. Other pen and brush widths,
+and the jar module, are in [section 3](#3-parts-to-print-and-hardware-to-buy).
 
----
+### The magnets
 
-### A. Print
+<p align="center"><img src="images/manual/01_magnets-bed.png" width="820" alt="Step 1: glue the magnets in the bed parts"></p>
 
-<p align="center"><img src="images/manual/s01_print.svg" width="640" alt="Step 1: print"></p>
+<p align="center"><img src="images/manual/02_magnets-tools.png" width="820" alt="Step 2: glue the magnets in the palette, dock and holder"></p>
 
-**1.** Print the parts in the orientation shown. Base plate flat, **skirt off** (235 mm only just fits the
-CORE One+). Clips **on their side, in PETG** (PLA cracks). Dock **on its back**, cones up, no supports.
-→ [section 3](#3-parts-to-print-and-hardware-to-buy)
+### The printer
 
-<p align="center"><img src="images/manual/s02_magnets.svg" width="640" alt="Step 2: magnets, polarity"></p>
+<p align="center"><img src="images/manual/03_firmware.png" width="820" alt="Step 3: install the plotter firmware"></p>
 
-**2.** Glue the magnets in. For every pair: glue one, let the second **snap onto it**, then glue that one into
-the other part. A flipped magnet pushes the part out of its recess.
-
-### B. The printer
-
-<p align="center"><img src="images/manual/s03_firmware.svg" width="640" alt="Step 3: flash the firmware"></p>
-
-**3.** Send `M503` and save the reply. Flash `firmware/TH3DUF_R2_ender5_xmin-25.hex` (from OctoPrint's Firmware
-Updater, or `avrdude` from the Mac). It lets X go to −25, can't heat, and cancels at once.
 → [`firmware/README.md`](firmware/README.md)
 
-<p align="center"><img src="images/manual/s04_hotend_off.svg" width="640" alt="Step 4: take the hotend off"></p>
+<p align="center"><img src="images/manual/04_hotend.png" width="820" alt="Step 4: take the hotend off"></p>
 
-**4.** Unscrew the fan shroud and the hotend from the two hex standoffs. Tie the hotend out of the way.
 ⚠️ Without the step 3 firmware, **leave the thermistor plugged in** (or Marlin stops with MINTEMP).
 
-<p align="center"><img src="images/manual/s05_dock.svg" width="640" alt="Step 5: bolt the dock on"></p>
+<p align="center"><img src="images/manual/05_dock.png" width="820" alt="Step 5: bolt the dock on"></p>
 
-**5.** Dock **#06b**, engraved side **BACK** against the carriage: its hex sockets slip over the two hex standoffs,
-the open notch (lower left) clears the eccentric wheel nut. **3 × M3 × 10**: 2 into the standoffs, 1 into the
-upper fan-shroud thread.
+Two of the screws go into the standoffs, the third into the upper fan-shroud thread.
 
-### C. The bed
+### The bed
 
-<p align="center"><img src="images/manual/s06_clips.svg" width="640" alt="Step 6: clip the base plate on"></p>
+<p align="center"><img src="images/manual/06_base.png" width="820" alt="Step 6: clip the base plate on"></p>
 
-**6.** Base plate **#01** on the glass, left and right edges flush with the bed. **4 clips #05**, two per side,
-75 and 145 mm from the front. Push the back edge against the same stop every time, so the coordinates stay valid.
+<p align="center"><img src="images/manual/07_modules.png" width="820" alt="Step 7: drop the card holder and palette in"></p>
 
-<p align="center"><img src="images/manual/s07_modules.svg" width="640" alt="Step 7: drop the modules in"></p>
+The jar module `04_paint_module_5_jars` fits in the place of the palette.
 
-**7.** Card module **#02** in the back recess, palette module **#04b** (or the jar module #04) in the front one.
-The recess walls and magnets put them back in the same place every time.
+<p align="center"><img src="images/manual/08_card.png" width="820" alt="Step 8: lay the card in and close the frame"></p>
 
-<p align="center"><img src="images/manual/s08_card.svg" width="640" alt="Step 8: card and hold-down frame"></p>
-
-**8.** A5 card in the pocket, **landscape**. Hold-down frame **#03** on top, lift tab at the back.
-Palette: sticker in #04b (`FRONT` edge to the front), frame **#04c** on top, a blob of paint per cell.
 → [sticker palette](#the-sticker-palette-alternative-to-the-jars)
 
-### D. The tools
+### A pen or a brush
 
-<p align="center"><img src="images/manual/s09_plunger.svg" width="640" alt="Step 9: the plunger"></p>
+<p align="center"><img src="images/manual/09_pen.png" width="820" alt="Step 9: put a pen in the holder"></p>
 
-**9.** Take the plunger with the brush's or pen's width on the collar. Nut into the collar, then the set screw.
-Bottom: push the nut up into the slot from the end, set screw in through the front corner (use exactly the length
-in [section 3](#3-parts-to-print-and-hardware-to-buy): longer ones catch the sleeve). Brush **≥ 45 mm** below the
-holder with the jars; a pen gets its height in step 15.
+<p align="center"><img src="images/manual/10_brush.png" width="820" alt="Step 10: or put a brush in the floating holder"></p>
 
-<p align="center"><img src="images/manual/s10_cartridge.svg" width="640" alt="Step 10: cartridge onto the dock"></p>
+Use exactly these set screw lengths: longer ones catch the sleeve. For more pressure, add M8 nuts on the collar.
 
-**10.** Drop the plunger into the cartridge **#07**. Bring the cartridge to the dock: two cones line it up, four
-magnets hold it. *Click.* The plunger floats, so it presses with its own weight only (add M8 nuts on the
-collar for more).
+<p align="center"><img src="images/manual/11_click.png" width="820" alt="Step 11: click the holder onto the dock"></p>
 
-### E. Optional: automatic pen changes
+### The first drawing
 
-<p align="center"><img src="images/manual/s11_spring_pen.svg" width="640" alt="Step 11: spring pen"></p>
+<p align="center"><img src="images/manual/12_software.png" width="820" alt="Step 12: connect the software"></p>
 
-**11.** One spring pen per colour: frame **#19e** + carriage **#18d**.
-1. Carriage: nuts into their slots; slide an LM3UU up into each pocket, M3 × 10 **only until it touches** the bearing.
-2. Frame: nuts into the shelf and arms, start the 4 M3 × 8 screws.
-3. Springs in the pockets on the carriage, carriage into the frame from the front.
-4. Pins down from the top: arm → spring → bearing → shelf. Tighten.
-5. Pen in from the top, 2 × M3 × 10.
+Only standard-library Python is needed. Never commit `.secrets.env`.
 
-Fill only **2 of the 4** magnet pockets (diagonally), so the printer can pull the tool off. The pen sits 2 mm behind
-the brush axis. → [spring pen](#the-spring-pen-cartridge-straight-prototype-v15-everything-clamped-by-m3-screws--captive-nuts-prints-without-supports)
+<p align="center"><img src="images/manual/13_home.png" width="820" alt="Step 13: home the printer without a holder"></p>
 
-<p align="center"><img src="images/manual/s12_station.svg" width="640" alt="Step 12: tool station"></p>
+⚠️ **Home with the holder OFF** (with the pen station: head empty, all pens in the station).
 
-**12.** Station **#22d** on top of the **front top extrusion**: tongue in the slot, **4 × M5 × 20** with hex nuts slid
-into the slot. Put a tool on the head at **X 81.25, Y 0** and slide the station until the tool drops into port 2's
-seat. Tighten. In the 🔧 Tools tab pick *4 ports v6, entrances inside (#22d)*.
-→ [`TOOL_POSITIONS.md`](TOOL_POSITIONS.md)
+<p align="center"><img src="images/manual/14_calibrate.png" width="820" alt="Step 14: tell it where the pen is"></p>
 
-### F. Run it
+- **Offset** = printer position (`M114`) − fixture position, in the Settings tab.
+- **Outline calibration** draws dashed rectangles: check that they stay inside the frame.
+- **Pen height**, for a pen in the floating holder: the button parks the holder just above the paper. Loosen the collar screw, let
+  the pen rest on the card, tighten.
 
-<p align="center"><img src="images/manual/s13_software.svg" width="640" alt="Step 13: software"></p>
+<details><summary>The two drawing setups, A5 and A4</summary>
 
-**13.** Printer on USB to OctoPrint. Put `OCTOPRINT_URL=…` and `OCTOPRINT_KEY=…` in `.secrets.env` (never commit it).
-Then `python3 server.py` and open <http://localhost:8765>. Only standard-library Python.
-
-<p align="center"><img src="images/manual/s14_home.svg" width="640" alt="Step 14: home with the tool off"></p>
-
-**14.** ⚠️ **Home with the cartridge OFF** (with the tool changer: head empty, all pens in the station).
-The Ender 5 homes Z by raising the bed into whatever hangs below the head. *Home all* drops the bed 20 mm
-afterwards; then snap the cartridge on.
-
-<p align="center"><img src="images/manual/s15_calibrate.svg" width="640" alt="Step 15: calibrate"></p>
-
-**15.** Once per setup. The Settings tab has **two drawing setups**, each with its own pen offset, printable area
+The Settings tab has **two drawing setups**, each with its own pen offset, printable area
 and pen settings: **A5 card** (base plate + card module) and **A4 acrylic plate** (the 2 × #25d holders). Pick one at
 the top of the tab to see or change its settings; **Use this setup for drawing** makes it the active one (shown next to
 *Settings* in the menu). Every design, letter, card and calibration job is generated with the active setup; G-code made
@@ -167,21 +119,41 @@ for the other one is marked *Made for the … setup: generate again*. The A4 set
 the front / back magnet edges); the head reaches paper X −10.5 … 234.5 (firmware X −25 … 220); calibrate it like below with the plate in, then Save.
 **▭ Draw rectangle on outline** (same row) draws one solid rectangle exactly on the setup's printable area (saved
 settings; *… without homing* if the printer is homed with the pen on): `gcode/outline_rect(_nohome).gcode`.
-- **Offset** (Settings tab): jog the tip until it just touches the card at the back-left point
-  (fixture X 19.5, Y 199.9), read `M114`. Offset = printer − fixture.
-- **Outline calibration**: draws dashed rectangles; check they sit inside the frame.
-- **Pen height**: the button parks the holder just above the paper; loosen the collar screw, let the pen rest
-  on the card, tighten.
-- **Tool changer**: *Y docked* and each port's X in the Tools tab.
-  → [calibrating a port](TOOL_POSITIONS.md#calibrating-a-port-do-this-once-per-port-after-bolting-the-station)
 
-<p align="center"><img src="images/manual/s16_done.svg" width="640" alt="Step 16: first card"></p>
+</details>
 
-**16.** 🎄 **Christmas card** tab → add a tree, a star, some text → **Save & generate** → **Draw**.
-Or the 🖌 **Brush tree** tab for the brush-painted fir (load the brush by hand at the pause).
-→ [Christmas cards](#christmas-cards--christmas-card-tab)
-Several cards in a row: **+ Queue** on each → 📋 **Queue** tab → **Start queue**; click the printer's knob for each
-next card. → [Job queue](#job-queue--queue-tab)
+<p align="center"><img src="images/manual/15_draw.png" width="820" alt="Step 15: draw your first card"></p>
+
+→ [Christmas cards](#christmas-cards--christmas-card-tab), [job queue](#job-queue--queue-tab). For a painted fir tree, use the 🖌 **Brush tree** tab.
+
+### Upgrades
+
+<p align="center"><img src="images/manual/16_a4.png" width="820" alt="Step 16: draw on A4"></p>
+
+<p align="center"><img src="images/manual/17_spring-carriage.png" width="820" alt="Step 17: automatic pen, the carriage"></p>
+
+<p align="center"><img src="images/manual/18_spring-frame.png" width="820" alt="Step 18: automatic pen, the frame"></p>
+
+<p align="center"><img src="images/manual/19_spring-join.png" width="820" alt="Step 19: automatic pen, put it together"></p>
+
+The pen sits 2 mm behind the brush axis. → [spring pen](#the-spring-pen-cartridge-straight-prototype-v15-everything-clamped-by-m3-screws--captive-nuts-prints-without-supports)
+
+<p align="center"><img src="images/manual/20_station.png" width="820" alt="Step 20: bolt the pen station on"></p>
+
+<p align="center"><img src="images/manual/21_load.png" width="820" alt="Step 21: line the station up and load it"></p>
+
+In the 🔧 Tools tab pick *4 ports v6, entrances inside (#22d)*.
+→ [calibrating a port](TOOL_POSITIONS.md#calibrating-a-port-do-this-once-per-port-after-bolting-the-station)
+
+<details><summary>How the pictures are made</summary>
+
+The pictures, the PDF and the 3D version all come from one 3D model in [`manual/`](manual/), built from the real print files.
+`python manual/build.py` puts the machine together step by step and ends with an error if parts overlap, cannot reach their place, or a
+hex key does not reach a screw. `python manual/render.py` then makes the pictures. The words are in `manual/pages.js`, the steps in
+`manual/steps.py`. It needs Google Chrome and `pip install cadquery trimesh manifold3d shapely playwright pillow`. The printer itself and the
+hotend are simplified.
+
+</details>
 
 ---
 
@@ -256,6 +228,7 @@ PlotterTwist/
 ├── TOOL_POSITIONS.md          ← where every swap tool / station port is (printer X/Y), the park / pick-up moves
 ├── prints/                    ← STLs to print (see section 3)
 │   └── old_v1_layout/         ← superseded parts from the first (portrait, 4-jar) layout: don't print
+├── manual/                    ← 3D model of the build manual: build.py checks that everything fits, render.py makes the pictures
 ├── cad-scripts/               ← Fusion + Python scripts (see section 8); old/ holds superseded ones
 ├── data/
 │   ├── fixture_coordinates.json   ← where the card / jars are, for writing G-code (see section 6)
@@ -268,7 +241,7 @@ PlotterTwist/
 ├── templates/
 │   └── palette_stickers_A4.pdf   ← printable throw-away palette stickers (4 per A4, print at 100 %)
 └── images/                    ← screenshots of the Fusion model
-    └── manual/                ← the build manual pictures (section 0) + draw_manual.py that makes them
+    └── manual/                ← the build manual (section 0): pictures, PDF and 3D version, made by manual/
 ```
 
 **Master design:** the Fusion 360 design **"Acrylic card painting fixture"** in the Fusion project
@@ -1261,3 +1234,4 @@ In order, so you can see why things are the way they are:
 104. **Head reach X −25 for the pen (21 Dec 2026):** Roland: "red dashed: what the head can reach is not accurate. Left x can even go negative 10". The firmware (`xmin-25`, firmware/README.md) allows printer X −25 … 220, so with the −14.5 offset the head reaches paper X −10.5. Now used by the A4 setup's reach on the Settings map (X −10.5 … 234.5), the Settings save check (area corners may be at printer X ≥ −25; area values −40 … 270) and the reach checks in `svg_pen.py`, `outline_calibrate.py` and `pen_height_calibrate.py` (X −25 … 220; Y still 0 … 220). The limits are the firmware's exact soft limits, defined once in `gcode/pen_settings.py` (`X_MIN, X_MAX, Y_MIN, Y_MAX = -25, 220, 0, 220`, from `X_HOME_ADJUST_LOCATION -25` / `Y_HOME_ADJUST_LOCATION 0` and `X/Y_BED_SIZE 220` in the flashed knobresume build) and used by all of these. Backups: `gcode/svg_pen.py.before_xmin`, `gcode/pen_height_calibrate.py.before_xmin`.
 105. **Design folders, API and MCP server (22 Dec 2026):** Roland: "make sure we can support folders for designs. Git push the latest version but without designs except for default designs. Make sure we support an API and MCP". Folders are real ones below `art/`; `.gitignore` now lists the designs that ARE published. Also fixed: `svg_pen.py` fitted drawings to the A5 area when the A4 setup was active.
 106. **Renamed to PlotterTwist (22 Dec 2026):** Roland: "rename the project as PlotterTwist and update names everywhere". The control panel (was *Paint rig*), the MCP server (`paint-rig` → `plottertwist`), the manual's cover (was *PENSELDRAG*) and the docs. `PAINTRIG_URL` still works next to the new `PLOTTERTWIST_URL`. The folder on Roland's Mac is still `automatic-painting-printer`, because the CAD scripts have that path in them. Old logs, backups and quotes keep the old names.
+107. **New build manual, made from a 3D model (22 Dec 2026):** Roland: "The current build manual looks really bad - redesign it, make sure it works in 3D, and then use that to create the images". `manual/` loads the print files, puts the machine together in the order of the manual and checks that the parts fit, that each one can get to its place and that the hex key reaches every screw. The pictures, PDF and turnable version are drawn from that model. It replaces the hand-drawn SVGs and `draw_manual.py`. Fixed on the way: the manual named the older firmware `xmin-25` (now `knobresume`), and the M5 nuts of the station only go into the slot from the end of the beam.

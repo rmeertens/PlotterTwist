@@ -1,0 +1,1540 @@
+{
+ "checks": [
+  {
+   "ok": true,
+   "step": "files",
+   "check": "print file #01 is the same part as in the CAD",
+   "differs_mm3": 1.7,
+   "of_mm3": 156599
+  },
+  {
+   "ok": true,
+   "step": "files",
+   "check": "print file #02 is the same part as in the CAD",
+   "differs_mm3": 3.8,
+   "of_mm3": 78842
+  },
+  {
+   "ok": true,
+   "step": "files",
+   "check": "print file #03 is the same part as in the CAD",
+   "differs_mm3": 2.7,
+   "of_mm3": 26759
+  },
+  {
+   "ok": true,
+   "step": "files",
+   "check": "print file #04b is the same part as in the CAD",
+   "differs_mm3": 1.6,
+   "of_mm3": 28673
+  },
+  {
+   "ok": true,
+   "step": "files",
+   "check": "print file #04c is the same part as in the CAD",
+   "differs_mm3": 7.7,
+   "of_mm3": 18578
+  },
+  {
+   "ok": true,
+   "step": "files",
+   "check": "print file #05 is the same part as in the CAD",
+   "differs_mm3": 0.2,
+   "of_mm3": 2698
+  },
+  {
+   "ok": true,
+   "step": "files",
+   "check": "print file #06b is the same part as in the CAD",
+   "differs_mm3": 316.5,
+   "of_mm3": 31482
+  },
+  {
+   "ok": true,
+   "step": "files",
+   "check": "print file #16 is the same part as in the CAD",
+   "differs_mm3": 194.9,
+   "of_mm3": 22339
+  },
+  {
+   "ok": true,
+   "step": "files",
+   "check": "print file #18d is the same part as in the CAD",
+   "differs_mm3": 9.1,
+   "of_mm3": 13622
+  },
+  {
+   "ok": true,
+   "step": "files",
+   "check": "print file #19e is the same part as in the CAD",
+   "differs_mm3": 367.3,
+   "of_mm3": 31694
+  },
+  {
+   "ok": true,
+   "step": "files",
+   "check": "print file #22d is the same part as in the CAD",
+   "differs_mm3": 2.0,
+   "of_mm3": 290445
+  },
+  {
+   "ok": true,
+   "step": "files",
+   "check": "print file #25d is the same part as in the CAD",
+   "differs_mm3": 0.0,
+   "of_mm3": 84498
+  },
+  {
+   "ok": true,
+   "step": "magnets_bed",
+   "check": "7 magnets in #01 fits",
+   "overlap_mm3": 0,
+   "where": ""
+  },
+  {
+   "ok": true,
+   "step": "magnets_bed",
+   "check": "7 magnets in #01 can get there",
+   "overlap_mm3": 0,
+   "where": "",
+   "at": null
+  },
+  {
+   "ok": true,
+   "step": "magnets_bed",
+   "check": "bm0 sits in a pocket"
+  },
+  {
+   "ok": true,
+   "step": "magnets_bed",
+   "check": "bm1 sits in a pocket"
+  },
+  {
+   "ok": true,
+   "step": "magnets_bed",
+   "check": "bm2 sits in a pocket"
+  },
+  {
+   "ok": true,
+   "step": "magnets_bed",
+   "check": "bm3 sits in a pocket"
+  },
+  {
+   "ok": true,
+   "step": "magnets_bed",
+   "check": "bm4 sits in a pocket"
+  },
+  {
+   "ok": true,
+   "step": "magnets_bed",
+   "check": "bm5 sits in a pocket"
+  },
+  {
+   "ok": true,
+   "step": "magnets_bed",
+   "check": "bm6 sits in a pocket"
+  },
+  {
+   "ok": true,
+   "step": "magnets_bed",
+   "check": "4 magnets in #02 fits",
+   "overlap_mm3": 0,
+   "where": ""
+  },
+  {
+   "ok": true,
+   "step": "magnets_bed",
+   "check": "4 magnets in #02 can get there",
+   "overlap_mm3": 0,
+   "where": "",
+   "at": null
+  },
+  {
+   "ok": true,
+   "step": "magnets_bed",
+   "check": "cb0 sits in a pocket"
+  },
+  {
+   "ok": true,
+   "step": "magnets_bed",
+   "check": "cb1 sits in a pocket"
+  },
+  {
+   "ok": true,
+   "step": "magnets_bed",
+   "check": "cb2 sits in a pocket"
+  },
+  {
+   "ok": true,
+   "step": "magnets_bed",
+   "check": "cb3 sits in a pocket"
+  },
+  {
+   "ok": true,
+   "step": "magnets_bed",
+   "check": "11 magnets in #02 fits",
+   "overlap_mm3": 0,
+   "where": ""
+  },
+  {
+   "ok": true,
+   "step": "magnets_bed",
+   "check": "11 magnets in #02 can get there",
+   "overlap_mm3": 0,
+   "where": "",
+   "at": null
+  },
+  {
+   "ok": true,
+   "step": "magnets_bed",
+   "check": "ct0 sits in a pocket"
+  },
+  {
+   "ok": true,
+   "step": "magnets_bed",
+   "check": "ct1 sits in a pocket"
+  },
+  {
+   "ok": true,
+   "step": "magnets_bed",
+   "check": "ct2 sits in a pocket"
+  },
+  {
+   "ok": true,
+   "step": "magnets_bed",
+   "check": "ct3 sits in a pocket"
+  },
+  {
+   "ok": true,
+   "step": "magnets_bed",
+   "check": "ct4 sits in a pocket"
+  },
+  {
+   "ok": true,
+   "step": "magnets_bed",
+   "check": "ct5 sits in a pocket"
+  },
+  {
+   "ok": true,
+   "step": "magnets_bed",
+   "check": "ct6 sits in a pocket"
+  },
+  {
+   "ok": true,
+   "step": "magnets_bed",
+   "check": "ct7 sits in a pocket"
+  },
+  {
+   "ok": true,
+   "step": "magnets_bed",
+   "check": "ct8 sits in a pocket"
+  },
+  {
+   "ok": true,
+   "step": "magnets_bed",
+   "check": "ct9 sits in a pocket"
+  },
+  {
+   "ok": true,
+   "step": "magnets_bed",
+   "check": "ct10 sits in a pocket"
+  },
+  {
+   "ok": true,
+   "step": "magnets_bed",
+   "check": "11 magnets in #03 fits",
+   "overlap_mm3": 0,
+   "where": ""
+  },
+  {
+   "ok": true,
+   "step": "magnets_bed",
+   "check": "11 magnets in #03 can get there",
+   "overlap_mm3": 0,
+   "where": "",
+   "at": null
+  },
+  {
+   "ok": true,
+   "step": "magnets_bed",
+   "check": "fm0 sits in a pocket"
+  },
+  {
+   "ok": true,
+   "step": "magnets_bed",
+   "check": "fm1 sits in a pocket"
+  },
+  {
+   "ok": true,
+   "step": "magnets_bed",
+   "check": "fm2 sits in a pocket"
+  },
+  {
+   "ok": true,
+   "step": "magnets_bed",
+   "check": "fm3 sits in a pocket"
+  },
+  {
+   "ok": true,
+   "step": "magnets_bed",
+   "check": "fm4 sits in a pocket"
+  },
+  {
+   "ok": true,
+   "step": "magnets_bed",
+   "check": "fm5 sits in a pocket"
+  },
+  {
+   "ok": true,
+   "step": "magnets_bed",
+   "check": "fm6 sits in a pocket"
+  },
+  {
+   "ok": true,
+   "step": "magnets_bed",
+   "check": "fm7 sits in a pocket"
+  },
+  {
+   "ok": true,
+   "step": "magnets_bed",
+   "check": "fm8 sits in a pocket"
+  },
+  {
+   "ok": true,
+   "step": "magnets_bed",
+   "check": "fm9 sits in a pocket"
+  },
+  {
+   "ok": true,
+   "step": "magnets_bed",
+   "check": "fm10 sits in a pocket"
+  },
+  {
+   "ok": true,
+   "step": "magnets_palette",
+   "check": "3 magnets in #04b fits",
+   "overlap_mm3": 0,
+   "where": ""
+  },
+  {
+   "ok": true,
+   "step": "magnets_palette",
+   "check": "3 magnets in #04b can get there",
+   "overlap_mm3": 0,
+   "where": "",
+   "at": null
+  },
+  {
+   "ok": true,
+   "step": "magnets_palette",
+   "check": "pb0 sits in a pocket"
+  },
+  {
+   "ok": true,
+   "step": "magnets_palette",
+   "check": "pb1 sits in a pocket"
+  },
+  {
+   "ok": true,
+   "step": "magnets_palette",
+   "check": "pb2 sits in a pocket"
+  },
+  {
+   "ok": true,
+   "step": "magnets_palette",
+   "check": "4 magnets in #04b fits",
+   "overlap_mm3": 0,
+   "where": ""
+  },
+  {
+   "ok": true,
+   "step": "magnets_palette",
+   "check": "4 magnets in #04b can get there",
+   "overlap_mm3": 0,
+   "where": "",
+   "at": null
+  },
+  {
+   "ok": true,
+   "step": "magnets_palette",
+   "check": "pt0 sits in a pocket"
+  },
+  {
+   "ok": true,
+   "step": "magnets_palette",
+   "check": "pt1 sits in a pocket"
+  },
+  {
+   "ok": true,
+   "step": "magnets_palette",
+   "check": "pt2 sits in a pocket"
+  },
+  {
+   "ok": true,
+   "step": "magnets_palette",
+   "check": "pt3 sits in a pocket"
+  },
+  {
+   "ok": true,
+   "step": "magnets_palette",
+   "check": "4 magnets in #04c fits",
+   "overlap_mm3": 0,
+   "where": ""
+  },
+  {
+   "ok": true,
+   "step": "magnets_palette",
+   "check": "4 magnets in #04c can get there",
+   "overlap_mm3": 0,
+   "where": "",
+   "at": null
+  },
+  {
+   "ok": true,
+   "step": "magnets_palette",
+   "check": "pf0 sits in a pocket"
+  },
+  {
+   "ok": true,
+   "step": "magnets_palette",
+   "check": "pf1 sits in a pocket"
+  },
+  {
+   "ok": true,
+   "step": "magnets_palette",
+   "check": "pf2 sits in a pocket"
+  },
+  {
+   "ok": true,
+   "step": "magnets_palette",
+   "check": "pf3 sits in a pocket"
+  },
+  {
+   "ok": true,
+   "step": "magnets_head",
+   "check": "4 magnets in #06b fits",
+   "overlap_mm3": 0,
+   "where": ""
+  },
+  {
+   "ok": true,
+   "step": "magnets_head",
+   "check": "4 magnets in #06b can get there",
+   "overlap_mm3": 0,
+   "where": "",
+   "at": null
+  },
+  {
+   "ok": true,
+   "step": "magnets_head",
+   "check": "dm0 sits in a pocket"
+  },
+  {
+   "ok": true,
+   "step": "magnets_head",
+   "check": "dm1 sits in a pocket"
+  },
+  {
+   "ok": true,
+   "step": "magnets_head",
+   "check": "dm2 sits in a pocket"
+  },
+  {
+   "ok": true,
+   "step": "magnets_head",
+   "check": "dm3 sits in a pocket"
+  },
+  {
+   "ok": true,
+   "step": "magnets_head",
+   "check": "4 magnets in #07 fits",
+   "overlap_mm3": 0,
+   "where": ""
+  },
+  {
+   "ok": true,
+   "step": "magnets_head",
+   "check": "4 magnets in #07 can get there",
+   "overlap_mm3": 0,
+   "where": "",
+   "at": null
+  },
+  {
+   "ok": true,
+   "step": "magnets_head",
+   "check": "cm0 sits in a pocket"
+  },
+  {
+   "ok": true,
+   "step": "magnets_head",
+   "check": "cm1 sits in a pocket"
+  },
+  {
+   "ok": true,
+   "step": "magnets_head",
+   "check": "cm2 sits in a pocket"
+  },
+  {
+   "ok": true,
+   "step": "magnets_head",
+   "check": "cm3 sits in a pocket"
+  },
+  {
+   "ok": true,
+   "step": "dock",
+   "check": "dock fits",
+   "overlap_mm3": 0,
+   "where": ""
+  },
+  {
+   "ok": true,
+   "step": "dock",
+   "check": "dock can get there",
+   "overlap_mm3": 0,
+   "where": "",
+   "at": null
+  },
+  {
+   "ok": true,
+   "step": "dock",
+   "check": "ds fits",
+   "overlap_mm3": 0,
+   "where": ""
+  },
+  {
+   "ok": true,
+   "step": "dock",
+   "check": "ds can get there",
+   "overlap_mm3": 0,
+   "where": "",
+   "at": null
+  },
+  {
+   "ok": true,
+   "step": "dock",
+   "check": "hex key reaches ds0",
+   "blocked_by": ""
+  },
+  {
+   "ok": true,
+   "step": "dock",
+   "check": "hex key reaches ds1",
+   "blocked_by": ""
+  },
+  {
+   "ok": true,
+   "step": "dock",
+   "check": "hex key reaches ds2",
+   "blocked_by": ""
+  },
+  {
+   "ok": true,
+   "step": "base_clips",
+   "check": "base fits",
+   "overlap_mm3": 0,
+   "where": ""
+  },
+  {
+   "ok": true,
+   "step": "base_clips",
+   "check": "base can get there",
+   "overlap_mm3": 0,
+   "where": "",
+   "at": null
+  },
+  {
+   "ok": true,
+   "step": "base_clips",
+   "check": "clip0 fits",
+   "overlap_mm3": 0,
+   "where": ""
+  },
+  {
+   "ok": true,
+   "step": "base_clips",
+   "check": "clip0 can get there",
+   "overlap_mm3": 0,
+   "where": "",
+   "at": null
+  },
+  {
+   "ok": true,
+   "step": "base_clips",
+   "check": "clip1 fits",
+   "overlap_mm3": 0,
+   "where": ""
+  },
+  {
+   "ok": true,
+   "step": "base_clips",
+   "check": "clip1 can get there",
+   "overlap_mm3": 0,
+   "where": "",
+   "at": null
+  },
+  {
+   "ok": true,
+   "step": "base_clips",
+   "check": "clip2 fits",
+   "overlap_mm3": 0,
+   "where": ""
+  },
+  {
+   "ok": true,
+   "step": "base_clips",
+   "check": "clip2 can get there",
+   "overlap_mm3": 0,
+   "where": "",
+   "at": null
+  },
+  {
+   "ok": true,
+   "step": "base_clips",
+   "check": "clip3 fits",
+   "overlap_mm3": 0,
+   "where": ""
+  },
+  {
+   "ok": true,
+   "step": "base_clips",
+   "check": "clip3 can get there",
+   "overlap_mm3": 0,
+   "where": "",
+   "at": null
+  },
+  {
+   "ok": true,
+   "step": "modules",
+   "check": "cardmod fits",
+   "overlap_mm3": 0,
+   "where": ""
+  },
+  {
+   "ok": true,
+   "step": "modules",
+   "check": "cardmod can get there",
+   "overlap_mm3": 0,
+   "where": "",
+   "at": null
+  },
+  {
+   "ok": true,
+   "step": "modules",
+   "check": "palette fits",
+   "overlap_mm3": 0,
+   "where": ""
+  },
+  {
+   "ok": true,
+   "step": "modules",
+   "check": "palette can get there",
+   "overlap_mm3": 0,
+   "where": "",
+   "at": null
+  },
+  {
+   "ok": true,
+   "step": "card",
+   "check": "card fits",
+   "overlap_mm3": 0,
+   "where": ""
+  },
+  {
+   "ok": true,
+   "step": "card",
+   "check": "card can get there",
+   "overlap_mm3": 0,
+   "where": "",
+   "at": null
+  },
+  {
+   "ok": true,
+   "step": "card",
+   "check": "frame fits",
+   "overlap_mm3": 0,
+   "where": ""
+  },
+  {
+   "ok": true,
+   "step": "card",
+   "check": "frame can get there",
+   "overlap_mm3": 0,
+   "where": "",
+   "at": null
+  },
+  {
+   "ok": true,
+   "step": "card",
+   "check": "sticker fits",
+   "overlap_mm3": 0,
+   "where": ""
+  },
+  {
+   "ok": true,
+   "step": "card",
+   "check": "sticker can get there",
+   "overlap_mm3": 0,
+   "where": "",
+   "at": null
+  },
+  {
+   "ok": true,
+   "step": "card",
+   "check": "palframe fits",
+   "overlap_mm3": 0,
+   "where": ""
+  },
+  {
+   "ok": true,
+   "step": "card",
+   "check": "palframe can get there",
+   "overlap_mm3": 0,
+   "where": "",
+   "at": null
+  },
+  {
+   "ok": true,
+   "step": "a4",
+   "check": "hl fits",
+   "overlap_mm3": 0,
+   "where": ""
+  },
+  {
+   "ok": true,
+   "step": "a4",
+   "check": "hl can get there",
+   "overlap_mm3": 0,
+   "where": "",
+   "at": null
+  },
+  {
+   "ok": true,
+   "step": "a4",
+   "check": "hr fits",
+   "overlap_mm3": 0,
+   "where": ""
+  },
+  {
+   "ok": true,
+   "step": "a4",
+   "check": "hr can get there",
+   "overlap_mm3": 0,
+   "where": "",
+   "at": null
+  },
+  {
+   "ok": true,
+   "step": "a4",
+   "check": "clip0 fits",
+   "overlap_mm3": 0,
+   "where": ""
+  },
+  {
+   "ok": true,
+   "step": "a4",
+   "check": "clip0 can get there",
+   "overlap_mm3": 0,
+   "where": "",
+   "at": null
+  },
+  {
+   "ok": true,
+   "step": "a4",
+   "check": "clip1 fits",
+   "overlap_mm3": 0,
+   "where": ""
+  },
+  {
+   "ok": true,
+   "step": "a4",
+   "check": "clip1 can get there",
+   "overlap_mm3": 0,
+   "where": "",
+   "at": null
+  },
+  {
+   "ok": true,
+   "step": "a4",
+   "check": "clip2 fits",
+   "overlap_mm3": 0,
+   "where": ""
+  },
+  {
+   "ok": true,
+   "step": "a4",
+   "check": "clip2 can get there",
+   "overlap_mm3": 0,
+   "where": "",
+   "at": null
+  },
+  {
+   "ok": true,
+   "step": "a4",
+   "check": "clip3 fits",
+   "overlap_mm3": 0,
+   "where": ""
+  },
+  {
+   "ok": true,
+   "step": "a4",
+   "check": "clip3 can get there",
+   "overlap_mm3": 0,
+   "where": "",
+   "at": null
+  },
+  {
+   "ok": true,
+   "step": "a4",
+   "check": "acrylic fits",
+   "overlap_mm3": 0,
+   "where": ""
+  },
+  {
+   "ok": true,
+   "step": "a4",
+   "check": "acrylic can get there",
+   "overlap_mm3": 0,
+   "where": "",
+   "at": null
+  },
+  {
+   "ok": true,
+   "step": "a4",
+   "check": "a4 fits",
+   "overlap_mm3": 0,
+   "where": ""
+  },
+  {
+   "ok": true,
+   "step": "a4",
+   "check": "a4 can get there",
+   "overlap_mm3": 0,
+   "where": "",
+   "at": null
+  },
+  {
+   "ok": true,
+   "step": "a4",
+   "check": "tl fits",
+   "overlap_mm3": 0,
+   "where": ""
+  },
+  {
+   "ok": true,
+   "step": "a4",
+   "check": "tl can get there",
+   "overlap_mm3": 0,
+   "where": "",
+   "at": null
+  },
+  {
+   "ok": true,
+   "step": "plunger",
+   "check": "pn0 fits",
+   "overlap_mm3": 0.21,
+   "where": "pn0 in plunger"
+  },
+  {
+   "ok": true,
+   "step": "plunger",
+   "check": "pn0 can get there",
+   "overlap_mm3": 0,
+   "where": "",
+   "at": null
+  },
+  {
+   "ok": true,
+   "step": "plunger",
+   "check": "pn1 fits",
+   "overlap_mm3": 0,
+   "where": ""
+  },
+  {
+   "ok": true,
+   "step": "plunger",
+   "check": "pn1 can get there",
+   "overlap_mm3": 0,
+   "where": "",
+   "at": null
+  },
+  {
+   "ok": true,
+   "step": "plunger",
+   "check": "pg0 fits",
+   "overlap_mm3": 0,
+   "where": ""
+  },
+  {
+   "ok": true,
+   "step": "plunger",
+   "check": "pg0 can get there",
+   "overlap_mm3": 0,
+   "where": "",
+   "at": null
+  },
+  {
+   "ok": true,
+   "step": "plunger",
+   "check": "pg1 fits",
+   "overlap_mm3": 0,
+   "where": ""
+  },
+  {
+   "ok": true,
+   "step": "plunger",
+   "check": "pg1 can get there",
+   "overlap_mm3": 0,
+   "where": "",
+   "at": null
+  },
+  {
+   "ok": true,
+   "step": "plunger",
+   "check": "brush fits",
+   "overlap_mm3": 0,
+   "where": ""
+  },
+  {
+   "ok": true,
+   "step": "plunger",
+   "check": "brush can get there",
+   "overlap_mm3": 0,
+   "where": "",
+   "at": null
+  },
+  {
+   "ok": true,
+   "step": "plunger",
+   "check": "hex key reaches pg0",
+   "blocked_by": ""
+  },
+  {
+   "ok": true,
+   "step": "plunger",
+   "check": "hex key reaches pg1",
+   "blocked_by": ""
+  },
+  {
+   "ok": true,
+   "step": "brush_cart",
+   "check": "plunger fits",
+   "overlap_mm3": 0,
+   "where": ""
+  },
+  {
+   "ok": true,
+   "step": "brush_cart",
+   "check": "plunger can get there",
+   "overlap_mm3": 0,
+   "where": "",
+   "at": null
+  },
+  {
+   "ok": true,
+   "step": "pen_cart",
+   "check": "xn fits",
+   "overlap_mm3": 0,
+   "where": ""
+  },
+  {
+   "ok": true,
+   "step": "pen_cart",
+   "check": "xn can get there",
+   "overlap_mm3": 0,
+   "where": "",
+   "at": null
+  },
+  {
+   "ok": true,
+   "step": "pen_cart",
+   "check": "pen95 fits",
+   "overlap_mm3": 0,
+   "where": ""
+  },
+  {
+   "ok": true,
+   "step": "pen_cart",
+   "check": "pen95 can get there",
+   "overlap_mm3": 0,
+   "where": "",
+   "at": null
+  },
+  {
+   "ok": true,
+   "step": "pen_cart",
+   "check": "xs fits",
+   "overlap_mm3": 0,
+   "where": ""
+  },
+  {
+   "ok": true,
+   "step": "pen_cart",
+   "check": "xs can get there",
+   "overlap_mm3": 0,
+   "where": "",
+   "at": null
+  },
+  {
+   "ok": true,
+   "step": "pen_cart",
+   "check": "hex key reaches xs0",
+   "blocked_by": ""
+  },
+  {
+   "ok": true,
+   "step": "pen_cart",
+   "check": "hex key reaches xs1",
+   "blocked_by": ""
+  },
+  {
+   "ok": true,
+   "step": "pen_cart",
+   "check": "hex key reaches xs2",
+   "blocked_by": ""
+  },
+  {
+   "ok": true,
+   "step": "click",
+   "check": "pencart fits",
+   "overlap_mm3": 0,
+   "where": ""
+  },
+  {
+   "ok": true,
+   "step": "click",
+   "check": "pencart can get there",
+   "overlap_mm3": 0,
+   "where": "",
+   "at": null
+  },
+  {
+   "ok": true,
+   "step": "click_brush",
+   "check": "cart fits",
+   "overlap_mm3": 0,
+   "where": ""
+  },
+  {
+   "ok": true,
+   "step": "click_brush",
+   "check": "cart can get there",
+   "overlap_mm3": 0,
+   "where": "",
+   "at": null
+  },
+  {
+   "ok": true,
+   "step": "swap_carriage",
+   "check": "n_pen fits",
+   "overlap_mm3": 0,
+   "where": ""
+  },
+  {
+   "ok": true,
+   "step": "swap_carriage",
+   "check": "n_pen can get there",
+   "overlap_mm3": 0,
+   "where": "",
+   "at": null
+  },
+  {
+   "ok": true,
+   "step": "swap_carriage",
+   "check": "n_bear0 fits",
+   "overlap_mm3": 0,
+   "where": ""
+  },
+  {
+   "ok": true,
+   "step": "swap_carriage",
+   "check": "n_bear0 can get there",
+   "overlap_mm3": 0,
+   "where": "",
+   "at": null
+  },
+  {
+   "ok": true,
+   "step": "swap_carriage",
+   "check": "n_bear1 fits",
+   "overlap_mm3": 0,
+   "where": ""
+  },
+  {
+   "ok": true,
+   "step": "swap_carriage",
+   "check": "n_bear1 can get there",
+   "overlap_mm3": 0,
+   "where": "",
+   "at": null
+  },
+  {
+   "ok": true,
+   "step": "swap_carriage",
+   "check": "bearing fits",
+   "overlap_mm3": 0,
+   "where": ""
+  },
+  {
+   "ok": true,
+   "step": "swap_carriage",
+   "check": "bearing can get there",
+   "overlap_mm3": 0,
+   "where": "",
+   "at": null
+  },
+  {
+   "ok": true,
+   "step": "swap_carriage",
+   "check": "s_bear fits",
+   "overlap_mm3": 0.01,
+   "where": "s_bear0 in n_bear0"
+  },
+  {
+   "ok": true,
+   "step": "swap_carriage",
+   "check": "s_bear can get there",
+   "overlap_mm3": 0.01,
+   "where": "s_bear0 in n_bear0",
+   "at": [
+    0.0,
+    -1.5,
+    0.0
+   ]
+  },
+  {
+   "ok": true,
+   "step": "swap_carriage",
+   "check": "hex key reaches s_bear0",
+   "blocked_by": ""
+  },
+  {
+   "ok": true,
+   "step": "swap_carriage",
+   "check": "hex key reaches s_bear1",
+   "blocked_by": ""
+  },
+  {
+   "ok": true,
+   "step": "swap_frame",
+   "check": "cm fits",
+   "overlap_mm3": 0,
+   "where": ""
+  },
+  {
+   "ok": true,
+   "step": "swap_frame",
+   "check": "cm can get there",
+   "overlap_mm3": 0,
+   "where": "",
+   "at": null
+  },
+  {
+   "ok": true,
+   "step": "swap_frame",
+   "check": "n_pin0 fits",
+   "overlap_mm3": 0,
+   "where": ""
+  },
+  {
+   "ok": true,
+   "step": "swap_frame",
+   "check": "n_pin0 can get there",
+   "overlap_mm3": 0,
+   "where": "",
+   "at": null
+  },
+  {
+   "ok": true,
+   "step": "swap_frame",
+   "check": "n_pin1 fits",
+   "overlap_mm3": 0,
+   "where": ""
+  },
+  {
+   "ok": true,
+   "step": "swap_frame",
+   "check": "n_pin1 can get there",
+   "overlap_mm3": 0,
+   "where": "",
+   "at": null
+  },
+  {
+   "ok": true,
+   "step": "swap_frame",
+   "check": "s_pin fits",
+   "overlap_mm3": 0.0,
+   "where": "s_pin3 in n_pin3"
+  },
+  {
+   "ok": true,
+   "step": "swap_frame",
+   "check": "s_pin can get there",
+   "overlap_mm3": 0,
+   "where": "",
+   "at": null
+  },
+  {
+   "ok": true,
+   "step": "swap_join",
+   "check": "carr18 fits",
+   "overlap_mm3": 0,
+   "where": ""
+  },
+  {
+   "ok": true,
+   "step": "swap_join",
+   "check": "carr18 can get there",
+   "overlap_mm3": 0,
+   "where": "",
+   "at": null
+  },
+  {
+   "ok": true,
+   "step": "swap_join",
+   "check": "pin fits",
+   "overlap_mm3": 0,
+   "where": ""
+  },
+  {
+   "ok": true,
+   "step": "swap_join",
+   "check": "pin can get there",
+   "overlap_mm3": 0,
+   "where": "",
+   "at": null
+  },
+  {
+   "ok": true,
+   "step": "swap_join",
+   "check": "t_s_pin fits",
+   "overlap_mm3": 0.01,
+   "where": "t_s_pin3 in n_pin3"
+  },
+  {
+   "ok": true,
+   "step": "swap_join",
+   "check": "t_s_pin can get there",
+   "overlap_mm3": 0.01,
+   "where": "t_s_pin3 in n_pin3",
+   "at": [
+    0.0,
+    -1.6,
+    0.0
+   ]
+  },
+  {
+   "ok": true,
+   "step": "swap_join",
+   "check": "penswap fits",
+   "overlap_mm3": 0,
+   "where": ""
+  },
+  {
+   "ok": true,
+   "step": "swap_join",
+   "check": "penswap can get there",
+   "overlap_mm3": 0,
+   "where": "",
+   "at": null
+  },
+  {
+   "ok": true,
+   "step": "swap_join",
+   "check": "s_pen fits",
+   "overlap_mm3": 0.01,
+   "where": "s_pen1 in n_pen1"
+  },
+  {
+   "ok": true,
+   "step": "swap_join",
+   "check": "s_pen can get there",
+   "overlap_mm3": 0.01,
+   "where": "s_pen1 in n_pen1",
+   "at": [
+    0.0,
+    -1.5,
+    0.0
+   ]
+  },
+  {
+   "ok": true,
+   "step": "swap_join",
+   "check": "hex key reaches t_s_pin0",
+   "blocked_by": ""
+  },
+  {
+   "ok": true,
+   "step": "swap_join",
+   "check": "hex key reaches t_s_pin1",
+   "blocked_by": ""
+  },
+  {
+   "ok": true,
+   "step": "swap_join",
+   "check": "hex key reaches t_s_pin2",
+   "blocked_by": ""
+  },
+  {
+   "ok": true,
+   "step": "swap_join",
+   "check": "hex key reaches t_s_pin3",
+   "blocked_by": ""
+  },
+  {
+   "ok": true,
+   "step": "swap_join",
+   "check": "hex key reaches s_pen0",
+   "blocked_by": ""
+  },
+  {
+   "ok": true,
+   "step": "swap_join",
+   "check": "hex key reaches s_pen1",
+   "blocked_by": ""
+  },
+  {
+   "ok": true,
+   "step": "station",
+   "check": "m5n fits",
+   "overlap_mm3": 0,
+   "where": ""
+  },
+  {
+   "ok": true,
+   "step": "station",
+   "check": "m5n can get there",
+   "overlap_mm3": 0,
+   "where": "",
+   "at": null
+  },
+  {
+   "ok": true,
+   "step": "station",
+   "check": "station fits",
+   "overlap_mm3": 0,
+   "where": ""
+  },
+  {
+   "ok": true,
+   "step": "station",
+   "check": "station can get there",
+   "overlap_mm3": 0,
+   "where": "",
+   "at": null
+  },
+  {
+   "ok": true,
+   "step": "station",
+   "check": "m5b fits",
+   "overlap_mm3": 0.03,
+   "where": "m5b0 in m5n0"
+  },
+  {
+   "ok": true,
+   "step": "station",
+   "check": "m5b can get there",
+   "overlap_mm3": 0.02,
+   "where": "m5b0 in m5n0",
+   "at": [
+    0.0,
+    0.0,
+    1.5
+   ]
+  },
+  {
+   "ok": true,
+   "step": "station",
+   "check": "hex key reaches m5b0",
+   "blocked_by": ""
+  },
+  {
+   "ok": true,
+   "step": "station",
+   "check": "hex key reaches m5b1",
+   "blocked_by": ""
+  },
+  {
+   "ok": true,
+   "step": "station",
+   "check": "hex key reaches m5b2",
+   "blocked_by": ""
+  },
+  {
+   "ok": true,
+   "step": "station",
+   "check": "hex key reaches m5b3",
+   "blocked_by": ""
+  },
+  {
+   "ok": true,
+   "step": "park",
+   "check": "t0_ fits",
+   "overlap_mm3": 0,
+   "where": ""
+  },
+  {
+   "ok": true,
+   "step": "park",
+   "check": "t0_ can get there",
+   "overlap_mm3": 0,
+   "where": "",
+   "at": null
+  },
+  {
+   "ok": true,
+   "step": "park",
+   "check": "t1_ fits",
+   "overlap_mm3": 0,
+   "where": ""
+  },
+  {
+   "ok": true,
+   "step": "park",
+   "check": "t1_ can get there",
+   "overlap_mm3": 0,
+   "where": "",
+   "at": null
+  },
+  {
+   "ok": true,
+   "step": "park",
+   "check": "t2_ fits",
+   "overlap_mm3": 0,
+   "where": ""
+  },
+  {
+   "ok": true,
+   "step": "park",
+   "check": "t2_ can get there",
+   "overlap_mm3": 0,
+   "where": "",
+   "at": null
+  },
+  {
+   "ok": true,
+   "step": "park",
+   "check": "t3_ fits",
+   "overlap_mm3": 0,
+   "where": ""
+  },
+  {
+   "ok": true,
+   "step": "park",
+   "check": "t3_ can get there",
+   "overlap_mm3": 0,
+   "where": "",
+   "at": null
+  },
+  {
+   "ok": true,
+   "step": "park",
+   "check": "port 1: the parked tool sinks 1 mm into its seat",
+   "overlap_mm3": 0.0
+  },
+  {
+   "ok": true,
+   "step": "park",
+   "check": "port 1: the station holds the tool when the head backs off"
+  },
+  {
+   "ok": true,
+   "step": "park",
+   "check": "port 2: the parked tool sinks 1 mm into its seat",
+   "overlap_mm3": 0.0
+  },
+  {
+   "ok": true,
+   "step": "park",
+   "check": "port 2: the station holds the tool when the head backs off"
+  },
+  {
+   "ok": true,
+   "step": "park",
+   "check": "port 3: the parked tool sinks 1 mm into its seat",
+   "overlap_mm3": 0.0
+  },
+  {
+   "ok": true,
+   "step": "park",
+   "check": "port 3: the station holds the tool when the head backs off"
+  },
+  {
+   "ok": true,
+   "step": "park",
+   "check": "port 4: the parked tool sinks 1 mm into its seat",
+   "overlap_mm3": 0.0
+  },
+  {
+   "ok": true,
+   "step": "park",
+   "check": "port 4: the station holds the tool when the head backs off"
+  },
+  {
+   "ok": true,
+   "step": "click",
+   "check": "pen cartridge sits on the dock without touching the carriage",
+   "overlap_mm3": 0.0
+  },
+  {
+   "ok": true,
+   "step": "click",
+   "check": "brush cartridge sits on the dock without touching the carriage",
+   "overlap_mm3": 0.0
+  },
+  {
+   "ok": true,
+   "step": "click",
+   "check": "spring pen sits on the dock without touching the carriage",
+   "overlap_mm3": 0.0
+  },
+  {
+   "ok": true,
+   "step": "draw",
+   "check": "pen at all four corners of the A5 drawing area: head clear of the frames and clips",
+   "overlap_mm3": 0.01
+  },
+  {
+   "ok": true,
+   "step": "draw",
+   "check": "brush at all four corners of the A5 drawing area: head clear of the frames and clips",
+   "overlap_mm3": 0.09
+  },
+  {
+   "ok": true,
+   "step": "draw",
+   "check": "spring pen at all four corners of the A5 drawing area: head clear of the frames and clips",
+   "overlap_mm3": 0.01
+  },
+  {
+   "ok": true,
+   "step": "self-test",
+   "check": "wrong on purpose, must collide: dock 2 mm to the left",
+   "overlap_mm3": 106.2
+  },
+  {
+   "ok": true,
+   "step": "self-test",
+   "check": "wrong on purpose, must collide: card module turned round",
+   "overlap_mm3": 807.1
+  },
+  {
+   "ok": true,
+   "step": "self-test",
+   "check": "wrong on purpose, must collide: clip 10 mm further back",
+   "overlap_mm3": 65.6
+  },
+  {
+   "ok": true,
+   "step": "self-test",
+   "check": "wrong on purpose, must collide: screw with a head in the plunger, plunger up",
+   "overlap_mm3": 51.7
+  },
+  {
+   "ok": true,
+   "step": "self-test",
+   "check": "wrong on purpose, must collide: tool in port 1 without the slide",
+   "overlap_mm3": 1723.6
+  }
+ ],
+ "failed": 0
+}
