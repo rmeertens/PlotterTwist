@@ -1,0 +1,57 @@
+<!doctype html><script>addEventListener('error',e=>fetch('/err',{method:'POST',body:e.message}))</script><style>body{margin:0;background:#2b56a0}canvas{display:block}</style><canvas id=c></canvas>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<script type=module>
+import {load,View,THREE,partMat} from './draw.js';
+const m=await load('.');
+const COL={black:'#23262d',red:'#c62828',green:'#1f7a3a',blue:'#1e5aa8'},DK='#2b2f38',YE='#ffcb33';
+const src=m.scenes.cover.have,PORTS=[5.25,81.25,138.75,214.75];
+const tool=(p,dx,dy,dz)=>src.filter(x=>x[0].startsWith('tool_')).map(x=>{const M=[...x[2]];M[12]+=dx;M[13]+=dy;M[14]+=dz;return [p+x[0].slice(5),x[1],M]});
+// the head reference pose: holder frame at 167.5, 178.5, 46.4
+const H=[167.5,178.5,46.36];
+const base=src.filter(x=>!/^(tool_|t\d_|pal|paint|sticker|bed_arm|ink|bed_arm)/.test(x[0]));
+const parked=PORTS.flatMap((p,i)=>tool('t'+i+'_',14.5+p-H[0],21.4-H[1],-1));
+m.scenes.hero={have:[...base,...tool('tool_',0,0,0),...parked],adds:[],replaces:{}};
+const NAMES=['black','red','green','blue'];
+const extra=v=>{ // seen in the photos of the real printer, sizes by eye
+  const add=(id,g,x,y,z,c)=>{g=g.toNonIndexed();g.computeVertexNormals();g.computeBoundingBox();const q=new THREE.Mesh(g,partMat());q.matrixAutoUpdate=false;q.base=new THREE.Matrix4().makeTranslation(x,y,z);q.matrix.copy(q.base);q.matrixWorld.copy(q.base);
+    q.uid=id;q.k=0;q.material.uniforms.col.value.set(c).convertLinearToSRGB();q.material.uniforms.id.value=500+v.items.length;v.scene.add(q);v.items.push(q)};
+  const B=(w,d,h)=>new THREE.BoxGeometry(w,d,h),R=(r,l,ax)=>{const g=new THREE.CylinderGeometry(r,r,l,32);ax==='x'?g.rotateZ(Math.PI/2):g.rotateX(Math.PI/2);return g};
+  const zt=50.5,yb=340.9;
+  add('bk_screw',R(4,455),117.5,300.9,-210,'#c3c9d2');
+  add('rt_screw',R(4,26),117.5,300.9,4.5,'#c3c9d2');for(const x of [60,175]){add('rt_rod'+x,R(4,50),x,yb-40,16,'#c3c9d2');add('rt_clamp'+x,B(34,34,16),x,yb-32,zt-2,'#c3c9d2')}
+  add('bk_motor0',B(42,42,36),117.5,300.9,-440,DK);
+  for(const x of [60,175]){add('bk_clampt'+x,B(34,34,16),x,yb-32,zt-2,'#c3c9d2');add('bk_clampb'+x,B(34,34,16),x,yb-32,zt-500,'#c3c9d2')}
+  add('bk_box',B(368,215,46),117.5,70,-434,DK);
+  add('bk_shaft',R(4,350,'x'),117.5,yb,zt+34,'#c3c9d2');add('bk_motor',B(42,42,42),117.5,yb,zt+31,DK);
+  for(const x of [84,151])add('bk_coup'+x,R(9,22,'x'),x,yb,zt+34,'#c3c9d2');
+  for(const x of [-62,297])add('bk_end'+x,B(26,30,44),x,yb,zt+32,DK);
+  add('bed_car',B(190,75,8),117.5,290,-13,DK);add('bed_car2',B(150,240,8),117.5,120,-12,DK);
+};
+const LAY={all:null,back:['rig_post2','rig_post3','rig_b','rig_l','rig_r2','rig_rod','bk_'],bed:['bed','glass','base','clip','cardmod','frame','card'],
+ rail:['rig_r'],rods:['rt_'],gantry:['rig_gantry','rig_yc'],head:['carriage','dock','dm','ds','rig_w'],tool:['tool_'],front:['rig_post0','rig_post1','rig_f','station','m5b']};
+const c=document.getElementById('c');
+window.shot=async(layer,o={})=>{
+  const tint={rig_:DK,rig_rod:'#c3c9d2',rig_yc:DK,rig_w:'#3a3f4a',carriage:DK,bed:DK,glass:'#3c4250',dock:YE,station:YE,base:YE,cardmod:YE,frame:YE,clip:YE,tool_fr:YE,tool_carr:YE};
+  for(let i=0;i<4;i++){tint[`t${i}_fr`]=YE;tint[`t${i}_carr`]=YE}
+  c.style.width=o.w+'px';c.style.height=o.h+'px';
+  const v=new View(c,{src:'hero',az:o.az,el:o.el,box:[o.mid,o.r],pad:1,tint,explode:0,line:o.line||1});
+  extra(v);
+  let L=LAY[layer];const ok=i=>{
+    if(layer==='all')return !(o.hide||[]).some(p=>i.startsWith(p));
+    if(layer==='rail')return i==='rig_r';if(layer==='back')return i!=='rig_r'&&(L.some(p=>i.startsWith(p))||i==='rig_l2');
+    if(layer==='bed')return L.some(p=>i.startsWith(p));
+    return L.some(p=>i.startsWith(p))&&!(layer==='tool'&&!i.startsWith('tool_'))};
+  const mv=(q,d)=>{q.matrix.copy(new THREE.Matrix4().makeTranslation(...d).multiply(q.base));q.matrixWorld.copy(q.matrix)};
+  for(const q of v.items){q.visible=ok(q.uid);const U=q.material.uniforms;
+    const pi=/^t(\d)_/.exec(q.uid),pc=pi?NAMES[pi[1]]:(o.pen||'green');
+    if(/penswap$/.test(q.uid)){U.col.value.set(COL[pc]).convertLinearToSRGB();U.col2.value.set('#f4f4f0').convertLinearToSRGB();U.band.value.set(-20,66)}
+    if(/penswap_tip/.test(q.uid))U.col.value.set(COL[pc]).convertLinearToSRGB();
+    if(o.pose){const [dx,dy,dz]=o.pose;if(/^(tool_|carriage|dock|dm|ds|rig_w)/.test(q.uid))mv(q,[dx,dy,0]);if(/^rig_(gantry|yc)/.test(q.uid))mv(q,[0,dy,0]);if(/^(bed|glass|base|clip|cardmod|frame|card)/.test(q.uid))mv(q,[0,0,dz])}}
+  v.noguides=true;v.render(2);
+  const P=p=>v.project(p),z=P([0,0,0]),d=a=>{const q=P(a);return [(q[0]-z[0])/100,(q[1]-z[1])/100]};
+  return {o:z,x:d([100,0,0]),y:d([0,100,0]),z:d([0,0,100])};
+};
+window.ready=1;
+if(location.hash==='#run'){const post=(n,b)=>fetch('/'+n,{method:'POST',body:b});
+ try{for(const [n,l,o] of await (await fetch('/jobs')).json()){const r=await shot(l,o);await post('meta_'+n,JSON.stringify(r));await post(n,await new Promise(f=>c.toBlob(f)))}await post('done','1')}catch(e){await post('err',String(e.stack||e))}}
+</script>

@@ -52,7 +52,7 @@ nav .scroll a:hover{text-decoration:underline}
 .ctl button[aria-pressed=true]{background:#fff;color:#14203a}
 
 .hero .key{margin:10px auto 0;font-size:16px;text-align:center}
-#rig{max-width:620px;margin:auto}
+#rig{max-width:620px;margin:auto;-webkit-mask-image:linear-gradient(#000 86%,transparent);mask-image:linear-gradient(#000 86%,transparent)}
 .show{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:32px 28px;margin-top:36px}
 .show figure{grid-column:span 6}
 .paper{background:var(--draw);aspect-ratio:210/148;display:grid;place-items:center;box-shadow:0 1px 0 #0003,0 14px 28px -14px #0b1d4066;border-radius:2px;overflow:hidden}
@@ -150,7 +150,7 @@ nav .scroll a{padding:12px 8px}}
 <div class="go"><a class="btn red" href="#print">Build your own</a><a class="btn" href="https://github.com/rmeertens/PlotterTwist">Files on GitHub</a></div>
 </div>
 <div>
-<svg id="rig" viewBox="-6 60 576 560" role="img" aria-label="Animated drawing of the plotter at work: the head moves over a card, draws it line by line and fetches the next colour from the pens parked at the front."></svg>
+<svg id="rig" viewBox="80 16 842 870" role="img" aria-label="Animated drawing of the plotter at work: a black Ender 5 frame with yellow printed parts. The head moves over a card, draws it line by line and fetches the next colour from the pens parked at the front."></svg>
 <div class="ctl" id="ctl"></div>
 <p class="key">The yellow parts are the ones you 3D print.</p>
 </div>
@@ -295,65 +295,46 @@ for(const s of document.querySelectorAll('svg[data-art]')){
 
 // ---------- the machine
 {
-const R=$('rig'),C=Math.cos(.42),Sn=Math.sin(.42),E=.62,Z=.785,K=1.36,OX=62,OY=372;
-const P=(x,y,z)=>[OX+(x*C+y*Sn)*K,OY+((x*Sn-y*C)*E-z*Z)*K];
-const poly=(g,pts,f)=>el(g,'polygon',{points:pts.map(p=>P(...p).map(v=>v.toFixed(1)).join()).join(' '),fill:f,stroke:'#0c1f42','stroke-width':1.2,'stroke-linejoin':'round'});
-const box=(g,x,y,z,w,d,h,a,b,c)=>{poly(g,[[x,y,z],[x+w,y,z],[x+w,y,z+h],[x,y,z+h]],b);poly(g,[[x+w,y,z],[x+w,y+d,z],[x+w,y+d,z+h],[x+w,y,z+h]],c);poly(g,[[x,y,z+h],[x+w,y,z+h],[x+w,y+d,z+h],[x,y+d,z+h]],a)};
-const F=['#7d94bd','#4a6392','#33497a'],RD=['#ffd040','#eab52c','#bd8a14'];
-const X0=-36,X1=276,Y0=-52,Y1=262,B=-92,T=66,t=20;
-// back of the frame, bed, card
-box(R,X0,Y0,B,t,t,T-B,...F);
-box(R,X0,Y1,B,t,t,T-B,...F);box(R,X1,Y1,B,t,t,T-B,...F);
-box(R,X0+t,Y1,B,X1-X0-t,t,t,...F);box(R,X0,Y0+t,B,t,Y1-Y0-t,t,...F);
-box(R,X0,Y1,T-t,X1-X0+t,t,t,...F);
-box(R,0,0,-12,235,232,8,'#2a3f6e','#1d2f57','#16264a');
-box(R,0,0,-4,235,220,4,...RD);
-box(R,12,56,0,211,149,1,'#fff','#c9d3e8','#b3c0da');
-const card=el(R,'g',{}),o=P(21.5,199,1.2),ux=P(22.5,199,1.2),uy=P(21.5,198,1.2);
-card.setAttribute('transform',`matrix(${ux[0]-o[0]} ${ux[1]-o[1]} ${uy[0]-o[0]} ${uy[1]-o[1]} ${o[0]} ${o[1]})`);
-box(R,X0,Y0+t,T-t,t,Y1-Y0-t,t,...F);
-const move=el(R,'g',{});
-const fr=el(R,'g',{});
-box(fr,X1,Y0+t,B,t,Y1-Y0-t,t,...F);box(fr,X1,Y0+t,T-t,t,Y1-Y0-t,t,...F);
-box(fr,X1,Y0,B,t,t,T-B,...F);box(fr,X0+t,Y0,B,X1-X0-t,t,t,...F);
-box(fr,X0,Y0,T-t,X1-X0+t,t,t,...F);
-box(fr,2,Y0+2,T,236,14,20,...RD);
-const COL=['#111111','#c62828','#1f7a3a','#1e5aa8'],PX=[22,86,150,214];
-const pen=(g,x,y,z,c,h=54)=>{const a=P(x,y,z),b=P(x,y,z+9),e=P(x,y,z+h),k=P(x,y,z+h-14);
-  el(g,'path',{d:`M${a}L${b[0]-5} ${b[1]}H${b[0]+5}Z`,fill:c,stroke:'#0c1f42'});
-  el(g,'rect',{x:e[0]-5,y:e[1],width:10,height:b[1]-e[1],fill:'#fff',stroke:'#0c1f42'});
-  el(g,'rect',{x:e[0]-5,y:e[1],width:10,height:k[1]-e[1],fill:c,stroke:'#0c1f42'})};
-const parked=COL.map((c,i)=>{const g=el(fr,'g',{});box(g,PX[i]-11,Y0+16,T-6,22,5,30,...RD);pen(g,PX[i],Y0+14,T-18,c,66);return g});
+// Pictures of the real parts, one per moving piece, from the manual's 3D model: make_rig_images.py. All share one camera, so moving a piece in 3D is a plain shift.
+const LAY={"back":[97.1,22.1,820.0,1170.0],"bed":[237.1,214.3,515.0,444.3],"rods":[495.0,159.3,227.9,164.3],"rail":[628.6,278.6,275.0,407.1],"gantry":[225.7,182.1,622.9,268.6],"head":[520.7,283.6,127.9,125.0],"front":[84.3,436.4,573.6,763.6],"tool_black":[530.0,304.3,85.0,147.1],"tool_red":[530.0,304.3,85.0,147.1],"tool_green":[530.0,304.3,85.0,147.1],"tool_blue":[530.0,304.3,85.0,147.1]},O0=[243.6786, 526.5321],AX=[[1.3618,0.4936],[0.6642,-1.012],[0,-1.0138]];
+const R=$('rig'),sh=(g,x,y,z)=>g.setAttribute('transform',`translate(${[0,1].map(k=>(x*AX[0][k]+y*AX[1][k]+z*AX[2][k]).toFixed(2))})`);
+const pic=(g,n)=>{const [x,y,width,height]=LAY[n];return el(g,'image',{x,y,width,height,href:`rig/${n}.webp`})};
+const G=()=>el(R,'g',{}),COL=['#111111','#c62828','#1f7a3a','#1e5aa8'],CN=['black','red','green','blue'];
+pic(R,'back');const bed=G();pic(bed,'bed');
+const card=el(bed,'g',{}),pt=(x,y,z)=>[0,1].map(k=>O0[k]+x*AX[0][k]+y*AX[1][k]+z*AX[2][k]),o=pt(21.5,198,5.4);
+card.setAttribute('transform',`matrix(${AX[0]} ${AX[1].map(v=>-v)} ${o})`);
+pic(R,'rods');pic(R,'rail');const gan=G();pic(gan,'gantry');const head=G();pic(head,'head');
+const held=CN.map(c=>pic(head,'tool_'+c));
+// parked pens: PX is where a pen hangs, EX where the head comes in beside it. Positions are those of the pen tip.
+const PX=[19.75,95.75,153.25,229.25],EX=[41.75,73.75,175.25,207.25],DY=-7.1,FY=38.9,LOW=12;
+const parked=CN.map((c,i)=>{const g=G();pic(g,'tool_'+c);sh(g,PX[i]-167.5,DY-150,-1);return g});
+pic(R,'front');
 let cur=0;
-const place=(x,y,z,c)=>{move.replaceChildren();
-  box(move,X0+t,y+22,T-t+2,X1-X0-t,14,14,...F);
-  box(move,x-22,y+14,30,44,8,44,'#8ea3c9','#5b74a4','#40578a');
-  box(move,x-15,y+4,28,30,10,30,...RD);
-  if(c>=0)pen(move,x,y,z,COL[c],72)};
+// the head moves over the card, and the bed moves down (z) to lift the pen off the paper
+const place=(x,y,z,c)=>{sh(bed,0,0,-z);sh(gan,0,y-150,0);sh(head,x-167.5,y-150,0);held.forEach((g,k)=>g.style.display=k===c?'':'none')};
 
-let job=[],pts,i,s,mode,pose=[190,190,16],wait=0,name='snowman',run=true,shown=null;
+let job=[],pts,i,s,mode,pose=[190,190,12],way=[],wait=0,name='snowman',run=true,shown=null;
 const nearCol=c=>COL.indexOf(c);
 const load=(n,skip)=>{name=n;card.replaceChildren();
   job=ART[n].map(([c,p])=>{const q=p.split(' ').map(a=>a.split(',').map(Number));let L=0;for(let k=1;k<q.length;k++)L+=Math.hypot(q[k][0]-q[k-1][0],q[k][1]-q[k-1][1]);
-    const e=el(card,'polyline',{points:p,fill:'none',stroke:c,'stroke-width':1.1,'stroke-linecap':'round','stroke-linejoin':'round','stroke-dasharray':`0 ${L+9}`});return{c:nearCol(c),q,L,e}});
-  i=0;s=0;wait=0;mode='go';cur=job[0].c;
+    const e=el(card,'polyline',{points:p,fill:'none',stroke:c,'stroke-width':1.1,'stroke-linecap':'round','stroke-linejoin':'round','stroke-dasharray':`0 ${L+9}`,visibility:'hidden'});return{c:nearCol(c),q,L,e}});
+  i=0;s=0;wait=0;way=[];mode='go';cur=job[0].c;
   const tot=job.reduce((a,b)=>a+b.L,0)*skip;let a=0;
-  while(i<job.length&&a+job[i].L<=tot){a+=job[i].L;job[i].e.removeAttribute('stroke-dasharray');cur=job[i].c;i++}
+  while(i<job.length&&a+job[i].L<=tot){a+=job[i].L;job[i].e.removeAttribute('stroke-dasharray');job[i].e.removeAttribute('visibility');cur=job[i].c;i++}
   if(i<job.length)cur=job[i].c;else mode='end';
   parked.forEach((g,k)=>g.style.display=k===cur?'none':'');
-  const j=job[Math.min(i,job.length-1)],h=at(j,0);pose=[h[0],h[1],skip>=1?18:4];place(...pose,cur)};
-const at=(j,d)=>{let k=1;for(;k<j.q.length;k++){const a=j.q[k-1],b=j.q[k],l=Math.hypot(b[0]-a[0],b[1]-a[1]);if(d<=l||k===j.q.length-1){const f=l?Math.min(1,d/l):1;return[21.5+a[0]+(b[0]-a[0])*f,199-a[1]-(b[1]-a[1])*f]}d-=l}return[21.5+j.q[0][0],199-j.q[0][1]]};
+  const j=job[Math.min(i,job.length-1)],h=at(j,0);pose=[h[0],h[1],skip>=1?LOW:4];place(...pose,cur)};
+const at=(j,d)=>{let k=1;for(;k<j.q.length;k++){const a=j.q[k-1],b=j.q[k],l=Math.hypot(b[0]-a[0],b[1]-a[1]);if(d<=l||k===j.q.length-1){const f=l?Math.min(1,d/l):1;return[21.5+a[0]+(b[0]-a[0])*f,198-a[1]-(b[1]-a[1])*f]}d-=l}return[21.5+j.q[0][0],198-j.q[0][1]]};
 const to=(x,y,z,v)=>{const d=Math.hypot(x-pose[0],y-pose[1],z-pose[2]);if(d<=v){pose=[x,y,z];return true}pose=pose.map((p,k)=>p+([x,y,z][k]-p)*v/d);return false};
 const tick=dt=>{
   if(wait>0){wait-=dt;if(wait<=0&&mode==='end'){load({snowman:'tree',tree:'letter',letter:'snowman'}[name],0);press()}return}
-  if(mode==='end'){if(to(205,190,18,260*dt))wait=5;}
+  if(mode==='end'){if(to(205,196,LOW,260*dt))wait=5;}
   else{const j=job[i];
     if(mode==='go'){
-      if(j.c!==cur){mode='park';}
+      if(j.c!==cur){const a=cur,b=j.c;mode='swap';way=[[EX[a],FY],[EX[a],DY],[PX[a],DY],()=>{parked[a].style.display='';cur=-1},[PX[a],FY],[PX[b],FY],[PX[b],DY],()=>{cur=b;parked[b].style.display='none'},[EX[b],DY],[EX[b],FY]]}
       else{const h=at(j,0);if(to(h[0],h[1],pose[2]>3||Math.hypot(h[0]-pose[0],h[1]-pose[1])>1?4:0,420*dt)){mode='ink';s=0}}}
-    if(mode==='park'&&to(PX[cur],-6,44,300*dt)){parked[cur].style.display='';cur=-1;mode='fetch'}
-    else if(mode==='fetch'&&to(PX[j.c],-6,44,300*dt)){cur=j.c;parked[cur].style.display='none';mode='go'}
-    else if(mode==='ink'){s+=95*dt;const h=at(j,s);pose=[h[0],h[1],0];j.e.setAttribute('stroke-dasharray',`${s} ${j.L+9}`);
+    if(mode==='swap'){const w=way[0];if(!w)mode='go';else if(typeof w==='function'){w();way.shift()}else if(to(w[0],w[1],LOW,300*dt))way.shift()}
+    else if(mode==='ink'){s+=95*dt;const h=at(j,s);pose=[h[0],h[1],0];j.e.removeAttribute('visibility');j.e.setAttribute('stroke-dasharray',`${s} ${j.L+9}`);
       if(s>=j.L){j.e.removeAttribute('stroke-dasharray');i++;mode=i<job.length?'go':'end'}}
   }
   place(...pose,cur)};
@@ -363,7 +344,6 @@ const press=()=>{for(const b of $('ctl').querySelectorAll('[data-k]'))b.setAttri
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;run=!calm;
 $('ctl').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='pp'){run=!run;if(run&&mode==='end')load(name,0)}else load(b.dataset.k,run?0:1);press()};
 load('snowman',calm?1:.62);press();
-const bb=R.getBBox();R.setAttribute('viewBox',[bb.x-4,bb.y-4,bb.width+8,bb.height+8].join(' '));
 let last=0,vis=true;const io=new IntersectionObserver(e=>vis=e[0].isIntersecting);io.observe(R);
 const loop=n=>{const dt=Math.min(.05,(n-last)/1000);last=n;if(run&&vis)tick(dt);requestAnimationFrame(loop)};requestAnimationFrame(loop);
 }
