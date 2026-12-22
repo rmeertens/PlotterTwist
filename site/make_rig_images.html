@@ -18,19 +18,29 @@ const extra=v=>{ // seen in the photos of the real printer, sizes by eye
   const B=(w,d,h)=>new THREE.BoxGeometry(w,d,h),R=(r,l,ax)=>{const g=new THREE.CylinderGeometry(r,r,l,32);ax==='x'?g.rotateZ(Math.PI/2):g.rotateX(Math.PI/2);return g};
   const zt=50.5,yb=340.9;
   add('bk_screw',R(4,455),117.5,300.9,-210,'#c3c9d2');
-  add('rt_screw',R(4,26),117.5,300.9,4.5,'#c3c9d2');for(const x of [60,175]){add('rt_rod'+x,R(4,50),x,yb-40,16,'#c3c9d2');add('rt_clamp'+x,B(34,34,16),x,yb-32,zt-2,'#c3c9d2')}
+  // long enough for every bed height: the page cuts them off where they go into the carrier
+  add('rt_screw',R(4,75),117.5,300.9,-10,'#c3c9d2');for(const x of [60,175]){add('rt_rod'+x,R(4,80),x,yb-40,5,'#c3c9d2');add('rt_clamp'+x,B(34,34,16),x,yb-32,zt-2,'#c3c9d2')}
   add('bk_motor0',B(42,42,36),117.5,300.9,-440,DK);
   for(const x of [60,175]){add('bk_clampt'+x,B(34,34,16),x,yb-32,zt-2,'#c3c9d2');add('bk_clampb'+x,B(34,34,16),x,yb-32,zt-500,'#c3c9d2')}
   add('bk_box',B(368,215,46),117.5,70,-434,DK);
   add('bk_shaft',R(4,350,'x'),117.5,yb,zt+34,'#c3c9d2');add('bk_motor',B(42,42,42),117.5,yb,zt+31,DK);
   for(const x of [84,151])add('bk_coup'+x,R(9,22,'x'),x,yb,zt+34,'#c3c9d2');
   for(const x of [-62,297])add('bk_end'+x,B(26,30,44),x,yb,zt+32,DK);
-  add('bed_car',B(190,75,8),117.5,290,-13,DK);add('bed_car2',B(150,240,8),117.5,120,-12,DK);
+// the carrier: a plate under the bed with a folded edge on both sides, and the bearings and the nut that ride on the rods and the screw
+  const V=(r,l)=>{const g=new THREE.CylinderGeometry(r,r,l,40);g.rotateX(Math.PI/2);return g},SI='#c3c9d2',Q=-7.6;
+  add('bed_car',B(190,222,4),117.5,211,Q-2,DK);for(const x of [24.5,210.5])add('bed_lip'+x,B(4,222,24),x,211,Q-12,DK);
+  for(const x of [60,175]){add('bed_fl'+x,B(34,34,5),x,300.9,Q+2.5,SI);add('bed_co'+x,V(9.5,7),x,300.9,Q+8.5,SI);for(const a of [-12.5,12.5])for(const b of [-12.5,12.5])add('bed_bo'+x+a+b,V(2.8,3),x+a,300.9+b,Q+6.5,'#5b6270')}
+  add('bed_nut',V(12,4),117.5,300.9,Q+2,'#d9a94a');add('bed_nut2',V(6.5,5),117.5,300.9,Q+6.5,'#d9a94a');
 };
 const LAY={all:null,back:['rig_post2','rig_post3','rig_b','rig_l','rig_r2','rig_rod','bk_'],bed:['bed','glass','base','clip','cardmod','frame','card'],
  rail:['rig_r'],rods:['rt_'],gantry:['rig_gantry','rig_yc'],head:['carriage','dock','dm','ds','rig_w'],tool:['tool_'],front:['rig_post0','rig_post1','rig_f','station','m5b']};
 const c=document.getElementById('c');
+// the assembled holders for the page's "How it holds a pen or brush"
+const HOLD={spring:{src:'swap_join',fit:['fr19','carr18'],tint:{fr19:YE,carr18:'#ffe08a'}},fixed:{src:'pen_cart',fit:['pencart'],tint:{pencart:YE}},brush:{src:'click_brush',only:['cart','plunger','brush'],fit:['cart','plunger'],tint:{cart:YE,plunger:'#ffe08a'}}};
 window.shot=async(layer,o={})=>{
+  if(HOLD[layer]){c.style.width=o.w+'px';c.style.height=o.h+'px';const v=new View(c,{az:36,el:20,explode:0,pad:o.pad,noguides:true,...HOLD[layer]});
+    for(const q of v.items)if(/^pen(swap|95)(_tip)?$/.test(q.uid)){const U=q.material.uniforms;U.col.value.set(COL.blue).convertLinearToSRGB();if(!/tip/.test(q.uid)){const b=q.geometry.boundingBox;U.col2.value.set('#f4f4f0').convertLinearToSRGB();U.band.value.set(b.min.z+14,b.max.z-31)}}
+    v.render(2);return {}}
   const tint={rig_:DK,rig_rod:'#c3c9d2',rig_yc:DK,rig_w:'#3a3f4a',carriage:DK,bed:DK,glass:'#3c4250',dock:YE,station:YE,base:YE,cardmod:YE,frame:YE,clip:YE,tool_fr:YE,tool_carr:YE};
   for(let i=0;i<4;i++){tint[`t${i}_fr`]=YE;tint[`t${i}_carr`]=YE}
   c.style.width=o.w+'px';c.style.height=o.h+'px';

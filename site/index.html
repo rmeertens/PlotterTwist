@@ -189,9 +189,9 @@ nav .scroll a{padding:12px 8px}}
 <div><img src="parts/06b.png" alt="The dock, a flat plate with two cones and four round magnet pockets" width="480" height="360"><h3>A dock replaces the hotend</h3><p>Three screws hold it on the carriage. It uses the printer's own threaded holes.</p></div>
 <div><img src="parts/07.png" alt="The holder, a back plate with a hexagonal sleeve" width="480" height="360"><h3>Holders click on</h3><p>Four magnets pull a holder to the dock, and two cones put it in the same place every time.</p></div>
 <div><img src="parts/22d.png" alt="The tool station, a long bar with four numbered ports" width="480" height="360"><h3>A station parks spare pens</h3><p>It sits on the front beam. The head slides a pen into a port, backs away and picks up the next. It works with spring pens only.</p></div>
-<div><img src="parts/16.png" alt="The fixed pen holder, a back plate with a round tube and three screw holes" width="480" height="360"><h3>Fixed pen</h3><p>Three screws hold the pen at one height. It is the least to build. Nothing gives way, so you must calibrate the height precisely, and again each time you change the pen.</p></div>
-<div><img src="parts/08.png" alt="The plunger, a hexagonal rod with a round collar" width="480" height="360"><h3>Brush</h3><p>The brush sits in a plunger that slides freely, so gravity presses it on the card. It lifts if it hits something.</p></div>
-<div><img src="parts/19e.png" alt="The spring pen frame, a back plate with two arms and a shelf" width="480" height="360"><h3>Spring pen</h3><p>Two springs press the pen down. The deeper the head goes after the pen touches the paper, the harder they press, so you can tune the pressure.</p></div>
+<div><img src="parts/holder_spring.png" alt="The assembled spring pen holder: a pen clamped in a carriage that slides on two pins, with a spring on each pin" width="480" height="360"><h3>Spring pen</h3><p>Two springs press the pen down. The deeper the head goes after the pen touches the paper, the harder they press, so you can tune the pressure.</p></div>
+<div><img src="parts/holder_fixed.png" alt="The assembled fixed pen holder: a back plate with a round tube, and a pen held by three screws" width="480" height="360"><h3>Fixed pen</h3><p>Three screws hold the pen at one height. It is the least to build. Nothing gives way, so you must calibrate the height precisely, and again each time you change the pen.</p></div>
+<div><img src="parts/holder_brush.png" alt="The assembled brush holder: a brush in a plunger that slides in a sleeve" width="480" height="360"><h3>Brush</h3><p>The brush sits in a plunger that slides freely, so gravity presses it on the card. It lifts if it hits something.</p></div>
 </div>
 </div></section>
 
@@ -204,11 +204,11 @@ nav .scroll a{padding:12px 8px}}
 <label><input type="radio" name="size" id="s5" value="a5" checked>A5 cards</label>
 <label><input type="radio" name="size" id="s4" value="a4">A4 sheets, pens only</label>
 <label><input type="radio" name="size" id="sb" value="both">Both</label></fieldset>
+<fieldset><legend>Spring pens</legend><div id="sp"></div><label><input type="checkbox" id="stn">Station, so the printer changes them itself</label><small>For pens of exactly 10 mm. Springs press it down, and you tune the pressure. More to build. Get one pen drawing well before you add the station. While pens are parked in it, A4 loses a strip at the front, and you can't use a brush.</small></fieldset>
 <fieldset><legend>Fixed pens</legend><div id="fx"></div><small>The least to build. Nothing gives way, so you must calibrate the height precisely.</small></fieldset>
 <fieldset><legend>Brushes</legend><div id="bs"></div><small>Gravity presses it down. For A5 only. You load the brush with paint by hand, because the printer can't dip it by itself yet.</small>
 <label><input type="checkbox" id="pal" checked>Flat palette with a sticker you throw away</label>
 <label><input type="checkbox" id="jars">Tray for five mini jam jars</label><small>Both are optional. They go in the same place on the bed, so use one at a time.</small></fieldset>
-<fieldset><legend>Spring pens</legend><div id="sp"></div><label><input type="checkbox" id="stn">Station, so the printer changes them itself</label><small>For pens of exactly 10 mm. Springs press it down, and you tune the pressure. More to build. Get one pen drawing well before you add the station. While pens are parked in it, A4 loses a strip at the front, and you can't use a brush.</small></fieldset>
 <fieldset><legend>Where you print the parts</legend>
 <label><input type="radio" name="on" id="o2" checked>A second printer</label>
 <label><input type="radio" name="on" id="o1">The Ender 5 itself</label><small>We recommend a second printer, such as the Prusa CORE One+. Every part fits on its 250 × 220 mm bed. On the Ender 5, print everything before you convert it.</small></fieldset>
@@ -301,22 +301,35 @@ for(const s of document.querySelectorAll('svg[data-art]')){
 // ---------- the machine
 {
 // Pictures of the real parts, one per moving piece, from the manual's 3D model: make_rig_images.py. All share one camera, so moving a piece in 3D is a plain shift.
-const LAY={"back":[97.1,22.1,820.0,1170.0],"bed":[237.1,214.3,515.0,444.3],"rods":[495.0,159.3,227.9,164.3],"rail":[628.6,278.6,275.0,407.1],"gantry":[225.7,182.1,622.9,268.6],"head":[520.7,283.6,127.9,125.0],"front":[84.3,436.4,573.6,763.6],"tool_black":[530.0,304.3,85.0,147.1],"tool_red":[530.0,304.3,85.0,147.1],"tool_green":[530.0,304.3,85.0,147.1],"tool_blue":[530.0,304.3,85.0,147.1]},O0=[243.6786, 526.5321],AX=[[1.3618,0.4936],[0.6642,-1.012],[0,-1.0138]];
+const LAY={"back":[97.1,22.1,820.0,1170.0],"bed":[237.1,218.6,510.7,440.0],"rods":[495.0,159.3,227.9,190.0],"rail":[628.6,278.6,275.0,407.1],"gantry":[225.7,182.1,622.9,268.6],"head":[520.7,283.6,127.9,125.0],"front":[84.3,436.4,573.6,763.6],"tool_black":[530.0,304.3,85.0,147.1],"tool_red":[530.0,304.3,85.0,147.1],"tool_green":[530.0,304.3,85.0,147.1],"tool_blue":[530.0,304.3,85.0,147.1]},O0=[243.6786, 526.5321],AX=[[1.3618,0.4936],[0.6642,-1.012],[0,-1.0138]];
 const R=$('rig'),sh=(g,x,y,z)=>g.setAttribute('transform',`translate(${[0,1].map(k=>(x*AX[0][k]+y*AX[1][k]+z*AX[2][k]).toFixed(2))})`);
 const pic=(g,n)=>{const [x,y,width,height]=LAY[n];return el(g,'image',{x,y,width,height,href:`rig/${n}.webp`})};
 const G=()=>el(R,'g',{}),COL=['#111111','#c62828','#1f7a3a','#1e5aa8'],CN=['black','red','green','blue'];
-pic(R,'back');const bed=G();pic(bed,'bed');
-const card=el(bed,'g',{}),pt=(x,y,z)=>[0,1].map(k=>O0[k]+x*AX[0][k]+y*AX[1][k]+z*AX[2][k]),o=pt(21.5,198,5.4);
+pic(R,'back');const shaft=G();const bed=G();pic(bed,'bed');
+const pt=(x,y,z)=>[0,1].map(k=>O0[k]+x*AX[0][k]+y*AX[1][k]+z*AX[2][k]),card=el(bed,'g',{}),o=pt(21.5,198,5.4);
 card.setAttribute('transform',`matrix(${AX[0]} ${AX[1].map(v=>-v)} ${o})`);
-pic(R,'rods');pic(R,'rail');const gan=G();pic(gan,'gantry');const head=G();pic(head,'head');
+// rods and lead screw stop where they go into the bed carrier, so their lower end moves with the bed
+const U=1.515,defs=el(R,'defs',{}),cut=el(defs,'clipPath',{id:'cut'}),cutS=el(defs,'clipPath',{id:'cutS'}),rods=el(R,'g',{'clip-path':'url(#cut)'});
+let hole='';for(const [x,z] of [[60,4.4],[117.5,1.4],[175,4.4]]){const [a,b]=pt(x,300.9,z),w=4*U+1.2;hole+=`M${a-w} ${b}A${w} ${w*.74} 0 0 0 ${a+w} ${b}V${b-16}H${a+50}V${b-140}H${a-50}V${b-16}H${a-w}Z`}
+const hp=el(cut,'path',{d:hole});pic(rods,'rods');
+const [tx,ty]=pt(117.5,300.9,26),th=el(el(rods,'g',{'clip-path':'url(#cutS)'}),'g',{});
+el(cutS,'path',{d:`M${tx-5.6} ${ty}A5.6 4.2 0 0 0 ${tx+5.6} ${ty}V${ty+90}H${tx-5.6}Z`});
+for(let k=-8;k<40;k++)el(th,'path',{d:`M${tx-6} ${ty+k*3}q6 5 12 2`,fill:'none',stroke:'#4a5160','stroke-width':.9});
+pic(R,'rail');const gan=G();pic(gan,'gantry');const head=G();pic(head,'head');
 const held=CN.map(c=>pic(head,'tool_'+c));
 // parked pens: PX is where a pen hangs, EX where the head comes in beside it. Positions are those of the pen tip.
 const PX=[19.75,95.75,153.25,229.25],EX=[41.75,73.75,175.25,207.25],DY=-7.1,FY=38.9,LOW=12;
 const parked=CN.map((c,i)=>{const g=G();pic(g,'tool_'+c);sh(g,PX[i]-167.5,DY-150,-1);return g});
 pic(R,'front');
+// the motor at the back turns this shaft, which moves the beam: marks on the shaft and its two couplers go round with it
+const marks=[];for(const [a,b,rr,w,c,f] of [[-49,73,4,2.4,'#4a5160',0],[162,284,4,2.4,'#4a5160',0],...[73.5,140.5].flatMap(x=>[0,1,2].map(k=>[x,x+21,9,4,'#3a3f4a',k*Math.PI*2/3]))])marks.push([a,b,rr,w,f,el(shaft,'line',{stroke:c})]);
+let was=null;
+const turn=y=>{if(y===was)return;was=y;for(const [a,b,rr,w,f,e] of marks){const t=f-y/6.4,cy=Math.cos(t),cz=Math.sin(t),v=.743*cz-.601*cy;
+  if(v<.08){e.setAttribute('visibility','hidden');continue}
+  const p=pt(a,340.9+rr*cy,84.5+rr*cz),q=pt(b,340.9+rr*cy,84.5+rr*cz);for(const [k,u] of [['x1',p[0]],['y1',p[1]],['x2',q[0]],['y2',q[1]],['stroke-width',w*v]])e.setAttribute(k,u.toFixed(2));e.removeAttribute('visibility')}};
 let cur=0;
 // the head moves over the card, and the bed moves down (z) to lift the pen off the paper
-const place=(x,y,z,c)=>{sh(bed,0,0,-z);sh(gan,0,y-150,0);sh(head,x-167.5,y-150,0);held.forEach((g,k)=>g.style.display=k===c?'':'none')};
+const place=(x,y,z,c)=>{sh(bed,0,0,-z);sh(hp,0,0,-z);sh(th,0,0,-z);turn(y);sh(gan,0,y-150,0);sh(head,x-167.5,y-150,0);held.forEach((g,k)=>g.style.display=k===c?'':'none')};
 
 let job=[],pts,i,s,mode,pose=[190,190,12],way=[],wait=0,name='snowman',run=true,shown=null;
 const nearCol=c=>COL.indexOf(c);
@@ -380,7 +393,7 @@ const PART={
 '02sa':['Card module, left','02s_card_module_split_left',SPL],'02sb':['Card module, right','02s_card_module_split_right',SPL],
 '03sa':['Hold-down frame, left','03s_hold_down_frame_split_left',SPL],'03sb':['Hold-down frame, right','03s_hold_down_frame_split_right',SPL]};
 const BR={'6':['08d_plunger_6mm_brush','M3 × 6'],'7':['08_plunger_7mm_tool','M3 × 5'],'7.25':['08b_plunger_7.25mm_brush','M3 × 5'],'10.5':['08c_plunger_10.5mm_brush','M2.5 × 3']};
-const n={p95:1,p5:0,br:0,au:0};
+const n={p95:0,p5:0,br:0,au:1};
 const row=(k,l,x='')=>`<div class="cnt"><span>${l}</span>${x}<button type="button" data-n="${k}" data-d="-1" aria-label="One fewer: ${l}">−</button><output id="o_${k}">${n[k]}</output><button type="button" data-n="${k}" data-d="1" aria-label="One more: ${l}">+</button></div>`;
 $('fx').innerHTML=row('p95','9.5 mm pen')+row('p5','5 mm pen');
 $('bs').innerHTML=row('br','Brush')+'<label for="bw">Brush handle <select id="bw"><option value="6">6 mm</option><option value="7" selected>7 mm</option><option value="7.25">7.25 mm</option><option value="10.5">10.5 mm</option></select></label>';

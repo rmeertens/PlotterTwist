@@ -1,4 +1,4 @@
-# Draws the moving pieces of the homepage machine (rig/*.webp) from the manual's 3D model, and prints the line of numbers for index.html.
+# Draws the moving pieces of the homepage machine (rig/*.webp) and the assembled holders (parts/holder_*.png) from the manual's 3D model, and prints the line of numbers for index.html.
 #   python3 site/make_rig_images.py     (run manual/build.py first; needs Pillow and Google Chrome; takes a few minutes)
 # The frame, motors, rods and bed carrier are drawn by eye from photos of the printer. The printed parts are the real STLs.
 import http.server,json,os,shutil,subprocess,tempfile,threading
@@ -42,10 +42,12 @@ def run(jobs,dpr=1):
 
 S=1.4;N=['back','bed','rods','rail','gantry','head','front'];C=['black','red','green','blue']
 O=dict(az=26,el=48,w=1000,h=1200,mid=[117.5,145,-160],r=330)
-p=run([(n,n,O) for n in N]+[('tool_'+c,'tool',{**O,'pen':c}) for c in C],S)['back'];lay={};os.makedirs(OUT,exist_ok=True)
+p=run([(n,n,O) for n in N]+[('tool_'+c,'tool',{**O,'pen':c}) for c in C]+[('holder_'+k,k,dict(w=480,h=360,pad=2.2)) for k in('spring','fixed','brush')],S)['back'];lay={};os.makedirs(OUT,exist_ok=True)
 for n in N+['tool_'+c for c in C]:
     im=Image.open(f'{D}/{n}.png').convert('RGBA');b=im.getbbox();im.crop(b).save(f'{OUT}/{n}.webp',lossless=True,quality=100,method=6)
     lay[n]=[round(b[0]/S,1),round(b[1]/S,1),round((b[2]-b[0])/S,1),round((b[3]-b[1])/S,1)]
+for k in('spring','fixed','brush'):
+    im=Image.open(f'{D}/holder_{k}.png').convert('RGBA').resize((480,360),Image.LANCZOS);im.quantize(128,method=2).save(f'{HERE}/parts/holder_{k}.png',optimize=True)
 r=lambda a:[round(v,4) for v in a]
 print('const LAY='+json.dumps(lay,separators=(',',':'))+',O0='+json.dumps(r(p['o']))+',AX='+json.dumps([r(p[k]) for k in 'xyz'],separators=(',',':'))+';')
 shutil.rmtree(D,ignore_errors=True)
