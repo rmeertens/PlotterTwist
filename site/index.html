@@ -54,8 +54,9 @@ nav .scroll a:hover{text-decoration:underline}
 .hero .key{margin:10px auto 0;font-size:16px;text-align:center}
 #rig{max-width:620px;margin:auto;-webkit-mask-image:linear-gradient(#000 86%,transparent);mask-image:linear-gradient(#000 86%,transparent)}
 .show{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:32px 28px;margin-top:36px}
-.show figure{grid-column:span 6}.show figure:nth-child(3){grid-column:span 8}.show figure.tall{grid-column:span 4}.tall .paper{aspect-ratio:148/210}.paper img{display:block;width:100%;height:100%;object-fit:cover}
+.show figure{grid-column:span 6}.show figure:nth-child(5){grid-column:span 8}.show figure.tall{grid-column:span 4}.tall .paper{aspect-ratio:148/210}.paper img{display:block;width:100%;height:100%;object-fit:cover}
 .paper{background:var(--draw);aspect-ratio:210/148;display:grid;place-items:center;box-shadow:0 1px 0 #0003,0 14px 28px -14px #0b1d4066;border-radius:2px;overflow:hidden}
+.wide .paper{aspect-ratio:16/9}.paper video{display:block;width:100%;height:100%;object-fit:cover}
 .paper svg{width:94%;height:92%}
 figcaption{margin-top:14px;color:var(--soft)}figcaption b{display:block;color:var(--ink);font-size:20px;line-height:1.3}
 .note{margin-top:28px;font-size:15px;color:var(--soft)}
@@ -65,6 +66,7 @@ figcaption{margin-top:14px;color:var(--soft)}figcaption b{display:block;color:va
 .how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 28px;margin-top:32px}
 .how img{display:block;width:100%;margin-bottom:12px}
 .how p{margin-top:6px}
+.real{margin-top:48px}.how.real{margin-top:20px}.how.real img{border-radius:6px}
 
 .pick{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:36px;align-items:start}
 form{background:var(--blue);color:#fff;border-radius:8px;padding:22px}
@@ -135,7 +137,7 @@ footer svg{height:64px;width:auto;margin-left:-6px}footer p+p{margin-top:8px}
 @media(min-width:901px){#f{position:sticky;top:76px;max-height:calc(100vh - 92px);overflow-y:auto}}
 @media(max-width:900px){.hero .in,.pick,.steps{grid-template-columns:minmax(0,1fr)}
 .how{grid-template-columns:repeat(2,minmax(0,1fr))}.chk{columns:1}footer .in{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.show figure,.show figure:nth-child(3),.show figure.tall{grid-column:1/-1}.two{grid-template-columns:minmax(0,1fr)}
+@media(max-width:600px){.how.real{grid-template-columns:minmax(0,1fr)}.show figure,.show figure:nth-child(5),.show figure.tall{grid-column:1/-1}.two{grid-template-columns:minmax(0,1fr)}
 .parts{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}nav .in{gap:12px}nav .logo svg{height:32px}
 nav .scroll a{padding:12px 8px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pop{animation:none}}
@@ -166,6 +168,8 @@ nav .scroll a{padding:12px 8px}}
 <h2>What it can draw</h2>
 <p class="lead">Any SVG drawing, plus letters and cards you make in the control panel. It works with ordinary pens, so the result looks written and not printed.</p>
 <div class="show">
+<figure class="wide"><div class="paper"><video src="photos/drawing.mp4" poster="photos/drawing_poster.jpg" width="1280" height="720" controls muted loop playsinline preload="none" aria-label="Video without sound, 23 seconds: the plotter draws a curly dog in a Santa hat, line by line, and then shows the finished card"></video></div><figcaption><b>Watch it draw</b>One pen draws a dog in a Santa hat, stroke by stroke. The video plays at normal speed and has no sound.</figcaption></figure>
+<figure class="wide"><div class="paper"><img src="photos/dog_card.jpg" width="1600" height="900" loading="lazy" alt="A plotted card in black pen: a curly dog in a Santa hat, snowflakes, and Merry Christmas and a Happy New Year in script"></div><figcaption><b>The finished card</b>The fur is hundreds of short strokes. The greeting uses one of the built-in handwriting fonts.</figcaption></figure>
 <figure><div class="paper"><img src="photos/street_map.jpg" width="1400" height="987" loading="lazy" alt="A plotted city map, with fine black streets and routes in red"></div><figcaption><b>Detailed maps</b>Hundreds of fine streets in black, with routes in red on top.</figcaption></figure>
 <figure><div class="paper"><img src="photos/christmas_card.jpg" width="1400" height="987" loading="lazy" alt="A plotted Christmas card with a green tree, a seal and a fox in Santa hats, blue stars and the words Merry Christmas, the pen plotter works great!"></div><figcaption><b>Christmas cards</b>Drag trees, stars, snowmen, animals and text onto a card. Each colour is a pen.</figcaption></figure>
 <figure><div class="paper"><img src="photos/test_card.jpg" width="1400" height="987" loading="lazy" alt="The plotted test card: fine rings and a braid in black, blue, green and red, with rulers around them"></div><figcaption><b>Several colours that line up</b>This is the test card. It shows how far each pen is off, so you can correct it.</figcaption></figure>
@@ -198,6 +202,12 @@ nav .scroll a{padding:12px 8px}}
 <div><img src="parts/holder_spring.png" alt="The assembled spring pen holder: a pen clamped in a carriage that slides on two pins, with a spring on each pin" width="480" height="360"><h3>Spring pen</h3><p>Two springs press the pen down. The deeper the head goes after the pen touches the paper, the harder they press, so you can tune the pressure.</p></div>
 <div><img src="parts/holder_fixed.png" alt="The assembled fixed pen holder: a back plate with a round tube, and a pen held by three screws" width="480" height="360"><h3>Fixed pen</h3><p>Three screws hold the pen at one height. It is the least to build. Nothing gives way, so you must calibrate the height precisely, and again each time you change the pen.</p></div>
 <div><img src="parts/holder_brush.png" alt="The assembled brush holder: a brush in a plunger that slides in a sleeve" width="480" height="360"><h3>Brush</h3><p>The brush sits in a plunger that slides freely, so gravity presses it on the card. It lifts if it hits something.</p></div>
+</div>
+<h3 class="real">On the real machine</h3>
+<div class="how real">
+<div><img src="photos/pen_station.jpg" alt="The two-piece pen station on the front beam with a blue, a green and a red pen parked in it, and the head holding a black pen" width="1000" height="1000" loading="lazy"><h3>Three pens wait, one draws</h3><p>This is the station in two pieces. The black pen is on the head, and its port is empty until it comes back.</p></div>
+<div><img src="photos/brush_painting.jpg" alt="A brush on the plotter paints a tree in orange, green, blue and purple strokes on a card" width="1000" height="1000" loading="lazy"><h3>A brush at work</h3><p>It paints a tree on an A5 card, one colour after the other. In this photo three screws clamp the brush. The brush holder above lets it slide.</p></div>
+<div><img src="photos/brush_trees.jpg" alt="Nine cards with the same tree painted in yellow, green, blue and purple, each slightly different" width="1000" height="1000" loading="lazy"><h3>Nine of the same, all different</h3><p>The paint lands a little differently each time, so every card in a batch is its own painting.</p></div>
 </div>
 </div></section>
 
