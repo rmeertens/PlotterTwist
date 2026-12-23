@@ -141,6 +141,12 @@ footer svg{height:64px;width:auto;margin-left:-6px}footer p+p{margin-top:8px}
 .parts{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}nav .in{gap:12px}nav .logo svg{height:32px}
 nav .scroll a{padding:12px 8px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pop{animation:none}}
+
+#ask{position:fixed;z-index:6;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);box-shadow:0 -10px 28px -14px #0b1d4066;padding:14px max(5vw,16px)}
+#ask[hidden]{display:none}
+#ask .in{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}#ask p{flex:1 1 320px;font-size:16px}
+#ask .go{margin:0}#ask button{min-height:44px;padding:0 18px;border-radius:6px;border:1.5px solid var(--link);background:none;color:var(--link);font:600 16px Figtree,Verdana,sans-serif;cursor:pointer}
+footer button{border:0;padding:0;background:none;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
 </style>
 </head>
 <body>
@@ -320,10 +326,42 @@ nav .scroll a{padding:12px 8px}}
 </main>
 
 <footer><div class="in">
-<div><svg data-art="word" viewBox="4 5 141 29" aria-hidden="true"></svg><p>Designed by Roland.</p></div>
+<div><svg data-art="word" viewBox="4 5 141 29" aria-hidden="true"></svg><p>Designed by Roland.</p><p><button type="button" id="askagain">Visitor statistics: change your choice</button></p></div>
 <div><p><a href="https://github.com/rmeertens/PlotterTwist">PlotterTwist on GitHub</a></p><p><a href="https://github.com/rmeertens/PlotterTwist/blob/main/README.md">Full documentation</a></p><p><a href="https://github.com/rmeertens/PlotterTwist/blob/main/firmware/README.md">Firmware notes</a></p></div>
 <div><p>Handwriting fonts: Evil Mad Scientist's EMS and Hershey collections.</p><p>Japanese characters: <a href="https://kanjivg.tagaini.net">KanjiVG</a>, CC BY-SA 3.0. Emoji: <a href="https://openmoji.org">OpenMoji</a>, CC BY-SA 4.0.</p></div>
 </div></footer>
+
+<section id="ask" aria-label="Visitor statistics" hidden><div class="in">
+<p>Can I count your visit with Google Analytics? It sets cookies, and shows me which parts of this site people use.</p>
+<div class="go"><button type="button" data-ok="no">No thanks</button><button type="button" data-ok="yes">Yes, that's fine</button></div>
+</div></section>
+<script>
+// Google Analytics, the same property as meertens.dev. Nothing loads from it until a visitor says yes,
+// and only on the real address, so local previews are never counted.
+{
+const ID='G-XXWYNZC7YH',KEY='plottertwist-analytics',box=document.getElementById('ask');
+let choice=null,on=false;try{choice=localStorage.getItem(KEY)}catch(e){}
+window.dataLayer=window.dataLayer||[];
+window.gtag=function(){dataLayer.push(arguments)};
+const start=()=>{
+  if(on||location.hostname!=='plottertwist.meertens.dev')return;on=true;
+  gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+  gtag('js',new Date());gtag('config',ID);
+  const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+ID;document.head.append(s);
+};
+if(choice==='yes')start();else if(choice!=='no')box.hidden=false;
+document.getElementById('askagain').onclick=()=>{box.hidden=false;box.querySelector('button').focus()};
+for(const b of box.querySelectorAll('button'))b.onclick=()=>{
+  const ok=b.dataset.ok;box.hidden=true;try{localStorage.setItem(KEY,ok)}catch(e){}
+  if(ok==='yes')return start();
+  // changed to no: stop at once and remove the cookies
+  window['ga-disable-'+ID]=true;
+  for(const c of document.cookie.split('; ')){const n=c.split('=')[0];
+    if(n.startsWith('_ga'))for(const d of ['','; domain=.meertens.dev'])document.cookie=n+'=; path=/; max-age=0'+d}
+  if(on)location.reload();
+};
+}
+</script>
 
 <script src="art.js"></script>
 <script>
