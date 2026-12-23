@@ -94,9 +94,9 @@ so check both, and the price, before you order. The list is also in `manual/shop
 
 | Part | For | You need | Amazon UK | Amazon US |
 |---|---|---|---|---|
-| Magnet 12 × 3 mm | Everyone | dock 4, fixed pen 4 each, brush 4, spring pen 2 each | [25 magnets, 12 × 3 mm](https://www.amazon.co.uk/dp/B0F89LXP53) | [Boom, 50 magnets, N42](https://www.amazon.com/dp/B075RCNTV6) |
+| Magnet 12 × 3 mm | Everyone | dock 4, fixed pen 4 each, brush 4, spring pen 2 each | [Round magnets, 12 × 3 mm](https://www.amazon.co.uk/dp/B0GRSMD4GB) (used in the original; check the size) | [Boom, 50 magnets, N42](https://www.amazon.com/dp/B075RCNTV6) |
 | M3 × 8, M3 × 10 and M3 nuts | Everyone | dock 3, fixed pen 3 each, brush 2 nuts, spring pen 6 screws and 10 nuts each | [M3 set, 520 pieces](https://www.amazon.co.uk/dp/B0DHCR94ZG) | [DOOARC M3/M4/M5 set, 1777 pieces](https://www.amazon.com/dp/B0HCLB898L) |
-| Magnet 6 × 2 mm | A5 | bed 30, palette 14, jar tray 6 | [100 magnets, 6 × 2 mm](https://www.amazon.co.uk/dp/B0F4BZ447N) | [kkhouse, 100 magnets, N35](https://www.amazon.com/dp/B096RFNYD9) |
+| Magnet 6 × 2 mm | A5 | bed 30, palette 14, jar tray 6 | [Round magnets, 6 × 2 mm](https://www.amazon.co.uk/dp/B0GRSMD4GB) (used in the original; check the size) | [kkhouse, 100 magnets, N35](https://www.amazon.com/dp/B096RFNYD9) |
 | Magnet 25 × 8 × 2 mm | A4 | 28 | [Spider Magnetics, 5 magnets, N52](https://www.amazon.co.uk/dp/B00WGA4U08) (buy 6 packs) | [A-Rating, 10 magnets, N52](https://a-rating.com/product/neodymium-block-magnets-25-mm-long-8-mm-wide/) (not on Amazon; buy 3 packs) |
 | Acrylic A4, 6 mm thick | A4 | 1 | [CrestGlass, 297 × 210 × 6 mm](https://www.amazon.co.uk/dp/B00LHV83QE) | [Yana, 6 mm, cut to size](https://www.amazon.com/dp/B0F1DWRZCR) (order 297 × 210 mm) |
 | M3 set screws, 5 and 8 mm | Brush, Spring pen | brush 1 of each, spring pen 4 of 5 mm each | [M3 set screws, 20 per size](https://www.amazon.co.uk/dp/B08G8KX5WT) (choose M3x5 and M3x8, CupPoint) | [M3 set screw set, 200 pieces](https://www.amazon.com/dp/B07STW1PND) |
